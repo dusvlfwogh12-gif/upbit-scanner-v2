@@ -2,38 +2,56 @@ name: Upbit Coin Scanner
 
 on:
   schedule:
-    - cron: '0 0,4,10,13 * * *'
+    # 한국 시간 09:10, 13:10, 19:10, 22:10 (UTC)
+    - cron: '10 0,4,10,13 * * *'
   workflow_dispatch:
+    inputs:
+      backtest_days:
+        description: '과거 일봉 검증 기간 (0=생략, 1~90일)'
+        required: false
+        default: '0'
+        type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: upbit-scanner-main
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Install libraries
-        run: pip install -r requirements.txt
-
+        run: pip install pandas requests
+      - name: Self-test
+        run: python scanner.py --self-test
       - name: Run scanner
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scanner.py
-
+          BACKTEST_DAYS: ${{ inputs.backtest_days || '0' }}
+        run: python scanner.py --backtest-days "$BACKTEST_DAYS"
       - name: Save scan history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scan_history.json
-          git diff --cached --quiet || git commit -m "Update coin scan history"
-          git push
+          git add scan_history.json scan_latest.json
+          if [ -f backtest_report.json ]; then git add backtest_report.json; fi
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update V8 coin scan history"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
