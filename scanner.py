@@ -5,110 +5,47 @@ import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# ==========================================
-# UPBIT COMPREHENSIVE COIN SCANNER V2
-# ==========================================
-
-BASE = "https://api.upbit.com/v1"
 TZ = ZoneInfo("Asia/Seoul")
-
-MA_PERIODS = [5, 10, 15, 20, 25, 60, 120, 200]
-TOP_N = 5
-
-session = requests.Session()
-
-
-def api_get(url, params):
-    for attempt in range(4):
-        try:
-            r = session.get(url, params=params, timeout=20)
-
-            if r.status_code == 429:
-                time.sleep(2 + attempt * 2)
-                continue
-
-            r.raise_for_status()
-            return r.json()
-
-        except requests.RequestException:
-            if attempt == 3:
-                raise
-            time.sleep(2)
-
-    return []
-
+BASE_URL = "https://api.upbit.com/v1"
 
 def get_markets():
-    data = api_get(
-        f"{BASE}/market/all",
-        {"isDetails": "false"}
-    )
-
-    return [
-        x["market"] for x in data
-        if x["market"].startswith("KRW-")
-    ]
-
+    r = requests.get(f"{BASE_URL}/market/all", timeout=15)
+    r.raise_for_status()
+    return [x["market"] for x in r.json()
+            if x["market"].startswith("KRW-")]
 
 def get_candles(market):
-    data = api_get(
-        f"{BASE}/candles/days",
-        {"market": market, "count": 200}
+    r = requests.get(
+        f"{BASE_URL}/candles/days",
+        params={"market": market, "count": 200},
+        timeout=15
     )
-
-    df = pd.DataFrame(data)
-
-    if len(df) < 200:
+    r.raise_for_status()
+    data = r.json()
+    if len(data) < 60:
         return None
+    df = pd.DataFrame(data).sort_values("candle_date_time_kst")
+    return df.reset_index(drop=True)
 
-    return df.sort_values(
-        "candle_date_time_kst"
-    ).reset_index(drop=True)
-
-
-def calculate_rsi(close, period=14):
-    delta = close.diff()
-
+def calculate_rsi(series, period=14):
+    delta = series.diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
-
-    avg_gain = gain.ewm(
-        alpha=1 / period,
-        min_periods=period,
-        adjust=False
-    ).mean()
-
-    avg_loss = loss.ewm(
-        alpha=1 / period,
-        min_periods=period,
-        adjust=False
-    ).mean()
-
+    avg_gain = gain.ewm(alpha=1/period, adjust=False).mean()
+    avg_loss = loss.ewm(alpha=1/period, adjust=False).mean()
     rs = avg_gain / avg_loss.replace(0, float("nan"))
-    rsi = 100 - (100 / (1 + rs))
+    return 100 - (100 / (1 + rs))
 
-    rsi = rsi.mask(
-        (avg_loss == 0) & (avg_gain > 0), 100
-    )
+def calculate_adx(df, period=14):
+    high = df["high"]
+    low = df["low"]
+    close = df["close"]
 
-    rsi = rsi.mask(
-        (avg_gain == 0) & (avg_loss > 0), 0
-    )
-
-    return rsi
-
-
-def calculate_adx(high, low, close, period=14):
     up = high.diff()
     down = -low.diff()
 
-    plus_dm = up.where(
-        (up > down) & (up > 0), 0
-    )
-
-    minus_dm = down.where(
-        (down > up) & (down > 0), 0
-    )
+    plus_dm = up.where((up > down) & (up > 0), 0)
+    minus_dm = down.where((down > up) & (down > 0), 0)
 
     tr = pd.concat([
         high - low,
@@ -116,288 +53,169 @@ def calculate_adx(high, low, close, period=14):
         (low - close.shift()).abs()
     ], axis=1).max(axis=1)
 
-    atr = tr.ewm(
-        alpha=1 / period,
-        min_periods=period,
-        adjust=False
-    ).mean()
+    atr = tr.ewm(alpha=1/period, adjust=False).mean()
+    plus_di = 100 * plus_dm.ewm(alpha=1/period, adjust=False).mean() / atr
+    minus_di = 100 * minus_dm.ewm(alpha=1/period, adjust=False).mean() / atr
 
-    plus_di = 100 * plus_dm.ewm(
-        alpha=1 / period,
-        min_periods=period,
-        adjust=False
-    ).mean() / atr
-
-    minus_di = 100 * minus_dm.ewm(
-        alpha=1 / period,
-        min_periods=period,
-        adjust=False
-    ).mean() / atr
-
-    dx = (
-        100 * (plus_di - minus_di).abs()
-        / (plus_di + minus_di).replace(0, float("nan"))
-    )
-
-    adx = dx.ewm(
-        alpha=1 / period,
-        min_periods=period,
-        adjust=False
-    ).mean()
+    dx = 100 * (plus_di - minus_di).abs() / (plus_di + minus_di).replace(0, float("nan"))
+    adx = dx.ewm(alpha=1/period, adjust=False).mean()
 
     return adx, plus_di, minus_di
 
-
-def calculate_obv(close, volume):
-    direction = close.diff().apply(
-        lambda x: 1 if x > 0 else (-1 if x < 0 else 0)
-    )
-
-    return (direction * volume).cumsum()
-
-
-def analyze(market):
-    df = get_candles(market)
-
-    if df is None:
-        return None
-
+def analyze(market, df):
     close = df["trade_price"].astype(float)
     high = df["high_price"].astype(float)
     low = df["low_price"].astype(float)
     volume = df["candle_acc_trade_volume"].astype(float)
 
-    price = close.iloc[-1]
+    price = float(close.iloc[-1])
+    if price <= 0:
+        return None
 
-    # 이동평균선
-    ma = {
-        p: close.rolling(p).mean()
-        for p in MA_PERIODS
-    }
+    ma = {n: close.rolling(n).mean() for n in
+          [5, 10, 15, 20, 25, 60, 120]}
 
-    # RSI
+    ma200 = close.rolling(200).mean()
+    ma[200] = ma200
+
     rsi = calculate_rsi(close)
-    rsi_now = rsi.iloc[-1]
-
-    # MACD
     ema12 = close.ewm(span=12, adjust=False).mean()
     ema26 = close.ewm(span=26, adjust=False).mean()
-
     macd = ema12 - ema26
     signal = macd.ewm(span=9, adjust=False).mean()
-    histogram = macd - signal
+    hist = macd - signal
 
-    # 거래량: 이전 20일 평균 대비
-    avg_volume = volume.iloc[-21:-1].mean()
+    obv = (volume * close.diff().apply(
+        lambda x: 1 if x > 0 else (-1 if x < 0 else 0)
+    )).cumsum()
 
-    if pd.isna(avg_volume) or avg_volume <= 0:
-        return None
+    adx, plus_di, minus_di = calculate_adx(df.rename(
+        columns={"high_price": "high", "low_price": "low",
+                 "trade_price": "close"}
+    ))
 
-    volume_ratio = volume.iloc[-1] / avg_volume
+    bb_mid = close.rolling(20).mean()
+    bb_std = close.rolling(20).std()
+    bb_upper = bb_mid + 2 * bb_std
+    bb_lower = bb_mid - 2 * bb_std
+    bb_width = (bb_upper - bb_lower) / bb_mid
 
-    # OBV
-    obv = calculate_obv(close, volume)
+    current_rsi = float(rsi.iloc[-1])
+    current_macd = float(macd.iloc[-1])
+    current_signal = float(signal.iloc[-1])
+    current_hist = float(hist.iloc[-1])
+    current_adx = float(adx.iloc[-1])
+    current_plus = float(plus_di.iloc[-1])
+    current_minus = float(minus_di.iloc[-1])
 
-    # ADX
-    adx, plus_di, minus_di = calculate_adx(
-        high, low, close
-    )
-
-    adx_now = adx.iloc[-1]
-    plus_now = plus_di.iloc[-1]
-    minus_now = minus_di.iloc[-1]
-
-    if pd.isna(rsi_now) or pd.isna(adx_now):
-        return None
-
-    # 볼린저 밴드
-    middle = close.rolling(20).mean()
-    std = close.rolling(20).std()
-
-    upper = middle + 2 * std
-    lower = middle - 2 * std
-
-    band_width = (
-        (upper - lower) /
-        middle.replace(0, float("nan"))
-    )
-
-    width_avg = band_width.iloc[-20:-1].mean()
-
-    # 20일 고점: 현재 봉 제외
-    previous_high = high.iloc[-21:-1].max()
-    breakout = price > previous_high
-
-    # ======================================
-    # 종합 점수: 100점
-    # ======================================
+    volume_avg = float(volume.iloc[-21:-1].mean())
+    volume_ratio = float(volume.iloc[-1] / volume_avg) if volume_avg > 0 else 0
 
     score = 0
-    details = {}
+    reasons = []
 
-    # 1. 이동평균선: 20점
-    ma_score = sum(
-        2 for p in MA_PERIODS
-        if price > ma[p].iloc[-1]
-    )
-
-    if (
-        ma[5].iloc[-1] > ma[20].iloc[-1]
-        and ma[20].iloc[-1] > ma[60].iloc[-1]
-    ):
+    # MA: 20점
+    ma_score = sum(2 for n in ma if pd.notna(ma[n].iloc[-1])
+                   and price > ma[n].iloc[-1])
+    if price > ma[20].iloc[-1] > ma[60].iloc[-1]:
         ma_score += 2
-
     if ma[5].iloc[-1] > ma[5].iloc[-2]:
         ma_score += 1
-
     if ma[20].iloc[-1] > ma[20].iloc[-2]:
         ma_score += 1
+    score += min(ma_score, 20)
 
-    ma_score = min(ma_score, 20)
-    score += ma_score
-    details["MA"] = ma_score
-
-    # 2. MACD: 15점
+    # MACD: 15점
     macd_score = 0
-
-    if macd.iloc[-1] > signal.iloc[-1]:
+    if current_macd > current_signal:
         macd_score += 7
-
-    if histogram.iloc[-1] > histogram.iloc[-2]:
+    if hist.iloc[-1] > hist.iloc[-2]:
         macd_score += 4
-
-    if macd.iloc[-1] > 0:
+    if current_macd > 0:
         macd_score += 4
-
     score += macd_score
-    details["MACD"] = macd_score
 
-    # 3. RSI: 10점
-    if 50 <= rsi_now <= 65:
-        rsi_score = 10
-    elif 45 <= rsi_now < 50 or 65 < rsi_now <= 70:
-        rsi_score = 7
-    elif 40 <= rsi_now < 45 or 70 < rsi_now <= 75:
-        rsi_score = 4
-    else:
-        rsi_score = 0
+    # RSI: 10점
+    if 50 <= current_rsi <= 65:
+        score += 10
+    elif 45 <= current_rsi < 50 or 65 < current_rsi <= 70:
+        score += 7
+    elif 40 <= current_rsi < 45 or 70 < current_rsi <= 75:
+        score += 4
 
-    score += rsi_score
-    details["RSI"] = rsi_score
-
-    # 4. 거래량: 15점
+    # 거래량: 15점
     if volume_ratio >= 3:
-        volume_score = 15
+        score += 15
     elif volume_ratio >= 2:
-        volume_score = 12
+        score += 12
     elif volume_ratio >= 1.5:
-        volume_score = 9
+        score += 9
     elif volume_ratio >= 1.2:
-        volume_score = 5
-    else:
-        volume_score = 0
+        score += 5
 
-    score += volume_score
-    details["거래량"] = volume_score
-
-    # 5. OBV: 10점
-    obv_score = 0
-
+    # OBV: 10점
     if obv.iloc[-1] > obv.iloc[-6]:
-        obv_score += 5
-
+        score += 5
     if obv.iloc[-1] > obv.iloc[-21:-1].mean():
-        obv_score += 5
+        score += 5
 
-    score += obv_score
-    details["OBV"] = obv_score
+    # ADX: 10점
+    if current_adx >= 25:
+        score += 6
+    elif current_adx >= 20:
+        score += 3
+    if current_plus > current_minus:
+        score += 4
 
-    # 6. ADX: 10점
-    adx_score = 0
+    # 볼린저밴드: 10점
+    if bb_width.iloc[-1] < bb_width.iloc[-21:-1].mean() * 0.8:
+        score += 5
+    if price > bb_upper.iloc[-1]:
+        score += 5
 
-    if adx_now >= 25:
-        adx_score += 6
-    elif adx_now >= 20:
-        adx_score += 3
+    # 20일 고점 돌파: 10점
+    previous_high = high.iloc[-21:-1].max()
+    breakout = price > previous_high
+    if breakout:
+        score += 10
 
-    if plus_now > minus_now:
-        adx_score += 4
+    score = min(score, 100)
 
-    score += adx_score
-    details["ADX"] = adx_score
+    grade = "A" if score >= 80 else (
+        "B" if score >= 70 else (
+            "C" if score >= 60 else "-"
+        )
+    )
 
-    # 7. 볼린저 밴드: 10점
-    bb_score = 0
+    extension = (price / ma[5].iloc[-1] - 1) * 100 if ma[5].iloc[-1] > 0 else 0
 
-    if (
-        pd.notna(width_avg)
-        and band_width.iloc[-1] < width_avg * 0.8
-    ):
-        bb_score += 5
-
-    if price > upper.iloc[-1]:
-        bb_score += 5
-
-    score += bb_score
-    details["BB"] = bb_score
-
-    # 8. 20일 고점 돌파: 10점
-    breakout_score = 10 if breakout else 0
-
-    score += breakout_score
-    details["돌파"] = breakout_score
-
-    # 등급
-    if score >= 80:
-        grade = "A"
-    elif score >= 70:
-        grade = "B"
-    elif score >= 60:
-        grade = "C"
-    else:
-        grade = None
-
-    # ======================================
-    # 매수 타이밍 참고 분류
-    # ======================================
-
-    ma5 = ma[5].iloc[-1]
-    ma20 = ma[20].iloc[-1]
-
-    extension = (price / ma5 - 1) * 100
-
-    if rsi_now >= 70 or extension >= 8:
+    if current_rsi >= 70 or extension >= 8:
         entry = "추격 주의"
-
-    elif (
-        grade in ["A", "B"]
-        and price > ma20
-        and macd.iloc[-1] > signal.iloc[-1]
-        and volume_ratio >= 1.2
-        and 40 <= rsi_now < 70
-        and extension <= 5
-    ):
+    elif (grade in ["A", "B"] and price > ma[20].iloc[-1]
+          and current_macd > current_signal
+          and volume_ratio >= 1.2
+          and 40 <= current_rsi < 70
+          and extension <= 5):
         entry = "진입 후보"
-
     else:
         entry = "관찰"
 
     return {
         "market": market,
-        "price": int(price),
+        "price": price,
         "score": score,
         "grade": grade,
         "entry": entry,
-        "rsi": round(float(rsi_now), 1),
-        "adx": round(float(adx_now), 1),
-        "volume": round(float(volume_ratio), 2),
-        "extension": round(float(extension), 1),
+        "rsi": current_rsi,
+        "volume_ratio": volume_ratio,
+        "macd": current_macd,
+        "signal": current_signal,
+        "adx": current_adx,
+        "obv_up": obv.iloc[-1] > obv.iloc[-6],
         "breakout": breakout,
-        "ma": ma,
-        "details": details,
-        "oversold": rsi_now <= 30
+        "ma20": float(ma[20].iloc[-1]),
+        "ma60": float(ma[60].iloc[-1])
     }
-
 
 def main():
     now = datetime.now(TZ)
@@ -408,7 +226,6 @@ def main():
     print("=" * 60)
 
     markets = get_markets()
-
     print("검색 대상:", len(markets))
 
     results = []
@@ -417,85 +234,54 @@ def main():
 
     for i, market in enumerate(markets, 1):
         try:
-            result = analyze(market)
-
-            if result:
-                if result["grade"]:
+            df = get_candles(market)
+            if df is not None:
+                result = analyze(market, df)
+                if result:
                     results.append(result)
-
-                if result["oversold"]:
-                    oversold.append(result)
-
+                    if result["rsi"] <= 30:
+                        oversold.append(result)
         except Exception as e:
             errors += 1
-            print(market, "오류:", str(e))
+            print(f"오류 {market}: {e}")
 
+        if i % 30 == 0:
+            print(f"진행: {i}/{len(markets)}")
         time.sleep(0.15)
 
-        if i % 20 == 0:
-            print(f"진행 상황: {i}/{len(markets)}")
+    print("\n========== 종합 등급 결과 ==========")
 
-    results.sort(
-        key=lambda x: (-x["score"], -x["volume"])
-    )
-
-    # 등급별 상위 5개
     for grade in ["A", "B", "C"]:
-        print(f"\n========== {grade}등급 ==========")
+        group = sorted(
+            [x for x in results if x["grade"] == grade],
+            key=lambda x: (x["score"], x["volume_ratio"]),
+            reverse=True
+        )[:5]
 
-        selected = [
-            x for x in results
-            if x["grade"] == grade
-        ][:TOP_N]
-
-        if not selected:
-            print("조건에 맞는 종목 없음")
-            continue
-
-        for x in selected:
+        print(f"\n--- {grade} 등급 TOP {len(group)} ---")
+        for x in group:
             print(
-                f'\n{x["market"]} | {x["score"]}점 | '
-                f'{x["entry"]} | 가격 {x["price"]:,}원'
+                f'{x["grade"]} | {x["market"]} | '
+                f'점수 {x["score"]}/100 | 가격 {x["price"]:,.0f} | '
+                f'RSI {x["rsi"]:.1f} | 거래량 {x["volume_ratio"]:.2f}배 | '
+                f'ADX {x["adx"]:.1f} | {x["entry"]}'
+            )
+            print(
+                f'  MACD {x["macd"]:.4f} / Signal {x["signal"]:.4f} | '
+                f'OBV 상승 {"예" if x["obv_up"] else "아니오"} | '
+                f'20일 고점 돌파 {"예" if x["breakout"] else "아니오"}'
             )
 
-            print(
-                f'RSI {x["rsi"]} | ADX {x["adx"]} | '
-                f'거래량 {x["volume"]}배 | '
-                f'MA5 대비 {x["extension"]}% | '
-                f'20일 고점 돌파: {x["breakout"]}'
-            )
-
-            print(
-                "세부 점수:",
-                " / ".join(
-                    f"{k} {v}"
-                    for k, v in x["details"].items()
-                )
-            )
-
-    # 과매도 별도 표시
     print("\n========== RSI 30 이하 과매도 ==========")
-
-    for x in sorted(
-        oversold, key=lambda x: x["rsi"]
-    )[:10]:
-
+    for x in sorted(oversold, key=lambda x: x["rsi"])[:10]:
         print(
-            f'{x["market"]} | RSI {x["rsi"]} | '
-            f'가격 {x["price"]:,}원 | '
-            f'거래량 {x["volume"]}배'
+            f'{x["market"]} | 가격 {x["price"]:,.0f} | '
+            f'RSI {x["rsi"]:.1f} | 거래량 {x["volume_ratio"]:.2f}배'
         )
 
-    print("\n========== 검색 요약 ==========")
-    print("전체 검색:", len(markets))
-    print("등급 부여:", len(results))
-    print("A등급:", sum(x["grade"] == "A" for x in results))
-    print("B등급:", sum(x["grade"] == "B" for x in results))
-    print("C등급:", sum(x["grade"] == "C" for x in results))
-    print("오류:", errors)
-
     print("\n검색 완료!")
-
+    print("분석 성공:", len(results))
+    print("오류:", errors)
 
 if __name__ == "__main__":
     main()
