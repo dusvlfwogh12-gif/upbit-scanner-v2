@@ -1,122 +1,102 @@
-
 import requests
 import pandas as pd
+import time
 import json
 import os
-import time
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-# ============================================================
-# UPBIT COMPREHENSIVE COIN SCANNER V6
-# 전체 코인 분석 + 등급 변동 추적 + 이력 저장
-# ============================================================
-
-KST = timezone(timedelta(hours=9))
-NOW = datetime.now(KST)
-TODAY_START = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
-
-HISTORY_FILE = "scan_history.json"
+TZ = ZoneInfo("Asia/Seoul")
 BASE_URL = "https://api.upbit.com/v1"
 
-HEADERS = {"Accept": "application/json"}
+# ==============================
+# 기본 설정
+# ==============================
 
+REQUEST_DELAY = 0.15
+MIN_CANDLES = 60
+TOP_COUNT = 5
+CANDIDATE_COUNT = 10
+HISTORY_FILE = "scan_history.json"
+
+
+# ==============================
+# 업비트 마켓 조회
+# ==============================
 
 def get_markets():
-    url = f"{BASE_URL}/market/all"
-    response = requests.get(
-        url, params={"isDetails": "false"},
-        headers=HEADERS, timeout=15
-    )
-    response.raise_for_status()
-
-    markets = response.json()
+    r = requests.get(f"{BASE_URL}/market/all", timeout=15)
+    r.raise_for_status()
     return [
-        m["market"] for m in markets
-        if m["market"].startswith("KRW-")
+        x["market"]
+        for x in r.json()
+        if x["market"].startswith("KRW-")
     ]
 
 
+# ==============================
+# 완성된 일봉 조회
+# ==============================
+
 def get_candles(market):
-    url = f"{BASE_URL}/candles/days"
-
-    params = {
-        "market": market,
-        "count": 200,
-        "to": TODAY_START.astimezone(timezone.utc).isoformat()
-    }
-
-    response = requests.get(
-        url, params=params, headers=HEADERS, timeout=15
+    today_start = datetime.now(TZ).replace(
+        hour=0, minute=0, second=0, microsecond=0
     )
-    response.raise_for_status()
 
-    data = response.json()
+    r = requests.get(
+        f"{BASE_URL}/candles/days",
+        params={
+            "market": market,
+            "count": 200,
+            "to": today_start.isoformat()
+        },
+        timeout=15
+    )
+    r.raise_for_status()
 
+    data = r.json()
     if not data:
         return None
 
     df = pd.DataFrame(data)
-    df = df.sort_values("candle_date_time_utc").reset_index(drop=True)
+    df = df.sort_values("candle_date_time_kst").reset_index(drop=True)
 
-    df["close"] = df["trade_price"].astype(float)
-    df["high"] = df["high_price"].astype(float)
-    df["low"] = df["low_price"].astype(float)
-    df["volume"] = df["candle_acc_trade_volume"].astype(float)
-    df["turnover"] = df["candle_acc_trade_price"].astype(float)
+    if len(df) < MIN_CANDLES:
+        return None
 
     return df
 
 
-def calculate_indicators(df):
-    close = df["close"]
-    high = df["high"]
-    low = df["low"]
-    volume = df["volume"]
+# ==============================
+# RSI
+# ==============================
 
-    for period in [5, 10, 15, 20, 25, 60, 120, 200]:
-        df[f"MA{period}"] = close.rolling(period).mean()
-
-    # RSI
-    delta = close.diff()
+def calculate_rsi(series, period=14):
+    delta = series.diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
 
-    avg_gain = gain.ewm(alpha=1/14, min_periods=14).mean()
-    avg_loss = loss.ewm(alpha=1/14, min_periods=14).mean()
+    avg_gain = gain.ewm(alpha=1 / period, adjust=False).mean()
+    avg_loss = loss.ewm(alpha=1 / period, adjust=False).mean()
 
     rs = avg_gain / avg_loss.replace(0, float("nan"))
-    df["RSI"] = 100 - (100 / (1 + rs))
-    df["RSI"] = df["RSI"].fillna(100)
+    return 100 - (100 / (1 + rs))
 
-    # MACD
-    ema12 = close.ewm(span=12, adjust=False).mean()
-    ema26 = close.ewm(span=26, adjust=False).mean()
 
-    df["MACD"] = ema12 - ema26
-    df["SIGNAL"] = df["MACD"].ewm(
-        span=9, adjust=False
-    ).mean()
-    df["HIST"] = df["MACD"] - df["SIGNAL"]
+# ==============================
+# ADX
+# ==============================
 
-    # OBV
-    direction = close.diff().fillna(0)
-    obv_change = volume.where(
-        direction > 0,
-        -volume.where(direction < 0, 0)
-    )
-    df["OBV"] = obv_change.cumsum()
-    df["OBV_MA"] = df["OBV"].rolling(20).mean()
+def calculate_adx(df, period=14):
+    high = df["high"]
+    low = df["low"]
+    close = df["close"]
 
-    # ADX / ATR
-    up_move = high.diff()
-    down_move = -low.diff()
+    up = high.diff()
+    down = -low.diff()
 
-    plus_dm = up_move.where(
-        (up_move > down_move) & (up_move > 0), 0
-    )
-    minus_dm = down_move.where(
-        (down_move > up_move) & (down_move > 0), 0
-    )
+    plus_dm = up.where((up > down) & (up > 0), 0)
+    minus_dm = down.where((down > up) & (down > 0), 0)
 
     tr = pd.concat([
         high - low,
@@ -124,56 +104,27 @@ def calculate_indicators(df):
         (low - close.shift()).abs()
     ], axis=1).max(axis=1)
 
-    atr = tr.ewm(alpha=1/14, min_periods=14).mean()
-    plus_di = 100 * plus_dm.ewm(
-        alpha=1/14, min_periods=14
-    ).mean() / atr.replace(0, float("nan"))
+    atr = tr.ewm(alpha=1 / period, adjust=False).mean()
 
-    minus_di = 100 * minus_dm.ewm(
-        alpha=1/14, min_periods=14
-    ).mean() / atr.replace(0, float("nan"))
-
-    dx = 100 * (plus_di - minus_di).abs() / (
-        plus_di + minus_di
-    ).replace(0, float("nan"))
-
-    df["ADX"] = dx.ewm(
-        alpha=1/14, min_periods=14
-    ).mean()
-
-    df["ATR"] = atr
-
-    # Bollinger Bands
-    df["BB_MID"] = close.rolling(20).mean()
-    bb_std = close.rolling(20).std()
-
-    df["BB_UPPER"] = df["BB_MID"] + 2 * bb_std
-    df["BB_LOWER"] = df["BB_MID"] - 2 * bb_std
-
-    df["BB_WIDTH"] = (
-        (df["BB_UPPER"] - df["BB_LOWER"])
-        / df["BB_MID"].replace(0, float("nan"))
+    plus_di = (
+        100 * plus_dm.ewm(alpha=1 / period, adjust=False).mean() / atr
+    )
+    minus_di = (
+        100 * minus_dm.ewm(alpha=1 / period, adjust=False).mean() / atr
     )
 
-    # Volume and turnover
-    df["VOL_MA20"] = volume.rolling(20).mean()
-    df["VOL_RATIO"] = (
-        volume / df["VOL_MA20"].replace(0, float("nan"))
+    dx = (
+        100 * (plus_di - minus_di).abs()
+        / (plus_di + minus_di).replace(0, float("nan"))
     )
 
-    df["TURNOVER_MA20"] = df["turnover"].rolling(20).mean()
-
-    # Recent high
-    df["HIGH20"] = high.shift(1).rolling(20).max()
-
-    return df
+    adx = dx.ewm(alpha=1 / period, adjust=False).mean()
+    return adx, plus_di, minus_di, atr
 
 
-def safe_value(value, default=0):
-    if pd.isna(value):
-        return default
-    return float(value)
-
+# ==============================
+# 가격 표시
+# ==============================
 
 def format_price(price):
     if price >= 1000:
@@ -183,442 +134,502 @@ def format_price(price):
     elif price >= 0.01:
         return f"{price:.4f}"
     else:
-        return f"{price:.8f}".rstrip("0").rstrip(".")
+        return f"{price:.8f}"
 
 
-def analyze_market(market):
-    df = get_candles(market)
+# ==============================
+# 종합 분석 - V5 점수 계산식 유지
+# ==============================
 
-    if df is None or len(df) < 60:
+def analyze(market, df):
+    close = df["trade_price"].astype(float)
+    high = df["high_price"].astype(float)
+    low = df["low_price"].astype(float)
+    volume = df["candle_acc_trade_volume"].astype(float)
+    turnover = df["candle_acc_trade_price"].astype(float)
+
+    price = float(close.iloc[-1])
+    if price <= 0:
         return None
 
-    df = calculate_indicators(df)
-    last = df.iloc[-1]
-    prev = df.iloc[-2]
+    # 1. 이동평균선
+    periods = [5, 10, 15, 20, 25, 60, 120, 200]
+    ma = {n: close.rolling(n).mean() for n in periods}
+    ma200_available = pd.notna(ma[200].iloc[-1])
 
-    price = safe_value(last["close"])
-    rsi = safe_value(last["RSI"], 50)
-    macd = safe_value(last["MACD"])
-    signal = safe_value(last["SIGNAL"])
-    adx = safe_value(last["ADX"])
-    atr = safe_value(last["ATR"])
-    vol_ratio = safe_value(last["VOL_RATIO"], 0)
-    turnover = safe_value(last["TURNOVER_MA20"])
-    obv = safe_value(last["OBV"])
-    obv_ma = safe_value(last["OBV_MA"])
+    # 2. RSI
+    rsi = calculate_rsi(close)
+    current_rsi = float(rsi.iloc[-1])
 
-    score = 0
-    reasons = []
+    # 3. MACD
+    ema12 = close.ewm(span=12, adjust=False).mean()
+    ema26 = close.ewm(span=26, adjust=False).mean()
+    macd = ema12 - ema26
+    signal = macd.ewm(span=9, adjust=False).mean()
+    hist = macd - signal
 
-    # 1. Trend: 25 points
-    ma5 = safe_value(last["MA5"])
-    ma10 = safe_value(last["MA10"])
-    ma20 = safe_value(last["MA20"])
-    ma25 = safe_value(last["MA25"])
-    ma60 = safe_value(last["MA60"])
-    ma120 = safe_value(last["MA120"])
-    ma200 = safe_value(last["MA200"])
+    current_macd = float(macd.iloc[-1])
+    current_signal = float(signal.iloc[-1])
 
-    if price > ma20:
-        score += 5
-        reasons.append("20일선 위")
-
-    if ma5 > ma10 > ma20:
-        score += 5
-        reasons.append("단기 정배열")
-
-    if ma20 > ma60:
-        score += 5
-        reasons.append("중기 상승추세")
-
-    if ma60 > ma120:
-        score += 5
-        reasons.append("중장기 상승추세")
-
-    if ma120 > ma200 and ma200 > 0:
-        score += 5
-        reasons.append("장기 정배열")
-
-    # 2. Momentum: 20 points
-    if 45 <= rsi <= 65:
-        score += 10
-        reasons.append("RSI 양호")
-    elif 35 <= rsi < 45 or 65 < rsi <= 75:
-        score += 5
-
-    if macd > signal:
-        score += 10
-        reasons.append("MACD 상승")
-
-    # 3. Volume / turnover: 15 points
-    if vol_ratio >= 3:
-        score += 10
-        reasons.append("거래량 급증")
-    elif vol_ratio >= 2:
-        score += 8
-    elif vol_ratio >= 1.5:
-        score += 6
-    elif vol_ratio >= 1.2:
-        score += 4
-
-    if turnover >= 1_000_000_000:
-        score += 5
-        reasons.append("평균 거래대금 10억 이상")
-    elif turnover >= 300_000_000:
-        score += 3
-
-    # 4. OBV: 10 points
-    if obv > obv_ma:
-        score += 10
-        reasons.append("OBV 상승")
-
-    # 5. ADX: 10 points
-    if adx >= 30:
-        score += 10
-        reasons.append("강한 추세")
-    elif adx >= 25:
-        score += 8
-    elif adx >= 20:
-        score += 5
-
-    # 6. Bollinger: 5 points
-    bb_upper = safe_value(last["BB_UPPER"])
-    bb_width = safe_value(last["BB_WIDTH"])
-
-    if bb_upper > 0 and price > safe_value(last["BB_MID"]) and price < bb_upper:
-        score += 3
-
-    if bb_width > 0 and bb_width < 0.12:
-        score += 2
-        reasons.append("볼린저밴드 수축")
-
-    # 7. Trading pattern: 15 points
-    high20 = safe_value(last["HIGH20"])
-
-    breakout = high20 > 0 and price > high20
-    if breakout:
-        score += 8
-        reasons.append("20일 고점 돌파")
-
-    ma20_prev = safe_value(prev["MA20"])
-    ma20_rising = ma20 > ma20_prev
-
-    ma20_distance = (
-        (price - ma20) / ma20 * 100 if ma20 > 0 else 999
+    # 4. OBV
+    direction = close.diff().apply(
+        lambda x: 1 if x > 0 else (-1 if x < 0 else 0)
     )
+    obv = (volume * direction).cumsum()
+    obv_up = obv.iloc[-1] > obv.iloc[-6]
+
+    # 5. ADX / ATR
+    renamed = df.rename(columns={
+        "high_price": "high",
+        "low_price": "low",
+        "trade_price": "close"
+    })
+    adx, plus_di, minus_di, atr = calculate_adx(renamed)
+
+    current_adx = float(adx.iloc[-1])
+    current_plus = float(plus_di.iloc[-1])
+    current_minus = float(minus_di.iloc[-1])
+    current_atr = float(atr.iloc[-1])
+
+    # 6. 볼린저밴드
+    bb_mid = close.rolling(20).mean()
+    bb_std = close.rolling(20).std()
+    bb_upper = bb_mid + 2 * bb_std
+    bb_lower = bb_mid - 2 * bb_std
+    bb_width = (bb_upper - bb_lower) / bb_mid
+
+    bb_squeeze = (
+        bb_width.iloc[-1]
+        < bb_width.iloc[-21:-1].mean() * 0.8
+    )
+    bb_breakout = price > bb_upper.iloc[-1]
+
+    # 7. 거래량 / 거래대금
+    volume_avg = float(volume.iloc[-21:-1].mean())
+    volume_ratio = (
+        float(volume.iloc[-1] / volume_avg)
+        if volume_avg > 0 else 0
+    )
+    avg_turnover = float(turnover.iloc[-20:].mean())
+
+    # 8. 추세 방향
+    ma5 = ma[5].iloc[-1]
+    ma20 = ma[20].iloc[-1]
+    ma60 = ma[60].iloc[-1]
+    ma120 = ma[120].iloc[-1]
+    ma200 = ma[200].iloc[-1]
+
+    ma20_rising = ma[20].iloc[-1] > ma[20].iloc[-2]
+    ma60_rising = ma[60].iloc[-1] > ma[60].iloc[-2]
+
+    full_alignment = (
+        ma200_available and ma5 > ma20 > ma60 > ma120 > ma200
+    )
+    partial_alignment = ma5 > ma20 > ma60
+
+    extension = (price / ma5 - 1) * 100 if ma5 > 0 else 0
+    ma20_distance = (price / ma20 - 1) * 100 if ma20 > 0 else 0
+
+    # 9. 신고가 / 눌림목
+    previous_high = high.iloc[-21:-1].max()
+    breakout = price > previous_high
 
     pullback = (
         price > ma60
         and ma20_rising
         and -2 <= ma20_distance <= 3
-        and 40 <= rsi <= 65
+        and 40 <= current_rsi <= 65
     )
 
-    if pullback:
+    # 10. V5 종합 점수 (최대 100점)
+    score = 0
+
+    # A. 추세: 25점
+    if price > ma20:
+        score += 4
+    if price > ma60:
+        score += 3
+    if price > ma120:
+        score += 2
+    if ma200_available and price > ma200:
+        score += 2
+    if ma5 > ma20:
+        score += 4
+    if ma20 > ma60:
+        score += 4
+    if ma60 > ma120:
+        score += 2
+    if ma20_rising:
+        score += 2
+    if ma60_rising:
+        score += 2
+
+    # B. 모멘텀: 20점
+    if current_macd > current_signal:
         score += 7
-        reasons.append("눌림목 조건")
+    if hist.iloc[-1] > hist.iloc[-2]:
+        score += 4
+    if current_macd > 0:
+        score += 3
+    if 45 <= current_rsi <= 65:
+        score += 6
+    elif 40 <= current_rsi < 45 or 65 < current_rsi <= 70:
+        score += 3
+
+    # C. 거래량 + 거래대금: 15점
+    if volume_ratio >= 3:
+        score += 7
+    elif volume_ratio >= 2:
+        score += 5
+    elif volume_ratio >= 1.5:
+        score += 3
+    elif volume_ratio >= 1.2:
+        score += 2
+
+    if avg_turnover >= 5_000_000_000:
+        score += 8
+    elif avg_turnover >= 1_000_000_000:
+        score += 7
+    elif avg_turnover >= 500_000_000:
+        score += 6
+    elif avg_turnover >= 100_000_000:
+        score += 4
+    elif avg_turnover >= 30_000_000:
+        score += 2
+
+    # D. OBV: 10점
+    if obv_up:
+        score += 5
+    if obv.iloc[-1] > obv.iloc[-21:-1].mean():
+        score += 5
+
+    # E. ADX: 10점
+    if current_adx >= 25:
+        score += 6
+    elif current_adx >= 20:
+        score += 3
+    if current_plus > current_minus:
+        score += 4
+
+    # F. 볼린저밴드: 5점
+    if bb_squeeze:
+        score += 2
+    if bb_breakout:
+        score += 3
+
+    # G. 매매 패턴: 15점
+    if breakout:
+        score += 10
+    elif pullback:
+        score += 8
+    if partial_alignment and -2 <= ma20_distance <= 3:
+        score += 5
 
     score = min(score, 100)
 
-    if score >= 80:
-        grade = "A"
-    elif score >= 65:
-        grade = "B"
-    else:
-        grade = "C"
+    # 11. 등급
+    grade = (
+        "A" if score >= 80 else
+        "B" if score >= 70 else
+        "C" if score >= 60 else
+        "-"
+    )
 
-    if breakout:
-        entry_type = "돌파형"
-    elif pullback:
-        entry_type = "눌림목형"
-    elif rsi >= 75:
-        entry_type = "과열주의"
-    else:
-        entry_type = "일반"
-
-    extension = ma20_distance
-
-    if rsi >= 75 or extension >= 10:
-        risk = "높음"
-    elif rsi >= 65 or extension >= 5:
-        risk = "주의"
-    else:
-        risk = "보통"
-
-    stop_price = price - (atr * 2) if atr > 0 else 0
-
-    entry = (
-        grade in ["A", "B"]
-        and pullback
-        and macd > signal
-        and vol_ratio >= 1.2
-        and extension <= 5
-    ) or (
+    # 12. 진입 유형
+    if current_rsi >= 70 or extension >= 8:
+        entry = "추격 주의"
+        setup = "과열"
+    elif (
         grade in ["A", "B"]
         and breakout
-        and macd > signal
-        and vol_ratio >= 1.5
-        and rsi < 75
+        and current_macd > current_signal
+        and volume_ratio >= 1.2
+        and current_rsi < 70
+    ):
+        entry = "진입 후보"
+        setup = "돌파형"
+    elif (
+        grade in ["A", "B"]
+        and pullback
+        and current_macd > current_signal
+        and volume_ratio >= 1.2
+        and extension <= 5
+    ):
+        entry = "진입 후보"
+        setup = "눌림목형"
+    else:
+        entry = "관찰"
+        setup = "일반"
+
+    # 13. 손절 참고선 / 위험도
+    stop_price = max(price - (2 * current_atr), 0)
+    stop_percent = (
+        (price - stop_price) / price * 100 if price > 0 else 0
     )
+
+    if stop_percent >= 8:
+        risk = "높음"
+    elif stop_percent >= 5:
+        risk = "보통"
+    else:
+        risk = "낮음"
 
     return {
         "market": market,
         "price": price,
         "score": score,
         "grade": grade,
-        "rsi": round(rsi, 1),
-        "volume_ratio": round(vol_ratio, 2),
-        "adx": round(adx, 1),
-        "macd": round(macd, 6),
-        "signal": round(signal, 6),
-        "obv_up": obv > obv_ma,
-        "breakout": breakout,
-        "pullback": pullback,
         "entry": entry,
-        "entry_type": entry_type,
+        "setup": setup,
         "risk": risk,
-        "stop_price": round(stop_price, 8),
-        "turnover_20d": round(turnover),
-        "ma200_available": ma200 > 0,
-        "reasons": reasons
+        "rsi": current_rsi,
+        "volume_ratio": volume_ratio,
+        "avg_turnover": avg_turnover,
+        "macd": current_macd,
+        "signal": current_signal,
+        "adx": current_adx,
+        "obv_up": bool(obv_up),
+        "breakout": bool(breakout),
+        "pullback": bool(pullback),
+        "full_alignment": bool(full_alignment),
+        "extension": extension,
+        "ma20_distance": ma20_distance,
+        "ma20": float(ma20),
+        "ma60": float(ma60),
+        "atr": current_atr,
+        "stop_price": stop_price,
+        "stop_percent": stop_percent,
+        "ma200_available": bool(ma200_available)
     }
 
 
-# ============================================================
-# HISTORY / GRADE CHANGE TRACKING
-# ============================================================
+# ==============================
+# 결과 출력
+# ==============================
+
+def print_result(x):
+    print(
+        f'{x["grade"]} | {x["market"]} | '
+        f'{x["score"]}/100 | '
+        f'가격 {format_price(x["price"])} | '
+        f'RSI {x["rsi"]:.1f} | '
+        f'거래량 {x["volume_ratio"]:.2f}배 | '
+        f'ADX {x["adx"]:.1f} | '
+        f'{x["entry"]}'
+    )
+    print(
+        f'  유형 {x["setup"]} | '
+        f'위험도 {x["risk"]} | '
+        f'MA20 이격 {x["ma20_distance"]:.1f}% | '
+        f'MA5 이격 {x["extension"]:.1f}%'
+    )
+    print(
+        f'  손절 참고 {format_price(x["stop_price"])} '
+        f'(-{x["stop_percent"]:.1f}%) | '
+        f'평균 거래대금 {x["avg_turnover"] / 100_000_000:.1f}억원'
+    )
+    print(
+        f'  MACD {x["macd"]:.4f} / '
+        f'Signal {x["signal"]:.4f} | '
+        f'OBV {"상승" if x["obv_up"] else "하락"} | '
+        f'20일 고점 돌파 {"예" if x["breakout"] else "아니오"} | '
+        f'눌림목 {"예" if x["pullback"] else "아니오"}'
+    )
+
+
+# ==============================
+# V7 이력 저장 / 등급 변화 추적
+# ==============================
 
 def load_history():
     if not os.path.exists(HISTORY_FILE):
-        return {"last_snapshot": {}, "events": []}
+        return {"latest": {}, "updated_at": None}
 
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        data.setdefault("last_snapshot", {})
-        data.setdefault("events", [])
-        return data
+        if isinstance(data, dict) and "latest" in data:
+            return data
 
+        # 예전 형식의 파일이면 새 형식으로 안전하게 초기화
+        return {"latest": {}, "updated_at": None}
     except (json.JSONDecodeError, OSError):
-        return {"last_snapshot": {}, "events": []}
+        print("이전 이력 파일을 읽지 못해 새 이력으로 시작합니다.")
+        return {"latest": {}, "updated_at": None}
 
 
-def compare_and_save(results):
+def compare_and_save_history(results, now):
     history = load_history()
-    previous = history["last_snapshot"]
+    previous = history.get("latest", {})
 
     current = {}
-
-    for coin in results:
-        current[coin["market"]] = {
-            "grade": coin["grade"],
-            "score": coin["score"],
-            "price": coin["price"]
+    for x in results:
+        current[x["market"]] = {
+            "grade": x["grade"],
+            "score": int(x["score"]),
+            "price": float(x["price"])
         }
 
-    new_a = []
-    dropped_a = []
-    grade_changes = []
+    print("\n========== 이전 스캔 대비 변화 ==========")
 
-    for market, data in current.items():
-        old = previous.get(market)
+    if not previous:
+        print("첫 이력 저장입니다. 다음 실행부터 등급 변화를 비교합니다.")
+    else:
+        previous_a = {
+            market for market, item in previous.items()
+            if item.get("grade") == "A"
+        }
+        current_a = {
+            market for market, item in current.items()
+            if item.get("grade") == "A"
+        }
 
-        if old is None:
-            if data["grade"] == "A":
-                new_a.append(market)
-            continue
+        new_a = sorted(current_a - previous_a)
+        dropped_a = sorted(previous_a - current_a)
 
-        old_grade = old.get("grade")
-        new_grade = data["grade"]
+        if new_a:
+            print("새로운 A등급:", ", ".join(new_a))
+        else:
+            print("새로운 A등급: 없음")
 
-        if old_grade != new_grade:
-            grade_changes.append(
-                (market, old_grade, new_grade,
-                 old.get("score", 0), data["score"])
-            )
+        if dropped_a:
+            print("A등급 이탈:", ", ".join(dropped_a))
+        else:
+            print("A등급 이탈: 없음")
 
-            if old_grade != "A" and new_grade == "A":
-                new_a.append(market)
+        changed = []
+        for market in sorted(set(previous) & set(current)):
+            old_grade = previous[market].get("grade", "-")
+            new_grade = current[market].get("grade", "-")
+            old_score = previous[market].get("score", 0)
+            new_score = current[market].get("score", 0)
 
-    for market, old in previous.items():
-        if old.get("grade") == "A":
-            if market not in current or current[market]["grade"] != "A":
-                dropped_a.append(market)
+            if old_grade != new_grade:
+                changed.append(
+                    f"{market}: {old_grade}({old_score}) → "
+                    f"{new_grade}({new_score})"
+                )
 
-    changed = current != previous
+        print("등급 변경:")
+        if changed:
+            for item in changed:
+                print(" ", item)
+        else:
+            print("  등급 변경 없음")
 
-    if changed:
-        timestamp = NOW.strftime("%Y-%m-%d %H:%M:%S")
-
-        history["events"].append({
-            "time": timestamp,
-            "new_a": new_a,
-            "dropped_a": dropped_a,
-            "grade_changes": [
-                {
-                    "market": item[0],
-                    "from": item[1],
-                    "to": item[2],
-                    "old_score": item[3],
-                    "new_score": item[4]
-                }
-                for item in grade_changes
-            ]
-        })
-
-        history["events"] = history["events"][-100:]
-        history["last_snapshot"] = current
-        history["last_updated"] = timestamp
+    history["latest"] = current
+    history["updated_at"] = now.isoformat()
 
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
-    print("\n========== A등급 변동 ==========")
-
-    if not previous:
-        print("첫 실행입니다. 다음 실행부터 등급 변동을 비교합니다.")
-
-    if new_a:
-        print("\n[신규 A등급 진입]")
-        for market in new_a:
-            print(f"+ {market}")
-
-    if dropped_a:
-        print("\n[A등급 이탈]")
-        for market in dropped_a:
-            print(f"- {market}")
-
-    if grade_changes:
-        print("\n[등급 변경]")
-        for market, old, new, old_score, new_score in grade_changes:
-            print(
-                f"{market}: {old}({old_score}) → "
-                f"{new}({new_score})"
-            )
-
-    if previous and not new_a and not dropped_a and not grade_changes:
-        print("등급 변동 없음")
-
-    if changed:
-        print("\n이력 파일 업데이트 완료")
-    else:
-        print("\n이전 결과와 동일하여 이력 업데이트 생략")
+    print("이력 파일 저장 완료:", HISTORY_FILE)
 
 
-# ============================================================
-# MAIN
-# ============================================================
+# ==============================
+# 메인 실행
+# ==============================
 
 def main():
+    now = datetime.now(TZ)
+
     print("=" * 65)
-    print("UPBIT COMPREHENSIVE COIN SCANNER V6")
-    print("실행 시간:", NOW.strftime("%Y-%m-%d %H:%M:%S"))
+    print("UPBIT COMPREHENSIVE COIN SCANNER V7")
+    print("실행 시간:", now.strftime("%Y-%m-%d %H:%M:%S"))
     print("=" * 65)
 
     markets = get_markets()
-    print(f"검색 대상: {len(markets)}")
+    print("검색 대상:", len(markets))
 
     results = []
+    oversold = []
+    candidates = []
     errors = 0
 
     for i, market in enumerate(markets, 1):
         try:
-            result = analyze_market(market)
+            df = get_candles(market)
+            if df is not None:
+                result = analyze(market, df)
+                if result:
+                    results.append(result)
 
-            if result:
-                results.append(result)
+                    if result["rsi"] <= 30:
+                        oversold.append(result)
+
+                    if result["entry"] == "진입 후보":
+                        candidates.append(result)
+
         except Exception as e:
             errors += 1
-            print(f"[오류] {market}: {str(e)[:100]}")
+            print(f"오류 {market}: {e}")
 
         if i % 30 == 0:
             print(f"진행: {i}/{len(markets)}")
+        time.sleep(REQUEST_DELAY)
 
-        time.sleep(0.08)
+    # 등급별 TOP 5
+    print("\n========== 종합 등급 결과 ==========")
 
-    results.sort(key=lambda x: x["score"], reverse=True)
+    for grade in ["A", "B", "C"]:
+        group = sorted(
+            [x for x in results if x["grade"] == grade],
+            key=lambda x: (x["score"], x["volume_ratio"]),
+            reverse=True
+        )[:TOP_COUNT]
 
-    a_list = [x for x in results if x["grade"] == "A"]
-    b_list = [x for x in results if x["grade"] == "B"]
-    c_list = [x for x in results if x["grade"] == "C"]
+        print(f"\n--- {grade} 등급 TOP {len(group)} ---")
+        for x in group:
+            print_result(x)
 
-    print("\n" + "=" * 65)
-    print("========== A등급 TOP 5 ==========")
+    # 진입 후보
+    print("\n========== 진입 후보 TOP 10 ==========")
+    candidates = sorted(
+        candidates,
+        key=lambda x: (x["score"], x["volume_ratio"]),
+        reverse=True
+    )[:CANDIDATE_COUNT]
 
-    for coin in a_list[:5]:
-        print(
-            f"{coin['market']:14} "
-            f"점수 {coin['score']:3}/100 | "
-            f"가격 {format_price(coin['price'])} | "
-            f"RSI {coin['rsi']} | "
-            f"거래량 {coin['volume_ratio']}배 | "
-            f"ADX {coin['adx']} | "
-            f"{coin['risk']}"
-        )
+    if candidates:
+        for x in candidates:
+            print_result(x)
+    else:
+        print("현재 진입 조건을 충족하는 종목이 없습니다.")
 
-    print("\n========== B등급 TOP 5 ==========")
+    # 과매도 종목
+    print("\n========== RSI 30 이하 과매도 TOP 10 ==========")
+    oversold = sorted(oversold, key=lambda x: x["rsi"])[:10]
 
-    for coin in b_list[:5]:
-        print(
-            f"{coin['market']:14} "
-            f"점수 {coin['score']:3}/100 | "
-            f"RSI {coin['rsi']} | "
-            f"거래량 {coin['volume_ratio']}배"
-        )
+    if oversold:
+        for x in oversold:
+            print(
+                f'{x["market"]} | '
+                f'가격 {format_price(x["price"])} | '
+                f'RSI {x["rsi"]:.1f} | '
+                f'거래량 {x["volume_ratio"]:.2f}배'
+            )
+    else:
+        print("과매도 종목이 없습니다.")
 
-    print("\n========== C등급 TOP 5 ==========")
+    # 통계
+    ma200_count = sum(1 for x in results if x["ma200_available"])
 
-    for coin in c_list[:5]:
-        print(
-            f"{coin['market']:14} "
-            f"점수 {coin['score']:3}/100"
-        )
+    print("\n========== 최종 통계 ==========")
+    print("검색 대상:", len(markets))
+    print("분석 성공:", len(results))
+    print("분석 오류:", errors)
+    print("A 등급:", sum(1 for x in results if x["grade"] == "A"))
+    print("B 등급:", sum(1 for x in results if x["grade"] == "B"))
+    print("C 등급:", sum(1 for x in results if x["grade"] == "C"))
+    print("진입 후보:", len(candidates))
+    print("과매도 종목:", len(oversold))
+    print("MA200 계산 가능:", ma200_count)
 
-    print("\n========== 진입 조건 후보 TOP 10 ==========")
+    # 스캔 완료 후 현재 결과를 이력 파일에 저장
+    compare_and_save_history(results, now)
 
-    entry_list = [x for x in results if x["entry"]]
-
-    for coin in entry_list[:10]:
-        print(
-            f"{coin['market']:14} "
-            f"{coin['grade']}등급 | "
-            f"{coin['score']}점 | "
-            f"{coin['entry_type']} | "
-            f"위험도 {coin['risk']}"
-        )
-
-    print("\n========== RSI 과매도 TOP 10 ==========")
-
-    oversold = [x for x in results if x["rsi"] <= 30]
-    oversold.sort(key=lambda x: x["rsi"])
-
-    for coin in oversold[:10]:
-        print(
-            f"{coin['market']:14} "
-            f"RSI {coin['rsi']} | "
-            f"{coin['grade']}등급 | "
-            f"{coin['score']}점"
-        )
-
-    print("\n========== 분석 통계 ==========")
-    print(f"분석 성공: {len(results)}")
-    print(f"오류: {errors}")
-    print(f"A등급: {len(a_list)}")
-    print(f"B등급: {len(b_list)}")
-    print(f"C등급: {len(c_list)}")
-    print(f"진입 조건 후보: {len(entry_list)}")
-    print(f"RSI 과매도: {len(oversold)}")
-    print(
-        "MA200 계산 가능:",
-        sum(1 for x in results if x["ma200_available"])
-    )
-
-    # 마지막에 이력 비교 및 저장
-    compare_and_save(results)
-
-    print("\nV6 분석 완료")
-    print("=" * 65)
+    print("\n스캔 완료!")
 
 
 if __name__ == "__main__":
