@@ -634,3 +634,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+try:
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+
+    if token and chat_id:
+        response = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data={
+                "chat_id": chat_id,
+                "text": "업비트 V7 스캐너 텔레그램 연결 성공!"
+            },
+            timeout=15
+        )
+        print("텔레그램 전송 결과:", response.status_code)
+    else:
+        print("텔레그램 비밀키 설정 확인 필요")
+
+except Exception:
+    print("텔레그램 전송 오류")
