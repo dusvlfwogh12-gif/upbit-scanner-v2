@@ -1,10 +1,8 @@
-
 name: Upbit Coin Scanner
 
 on:
   schedule:
     - cron: '0 0,4,10,13 * * *'
-
   workflow_dispatch:
 
 permissions:
@@ -27,6 +25,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run scanner
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py
 
       - name: Save scan history
