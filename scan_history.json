@@ -7,13 +7,13 @@
     },
     "KRW-WAXP": {
       "grade": "-",
-      "score": 22,
-      "price": 3.98
+      "score": 29,
+      "price": 4.02
     },
     "KRW-CARV": {
       "grade": "-",
-      "score": 49,
-      "price": 28.8
+      "score": 47,
+      "price": 28.7
     },
     "KRW-LSK": {
       "grade": "-",
@@ -28,27 +28,27 @@
     "KRW-WIF": {
       "grade": "-",
       "score": 47,
-      "price": 162.0
+      "price": 160.0
     },
     "KRW-TRAC": {
       "grade": "-",
       "score": 59,
-      "price": 308.0
+      "price": 305.0
     },
     "KRW-BORA": {
       "grade": "-",
       "score": 23,
-      "price": 23.0
+      "price": 22.8
     },
     "KRW-PUNDIX": {
       "grade": "-",
       "score": 50,
-      "price": 85.6
+      "price": 86.1
     },
     "KRW-PROS": {
       "grade": "-",
-      "score": 44,
-      "price": 770.0
+      "score": 47,
+      "price": 773.0
     },
     "KRW-USD1": {
       "grade": "-",
@@ -58,7 +58,7 @@
     "KRW-PROM": {
       "grade": "-",
       "score": 38,
-      "price": 5610.0
+      "price": 5600.0
     },
     "KRW-BAT": {
       "grade": "-",
@@ -68,7 +68,7 @@
     "KRW-HUNT": {
       "grade": "-",
       "score": 52,
-      "price": 86.7
+      "price": 86.8
     },
     "KRW-PENGU": {
       "grade": "-",
@@ -78,7 +78,7 @@
     "KRW-FIL": {
       "grade": "-",
       "score": 46,
-      "price": 585.0
+      "price": 582.0
     },
     "KRW-BEAM": {
       "grade": "-",
@@ -88,12 +88,12 @@
     "KRW-META2": {
       "grade": "-",
       "score": 51,
-      "price": 3312.0
+      "price": 3323.0
     },
     "KRW-DOOD": {
       "grade": "-",
       "score": 21,
-      "price": 1.37
+      "price": 1.38
     },
     "KRW-WAVES": {
       "grade": "-",
@@ -102,13 +102,13 @@
     },
     "KRW-USDC": {
       "grade": "-",
-      "score": 34,
-      "price": 1352.0
+      "score": 32,
+      "price": 1348.0
     },
     "KRW-MOVE": {
       "grade": "-",
       "score": 52,
-      "price": 5.07
+      "price": 5.1
     },
     "KRW-TREE": {
       "grade": "-",
@@ -132,13 +132,13 @@
     },
     "KRW-USDT": {
       "grade": "-",
-      "score": 36,
-      "price": 1350.0
+      "score": 34,
+      "price": 1349.0
     },
     "KRW-USDS": {
       "grade": "-",
       "score": 31,
-      "price": 1350.0
+      "price": 1349.0
     },
     "KRW-2Z": {
       "grade": "-",
@@ -148,32 +148,32 @@
     "KRW-BOUNTY": {
       "grade": "-",
       "score": 51,
-      "price": 12.7
+      "price": 12.6
     },
     "KRW-KAITO": {
       "grade": "-",
       "score": 33,
-      "price": 146.0
+      "price": 147.0
     },
     "KRW-LPT": {
       "grade": "-",
       "score": 13,
-      "price": 882.0
+      "price": 880.0
     },
     "KRW-FOLD": {
       "grade": "-",
       "score": 35,
-      "price": 30.3
+      "price": 30.2
     },
     "KRW-ETHFI": {
       "grade": "-",
       "score": 24,
-      "price": 430.0
+      "price": 433.0
     },
     "KRW-DKA": {
       "grade": "-",
       "score": 29,
-      "price": 2.81
+      "price": 2.82
     },
     "KRW-ANKR": {
       "grade": "-",
@@ -183,7 +183,7 @@
     "KRW-ALGO": {
       "grade": "B",
       "score": 73,
-      "price": 153.0
+      "price": 152.0
     },
     "KRW-SHIB": {
       "grade": "-",
@@ -193,12 +193,12 @@
     "KRW-QUID": {
       "grade": "-",
       "score": 43,
-      "price": 47.9
+      "price": 48.2
     },
     "KRW-UNI": {
       "grade": "-",
       "score": 52,
-      "price": 6135.0
+      "price": 6145.0
     },
     "KRW-BIO": {
       "grade": "-",
@@ -208,12 +208,12 @@
     "KRW-WLFI": {
       "grade": "-",
       "score": 28,
-      "price": 8.44
+      "price": 8.43
     },
     "KRW-UP2": {
       "grade": "-",
       "score": 52,
-      "price": 53.1
+      "price": 53.2
     },
     "KRW-TOKAMAK": {
       "grade": "-",
@@ -223,12 +223,12 @@
     "KRW-SKY": {
       "grade": "-",
       "score": 19,
-      "price": 57.6
+      "price": 57.5
     },
     "KRW-CYBER": {
       "grade": "-",
       "score": 26,
-      "price": 204.0
+      "price": 203.0
     },
     "KRW-SKR": {
       "grade": "-",
@@ -238,17 +238,17 @@
     "KRW-DOGE": {
       "grade": "-",
       "score": 24,
-      "price": 62.4
+      "price": 62.5
     },
     "KRW-WLD": {
       "grade": "-",
       "score": 49,
-      "price": 325.0
+      "price": 324.0
     },
     "KRW-PEPE": {
       "grade": "-",
       "score": 40,
-      "price": 0.00509
+      "price": 0.00508
     },
     "KRW-HBAR": {
       "grade": "-",
@@ -258,7 +258,7 @@
     "KRW-KMNO": {
       "grade": "-",
       "score": 53,
-      "price": 24.2
+      "price": 24.0
     },
     "KRW-BCH": {
       "grade": "-",
@@ -268,12 +268,12 @@
     "KRW-NEWT": {
       "grade": "-",
       "score": 24,
-      "price": 37.5
+      "price": 37.4
     },
     "KRW-SEI": {
       "grade": "-",
-      "score": 15,
-      "price": 39.2
+      "score": 20,
+      "price": 39.3
     },
     "KRW-JPYC": {
       "grade": "-",
@@ -288,12 +288,12 @@
     "KRW-AAVE": {
       "grade": "-",
       "score": 34,
-      "price": 122300.0
+      "price": 122600.0
     },
     "KRW-JTO": {
       "grade": "-",
-      "score": 56,
-      "price": 232.0
+      "score": 52,
+      "price": 231.0
     },
     "KRW-JUP": {
       "grade": "-",
@@ -303,12 +303,12 @@
     "KRW-BFC": {
       "grade": "-",
       "score": 46,
-      "price": 18.5
+      "price": 18.4
     },
     "KRW-VVV": {
       "grade": "C",
       "score": 65,
-      "price": 48650.0
+      "price": 47900.0
     },
     "KRW-AI": {
       "grade": "-",
@@ -318,17 +318,17 @@
     "KRW-PIEVERSE": {
       "grade": "B",
       "score": 75,
-      "price": 6520.0
+      "price": 6500.0
     },
     "KRW-ALT": {
       "grade": "-",
-      "score": 26,
-      "price": 5.02
+      "score": 30,
+      "price": 5.04
     },
     "KRW-B3": {
       "grade": "-",
-      "score": 41,
-      "price": 0.478
+      "score": 37,
+      "price": 0.476
     },
     "KRW-LAYER": {
       "grade": "-",
@@ -343,17 +343,17 @@
     "KRW-POWR": {
       "grade": "-",
       "score": 46,
-      "price": 52.4
+      "price": 52.3
     },
     "KRW-EUL": {
       "grade": "-",
       "score": 39,
-      "price": 899.0
+      "price": 897.0
     },
     "KRW-ATOM": {
       "grade": "-",
       "score": 15,
-      "price": 1224.0
+      "price": 1220.0
     },
     "KRW-ARKM": {
       "grade": "-",
@@ -373,12 +373,12 @@
     "KRW-NXPC": {
       "grade": "-",
       "score": 20,
-      "price": 132.0
+      "price": 133.0
     },
     "KRW-A": {
       "grade": "-",
       "score": 20,
-      "price": 71.0
+      "price": 71.3
     },
     "KRW-TRUMP": {
       "grade": "-",
@@ -387,48 +387,48 @@
     },
     "KRW-F": {
       "grade": "-",
-      "score": 36,
-      "price": 2.41
+      "score": 33,
+      "price": 2.4
     },
     "KRW-G": {
       "grade": "-",
-      "score": 43,
-      "price": 3.23
+      "score": 45,
+      "price": 3.25
     },
     "KRW-CELO": {
       "grade": "-",
       "score": 44,
-      "price": 66.3
+      "price": 66.5
     },
     "KRW-AERO": {
       "grade": "-",
       "score": 38,
-      "price": 515.0
+      "price": 514.0
     },
     "KRW-CTC": {
       "grade": "-",
       "score": 53,
-      "price": 84.6
+      "price": 84.1
     },
     "KRW-NIL": {
       "grade": "-",
       "score": 24,
-      "price": 44.0
+      "price": 44.1
     },
     "KRW-ANIME": {
       "grade": "-",
       "score": 36,
-      "price": 2.67
+      "price": 2.66
     },
     "KRW-APT": {
       "grade": "-",
       "score": 18,
-      "price": 439.0
+      "price": 440.0
     },
     "KRW-MOCA": {
       "grade": "-",
       "score": 34,
-      "price": 5.88
+      "price": 5.84
     },
     "KRW-API3": {
       "grade": "-",
@@ -438,17 +438,17 @@
     "KRW-AHT": {
       "grade": "-",
       "score": 32,
-      "price": 0.68
+      "price": 0.686
     },
     "KRW-EGLD": {
       "grade": "-",
       "score": 44,
-      "price": 3337.0
+      "price": 3328.0
     },
     "KRW-BLEND": {
       "grade": "-",
       "score": 35,
-      "price": 48.5
+      "price": 48.6
     },
     "KRW-ERA": {
       "grade": "-",
@@ -463,17 +463,17 @@
     "KRW-FF": {
       "grade": "-",
       "score": 23,
-      "price": 35.6
+      "price": 35.7
     },
     "KRW-CP": {
       "grade": "-",
       "score": 40,
-      "price": 5.77
+      "price": 5.74
     },
     "KRW-CASHCAT": {
       "grade": "-",
       "score": 33,
-      "price": 61.8
+      "price": 61.6
     },
     "KRW-CT": {
       "grade": "-",
@@ -483,52 +483,52 @@
     "KRW-PLUME": {
       "grade": "-",
       "score": 28,
-      "price": 10.6
+      "price": 10.7
     },
     "KRW-ESP": {
       "grade": "-",
       "score": 10,
-      "price": 97.3
+      "price": 97.1
     },
     "KRW-CC": {
       "grade": "-",
       "score": 57,
-      "price": 117.0
+      "price": 116.0
     },
     "KRW-NEO": {
       "grade": "-",
       "score": 27,
-      "price": 1806.0
+      "price": 1791.0
     },
     "KRW-ETC": {
       "grade": "-",
       "score": 28,
-      "price": 6260.0
+      "price": 6265.0
     },
     "KRW-IOTA": {
       "grade": "-",
       "score": 16,
-      "price": 31.1
+      "price": 31.0
     },
     "KRW-IOST": {
       "grade": "-",
       "score": 27,
-      "price": 0.686
+      "price": 0.688
     },
     "KRW-AKT": {
       "grade": "-",
       "score": 29,
-      "price": 472.0
+      "price": 470.0
     },
     "KRW-COW": {
       "grade": "-",
       "score": 47,
-      "price": 154.0
+      "price": 153.0
     },
     "KRW-VIRTUAL": {
       "grade": "-",
       "score": 47,
-      "price": 409.0
+      "price": 411.0
     },
     "KRW-RLUSD": {
       "grade": "-",
@@ -548,12 +548,12 @@
     "KRW-NEAR": {
       "grade": "-",
       "score": 37,
-      "price": 3096.0
+      "price": 3092.0
     },
     "KRW-PRL": {
       "grade": "-",
       "score": 46,
-      "price": 74.1
+      "price": 74.2
     },
     "KRW-AGLD": {
       "grade": "-",
@@ -563,7 +563,7 @@
     "KRW-ID": {
       "grade": "-",
       "score": 40,
-      "price": 23.1
+      "price": 23.2
     },
     "KRW-IO": {
       "grade": "-",
@@ -572,18 +572,18 @@
     },
     "KRW-IN": {
       "grade": "-",
-      "score": 27,
-      "price": 20.8
+      "score": 23,
+      "price": 20.6
     },
     "KRW-WAL": {
       "grade": "-",
       "score": 28,
-      "price": 24.5
+      "price": 24.6
     },
     "KRW-PENDLE": {
       "grade": "-",
       "score": 50,
-      "price": 1307.0
+      "price": 1309.0
     },
     "KRW-PYUSD": {
       "grade": "-",
@@ -592,8 +592,8 @@
     },
     "KRW-AWE": {
       "grade": "-",
-      "score": 35,
-      "price": 56.9
+      "score": 38,
+      "price": 57.1
     },
     "KRW-THETA": {
       "grade": "-",
@@ -602,38 +602,38 @@
     },
     "KRW-AXL": {
       "grade": "-",
-      "score": 25,
-      "price": 32.0
+      "score": 28,
+      "price": 32.2
     },
     "KRW-CLEAR": {
       "grade": "-",
       "score": 26,
-      "price": 16.1
+      "price": 16.0
     },
     "KRW-HP": {
       "grade": "-",
       "score": 43,
-      "price": 7.17
+      "price": 7.18
     },
     "KRW-SAND": {
       "grade": "-",
       "score": 26,
-      "price": 37.0
+      "price": 37.2
     },
     "KRW-WCT": {
       "grade": "-",
-      "score": 25,
-      "price": 29.7
+      "score": 18,
+      "price": 29.3
     },
     "KRW-YGG": {
       "grade": "-",
       "score": 18,
-      "price": 24.0
+      "price": 24.1
     },
     "KRW-AXS": {
       "grade": "-",
       "score": 33,
-      "price": 701.0
+      "price": 699.0
     },
     "KRW-ARDR": {
       "grade": "-",
@@ -643,7 +643,7 @@
     "KRW-POD": {
       "grade": "B",
       "score": 70,
-      "price": 524.0
+      "price": 521.0
     },
     "KRW-ME": {
       "grade": "-",
@@ -653,17 +653,17 @@
     "KRW-TRUST": {
       "grade": "C",
       "score": 60,
-      "price": 99.2
+      "price": 99.4
     },
     "KRW-SONIC": {
       "grade": "-",
       "score": 24,
-      "price": 22.3
+      "price": 22.1
     },
     "KRW-ARB": {
       "grade": "-",
       "score": 14,
-      "price": 129.0
+      "price": 128.0
     },
     "KRW-RSR": {
       "grade": "-",
@@ -672,13 +672,13 @@
     },
     "KRW-POL": {
       "grade": "-",
-      "score": 21,
-      "price": 73.2
+      "score": 23,
+      "price": 72.9
     },
     "KRW-CVC": {
       "grade": "-",
       "score": 25,
-      "price": 13.6
+      "price": 13.5
     },
     "KRW-T": {
       "grade": "-",
@@ -686,9 +686,9 @@
       "price": 4.42
     },
     "KRW-ARX": {
-      "grade": "-",
-      "score": 58,
-      "price": 260.0
+      "grade": "C",
+      "score": 63,
+      "price": 263.0
     },
     "KRW-W": {
       "grade": "-",
@@ -698,7 +698,7 @@
     "KRW-ARK": {
       "grade": "-",
       "score": 56,
-      "price": 171.0
+      "price": 172.0
     },
     "KRW-AVNT": {
       "grade": "-",
@@ -713,32 +713,32 @@
     "KRW-LA": {
       "grade": "-",
       "score": 28,
-      "price": 41.3
+      "price": 41.4
     },
     "KRW-HYPER": {
       "grade": "C",
       "score": 66,
-      "price": 48.6
+      "price": 48.8
     },
     "KRW-ATH": {
       "grade": "-",
       "score": 20,
-      "price": 3.46
+      "price": 3.44
     },
     "KRW-LIT": {
       "grade": "-",
       "score": 29,
-      "price": 2940.0
+      "price": 2962.0
     },
     "KRW-NMR": {
       "grade": "-",
       "score": 22,
-      "price": 9560.0
+      "price": 9570.0
     },
     "KRW-TAIKO": {
       "grade": "-",
       "score": 32,
-      "price": 57.8
+      "price": 57.7
     },
     "KRW-RE": {
       "grade": "-",
@@ -748,7 +748,7 @@
     "KRW-AVAX": {
       "grade": "-",
       "score": 19,
-      "price": 7425.0
+      "price": 7435.0
     },
     "KRW-XAUT": {
       "grade": "-",
@@ -763,7 +763,7 @@
     "KRW-IMX": {
       "grade": "-",
       "score": 31,
-      "price": 90.4
+      "price": 90.5
     },
     "KRW-SC": {
       "grade": "-",
@@ -773,7 +773,7 @@
     "KRW-INJ": {
       "grade": "-",
       "score": 24,
-      "price": 6675.0
+      "price": 6655.0
     },
     "KRW-MVL": {
       "grade": "-",
@@ -783,7 +783,7 @@
     "KRW-HIVE": {
       "grade": "-",
       "score": 28,
-      "price": 37.3
+      "price": 37.2
     },
     "KRW-CBK": {
       "grade": "-",
@@ -793,7 +793,7 @@
     "KRW-PUFFER": {
       "grade": "-",
       "score": 47,
-      "price": 19.9
+      "price": 20.0
     },
     "KRW-XLM": {
       "grade": "-",
@@ -802,8 +802,8 @@
     },
     "KRW-OP": {
       "grade": "-",
-      "score": 20,
-      "price": 82.4
+      "score": 25,
+      "price": 82.5
     },
     "KRW-SAFE": {
       "grade": "-",
@@ -812,8 +812,8 @@
     },
     "KRW-GLM": {
       "grade": "-",
-      "score": 25,
-      "price": 96.7
+      "score": 21,
+      "price": 96.4
     },
     "KRW-SUPER": {
       "grade": "-",
@@ -823,37 +823,37 @@
     "KRW-LINEA": {
       "grade": "-",
       "score": 37,
-      "price": 2.26
+      "price": 2.24
     },
     "KRW-DATA": {
       "grade": "-",
       "score": 30,
-      "price": 77.4
+      "price": 77.8
     },
     "KRW-KERNEL": {
       "grade": "-",
       "score": 57,
-      "price": 58.6
+      "price": 58.7
     },
     "KRW-POKT": {
       "grade": "-",
       "score": 45,
-      "price": 5.75
+      "price": 5.73
     },
     "KRW-AXIS": {
       "grade": "-",
       "score": 49,
-      "price": 103.0
+      "price": 104.0
     },
     "KRW-SENT": {
       "grade": "C",
-      "score": 63,
-      "price": 35.5
+      "score": 67,
+      "price": 35.6
     },
     "KRW-ZKC": {
       "grade": "-",
       "score": 40,
-      "price": 23.4
+      "price": 23.3
     },
     "KRW-KNC": {
       "grade": "-",
@@ -867,58 +867,58 @@
     },
     "KRW-AUCTION": {
       "grade": "-",
-      "score": 29,
-      "price": 2666.0
+      "score": 26,
+      "price": 2656.0
     },
     "KRW-ORDER": {
       "grade": "-",
       "score": 16,
-      "price": 22.2
+      "price": 22.1
     },
     "KRW-FCT2": {
       "grade": "-",
       "score": 34,
-      "price": 6.29
+      "price": 6.36
     },
     "KRW-MTL": {
       "grade": "-",
-      "score": 22,
-      "price": 230.0
+      "score": 25,
+      "price": 232.0
     },
     "KRW-VET": {
       "grade": "-",
       "score": 35,
-      "price": 5.52
+      "price": 5.5
     },
     "KRW-PONS": {
       "grade": "-",
-      "score": 23,
-      "price": 164.0
+      "score": 20,
+      "price": 163.0
     },
     "KRW-TAO": {
       "grade": "-",
       "score": 53,
-      "price": 241000.0
+      "price": 241100.0
     },
     "KRW-QTUM": {
       "grade": "-",
       "score": 20,
-      "price": 738.0
+      "price": 739.0
     },
     "KRW-LINK": {
       "grade": "-",
-      "score": 34,
-      "price": 10040.0
+      "score": 31,
+      "price": 10030.0
     },
     "KRW-XRP": {
       "grade": "-",
       "score": 24,
-      "price": 1013.0
+      "price": 1012.0
     },
     "KRW-CHZ": {
       "grade": "-",
       "score": 31,
-      "price": 8.5
+      "price": 8.48
     },
     "KRW-ASTR": {
       "grade": "-",
@@ -928,12 +928,12 @@
     "KRW-ZK": {
       "grade": "-",
       "score": 36,
-      "price": 8.15
+      "price": 8.21
     },
     "KRW-ENA": {
       "grade": "-",
       "score": 44,
-      "price": 159.0
+      "price": 158.0
     },
     "KRW-MANA": {
       "grade": "-",
@@ -948,7 +948,7 @@
     "KRW-PYTH": {
       "grade": "-",
       "score": 16,
-      "price": 50.2
+      "price": 50.0
     },
     "KRW-MPLX": {
       "grade": "-",
@@ -958,12 +958,12 @@
     "KRW-ENS": {
       "grade": "-",
       "score": 24,
-      "price": 3745.0
+      "price": 3739.0
     },
     "KRW-GRT": {
       "grade": "-",
       "score": 16,
-      "price": 17.6
+      "price": 17.5
     },
     "KRW-PUMP": {
       "grade": "-",
@@ -978,7 +978,7 @@
     "KRW-CKB": {
       "grade": "-",
       "score": 42,
-      "price": 1.61
+      "price": 1.62
     },
     "KRW-GTC": {
       "grade": "-",
@@ -988,7 +988,7 @@
     "KRW-KAVA": {
       "grade": "-",
       "score": 49,
-      "price": 40.3
+      "price": 40.1
     },
     "KRW-TOSHI": {
       "grade": "-",
@@ -1003,7 +1003,7 @@
     "KRW-ZRO": {
       "grade": "-",
       "score": 27,
-      "price": 700.0
+      "price": 699.0
     },
     "KRW-RAY": {
       "grade": "-",
@@ -1013,12 +1013,12 @@
     "KRW-ONDO": {
       "grade": "-",
       "score": 18,
-      "price": 199.0
+      "price": 198.0
     },
     "KRW-ZRX": {
       "grade": "-",
       "score": 57,
-      "price": 88.0
+      "price": 89.0
     },
     "KRW-GMT": {
       "grade": "-",
@@ -1028,12 +1028,12 @@
     "KRW-TFUEL": {
       "grade": "-",
       "score": 39,
-      "price": 7.67
+      "price": 7.63
     },
     "KRW-CFG": {
       "grade": "-",
       "score": 54,
-      "price": 81.6
+      "price": 81.2
     },
     "KRW-AZTEC": {
       "grade": "-",
@@ -1043,22 +1043,22 @@
     "KRW-CFX": {
       "grade": "-",
       "score": 32,
-      "price": 38.6
+      "price": 38.5
     },
     "KRW-XPL": {
       "grade": "-",
-      "score": 27,
-      "price": 32.0
+      "score": 22,
+      "price": 31.9
     },
     "KRW-ZAMA": {
       "grade": "-",
-      "score": 31,
-      "price": 41.3
+      "score": 33,
+      "price": 41.2
     },
     "KRW-MASK": {
       "grade": "-",
       "score": 16,
-      "price": 282.0
+      "price": 283.0
     },
     "KRW-EURC": {
       "grade": "-",
@@ -1068,12 +1068,12 @@
     "KRW-COMP": {
       "grade": "-",
       "score": 23,
-      "price": 13410.0
+      "price": 13350.0
     },
     "KRW-ZETA": {
       "grade": "-",
-      "score": 27,
-      "price": 28.3
+      "score": 23,
+      "price": 28.2
     },
     "KRW-RED": {
       "grade": "-",
@@ -1093,7 +1093,7 @@
     "KRW-ELF": {
       "grade": "-",
       "score": 38,
-      "price": 53.8
+      "price": 53.6
     },
     "KRW-SOON": {
       "grade": "-",
@@ -1103,7 +1103,7 @@
     "KRW-STEEM": {
       "grade": "-",
       "score": 46,
-      "price": 54.9
+      "price": 54.7
     },
     "KRW-ELSA": {
       "grade": "-",
@@ -1113,12 +1113,12 @@
     "KRW-SPK": {
       "grade": "C",
       "score": 61,
-      "price": 20.0
+      "price": 19.9
     },
     "KRW-SPX": {
       "grade": "-",
       "score": 44,
-      "price": 357.0
+      "price": 355.0
     },
     "KRW-MED": {
       "grade": "-",
@@ -1127,28 +1127,28 @@
     },
     "KRW-1INCH": {
       "grade": "-",
-      "score": 33,
-      "price": 66.3
+      "score": 29,
+      "price": 66.2
     },
     "KRW-KAT": {
       "grade": "-",
       "score": 38,
-      "price": 3.02
+      "price": 3.01
     },
     "KRW-MEW": {
       "grade": "-",
       "score": 38,
-      "price": 0.355
+      "price": 0.354
     },
     "KRW-ORBS": {
       "grade": "-",
       "score": 43,
-      "price": 7.22
+      "price": 7.21
     },
     "KRW-RENDER": {
       "grade": "-",
       "score": 19,
-      "price": 1327.0
+      "price": 1326.0
     },
     "KRW-ORCA": {
       "grade": "-",
@@ -1158,7 +1158,7 @@
     "KRW-BERA": {
       "grade": "-",
       "score": 38,
-      "price": 89.9
+      "price": 89.5
     },
     "KRW-SIGN": {
       "grade": "-",
@@ -1168,27 +1168,27 @@
     "KRW-DOS": {
       "grade": "-",
       "score": 26,
-      "price": 71.9
+      "price": 71.8
     },
     "KRW-SLX": {
       "grade": "-",
       "score": 20,
-      "price": 28.6
+      "price": 28.5
     },
     "KRW-VANA": {
       "grade": "-",
       "score": 28,
-      "price": 791.0
+      "price": 792.0
     },
     "KRW-DOT": {
       "grade": "-",
       "score": 19,
-      "price": 703.0
+      "price": 702.0
     },
     "KRW-EDGE": {
       "grade": "-",
-      "score": 33,
-      "price": 86.3
+      "score": 42,
+      "price": 87.3
     },
     "KRW-MET2": {
       "grade": "-",
@@ -1198,17 +1198,17 @@
     "KRW-MBL": {
       "grade": "-",
       "score": 29,
-      "price": 0.677
+      "price": 0.676
     },
     "KRW-FLUID": {
       "grade": "-",
       "score": 33,
-      "price": 1444.0
+      "price": 1443.0
     },
     "KRW-BIGTIME": {
       "grade": "-",
       "score": 51,
-      "price": 5.75
+      "price": 5.74
     },
     "KRW-SNT": {
       "grade": "-",
@@ -1218,7 +1218,7 @@
     "KRW-SOL": {
       "grade": "-",
       "score": 36,
-      "price": 80250.0
+      "price": 80100.0
     },
     "KRW-QKC": {
       "grade": "-",
@@ -1228,22 +1228,22 @@
     "KRW-BMT": {
       "grade": "-",
       "score": 52,
-      "price": 20.1
+      "price": 20.2
     },
     "KRW-DRV": {
       "grade": "-",
       "score": 20,
-      "price": 419.0
+      "price": 416.0
     },
     "KRW-META": {
       "grade": "-",
       "score": 38,
-      "price": 7.15
+      "price": 7.17
     },
     "KRW-IRYS": {
       "grade": "-",
       "score": 42,
-      "price": 17.2
+      "price": 17.3
     },
     "KRW-SAHARA": {
       "grade": "-",
@@ -1252,18 +1252,18 @@
     },
     "KRW-MLK": {
       "grade": "-",
-      "score": 27,
-      "price": 35.0
+      "score": 30,
+      "price": 35.2
     },
     "KRW-VTHO": {
       "grade": "-",
       "score": 52,
-      "price": 0.5
+      "price": 0.501
     },
     "KRW-KITE": {
       "grade": "-",
       "score": 29,
-      "price": 87.9
+      "price": 87.6
     },
     "KRW-MINA": {
       "grade": "-",
@@ -1271,9 +1271,9 @@
       "price": 46.8
     },
     "KRW-MMT": {
-      "grade": "-",
-      "score": 56,
-      "price": 200.0
+      "grade": "C",
+      "score": 60,
+      "price": 202.0
     },
     "KRW-CHIP": {
       "grade": "-",
@@ -1287,8 +1287,8 @@
     },
     "KRW-XCN": {
       "grade": "-",
-      "score": 40,
-      "price": 3.61
+      "score": 35,
+      "price": 3.58
     },
     "KRW-GAS": {
       "grade": "-",
@@ -1308,7 +1308,7 @@
     "KRW-MOC": {
       "grade": "-",
       "score": 27,
-      "price": 20.0
+      "price": 19.8
     },
     "KRW-MOODENG": {
       "grade": "-",
@@ -1318,12 +1318,12 @@
     "KRW-XEC": {
       "grade": "-",
       "score": 41,
-      "price": 0.00615
+      "price": 0.00616
     },
     "KRW-MON": {
       "grade": "-",
       "score": 50,
-      "price": 12.4
+      "price": 12.3
     },
     "KRW-MORPHO": {
       "grade": "-",
@@ -1332,8 +1332,8 @@
     },
     "KRW-GAME2": {
       "grade": "-",
-      "score": 55,
-      "price": 0.999
+      "score": 52,
+      "price": 0.992
     },
     "KRW-STX": {
       "grade": "-",
@@ -1363,22 +1363,22 @@
     "KRW-SUI": {
       "grade": "-",
       "score": 22,
-      "price": 744.0
+      "price": 741.0
     },
     "KRW-SYRUP": {
       "grade": "-",
       "score": 30,
-      "price": 86.4
+      "price": 86.5
     },
     "KRW-BTC": {
       "grade": "-",
       "score": 34,
-      "price": 65017000.0
+      "price": 64887000.0
     },
     "KRW-BABY": {
       "grade": "-",
       "score": 30,
-      "price": 6.42
+      "price": 6.44
     },
     "KRW-HOLO": {
       "grade": "-",
@@ -1388,7 +1388,7 @@
     "KRW-MIRA": {
       "grade": "-",
       "score": 47,
-      "price": 34.7
+      "price": 34.5
     },
     "KRW-SUN": {
       "grade": "-",
@@ -1398,17 +1398,17 @@
     "KRW-ZBT": {
       "grade": "-",
       "score": 45,
-      "price": 73.8
+      "price": 73.6
     },
     "KRW-ONG": {
       "grade": "-",
       "score": 52,
-      "price": 70.1
+      "price": 69.9
     },
     "KRW-BTT": {
       "grade": "-",
-      "score": 57,
-      "price": 0.000531
+      "score": 49,
+      "price": 0.000534
     },
     "KRW-ENSO": {
       "grade": "-",
@@ -1428,7 +1428,7 @@
     "KRW-SOMI": {
       "grade": "-",
       "score": 49,
-      "price": 216.0
+      "price": 215.0
     },
     "KRW-GRVT": {
       "grade": "-",
@@ -1438,37 +1438,37 @@
     "KRW-KAIA": {
       "grade": "-",
       "score": 18,
-      "price": 32.4
+      "price": 32.2
     },
     "KRW-DEEP": {
       "grade": "-",
-      "score": 32,
-      "price": 13.4
+      "score": 28,
+      "price": 13.3
     },
     "KRW-HOME": {
       "grade": "C",
       "score": 68,
-      "price": 19.7
+      "price": 19.9
     },
     "KRW-STRAX": {
       "grade": "-",
       "score": 42,
-      "price": 7.62
+      "price": 7.64
     },
     "KRW-ICP": {
       "grade": "-",
       "score": 24,
-      "price": 1907.0
+      "price": 1905.0
     },
     "KRW-OPG": {
       "grade": "-",
-      "score": 24,
-      "price": 181.0
+      "score": 31,
+      "price": 184.0
     },
     "KRW-BREV": {
       "grade": "-",
       "score": 53,
-      "price": 81.6
+      "price": 81.9
     },
     "KRW-POLYX": {
       "grade": "-",
@@ -1476,5 +1476,5 @@
       "price": 29.3
     }
   },
-  "updated_at": "2026-12-30T08:12:39.803150+09:00"
+  "updated_at": "2026-12-30T08:37:45.407190+09:00"
 }
