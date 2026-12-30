@@ -1,16 +1,15 @@
 name: Upbit Coin Scanner
-run-name: Upbit | ${{ github.event_name == 'schedule' && 'github_backup' || inputs.mode }}
 
 on:
   schedule:
     # KST 09:10 / 13:10 / 19:10 / 22:10 종합 보고서
     - cron: '10 0,4,10,13 * * *'
-    # Cloudflare 예약 중단 대비 예비 감시(매시간 40분).
-    - cron: '40 * * * *'
+    # 매시간 02,07,12,...,57분 장중 감시 + 누락된 종합 보고서 보충
+    - cron: '2-57/5 * * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: '전체 스캔 + 장중 감시 / 장중 감시만 / 전체 스캔만 / 자동 예약'
+        description: '전체 스캔 + 장중 감시 / 장중 감시만 / 전체 스캔만'
         required: true
         type: choice
         default: scan_and_watch
@@ -18,7 +17,6 @@ on:
           - scan_and_watch
           - watch_only
           - scan_only
-          - auto_schedule
       backtest_days:
         description: '기존 일봉 검증 기간 (0=생략, 1~90일)'
         required: false
@@ -63,16 +61,13 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
-          def is_automatic(event, mode):
-              return event == "schedule" or (event == "workflow_dispatch" and mode == "auto_schedule")
-
           def decide(now, event, mode, history):
-              if not is_automatic(event, mode):
-                  if event == "workflow_dispatch" and mode in ("scan_and_watch", "watch_only", "scan_only"):
-                      return mode != "watch_only", mode != "scan_only", "manual"
-                  return False, False, "unsupported event or mode"
+              if event == "workflow_dispatch":
+                  return mode != "watch_only", mode != "scan_only", "manual"
+              if event != "schedule":
+                  return False, False, "unsupported event"
 
-              # V9.1 scanner.py의 telegram_slot과 동일한 KST 날짜/시간 키.
+              # V9.3 scanner.py의 telegram_slot과 동일한 KST 날짜/시간 키.
               # 매 시간 :10 이후에만 해당 슬롯 보고서를 보충한다.
               hour = max((h for h in (9, 13, 19, 22) if h <= now.hour), default=None)
               if hour is None:
@@ -94,8 +89,7 @@ jobs:
           mode = os.environ.get("MODE", "scan_and_watch")
           history = {}
           history_ok = True
-          automatic = is_automatic(event, mode)
-          if automatic and Path("scan_history.json").exists():
+          if event == "schedule" and Path("scan_history.json").exists():
               try:
                   history = json.loads(Path("scan_history.json").read_text(encoding="utf-8"))
                   if not isinstance(history, dict):
@@ -108,13 +102,13 @@ jobs:
               full = False
               reason = "scan_history.json invalid: report paused, watch continues"
           print(f"KST {now.isoformat()} | schedule {os.environ.get('SCHEDULE', '')}")
-          print(f"automatic={automatic} full={full} watch={watch} | {reason}")
+          print(f"full={full} watch={watch} | {reason}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"full={str(full).lower()}\nwatch={str(watch).lower()}\nautomatic={str(automatic).lower()}\n")
+              f.write(f"full={str(full).lower()}\nwatch={str(watch).lower()}\n")
           PY
 
       - name: Self-test
-        if: ${{ steps.plan.outputs.full == 'true' || (github.event_name == 'workflow_dispatch' && steps.plan.outputs.automatic != 'true') }}
+        if: ${{ steps.plan.outputs.full == 'true' || github.event_name == 'workflow_dispatch' }}
         run: python scanner.py --self-test
 
       - name: Full market scan or missing report recovery
@@ -122,16 +116,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAPER_V93_ENABLED: '1'
           BACKTEST_DAYS: ${{ inputs.backtest_days || '0' }}
-          AUTO_MODE: ${{ steps.plan.outputs.automatic }}
-        run: |
-          if [ "$AUTO_MODE" = "true" ]; then
-            # The existing scanner uses this child-process environment value
-            # to mark a successfully delivered report in telegram_slot.
-            GITHUB_EVENT_NAME=schedule python scanner.py --backtest-days 0
-          else
-            python scanner.py --backtest-days "$BACKTEST_DAYS"
-          fi
+        run: python scanner.py --backtest-days "$BACKTEST_DAYS"
 
       - name: Daily candle cache key (UTC)
         if: ${{ !cancelled() && steps.plan.outputs.watch == 'true' }}
@@ -151,20 +138,32 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAPER_V93_ENABLED: '1'
         run: python scanner.py --watch
+
+      # 실제 주문 없음: 종합/장중 확인 신호를 분리된 가상계좌에서 검증.
+      # 종합/장중 전송 실패에도 기존 가상 포지션은 가능한 한 계속 추적.
+      - name: Five-strategy virtual trading validation
+        if: ${{ !cancelled() && (steps.plan.outputs.full == 'true' || steps.plan.outputs.watch == 'true') }}
+        timeout-minutes: 10
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_PAPER_CHAT_ID: ${{ secrets.TELEGRAM_PAPER_CHAT_ID }}
+        run: python scanner.py --paper-v93
 
       - name: Save scanner and alert history
         if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in scan_history.json scan_latest.json backtest_report.json watch_state.json; do
+          for file in scan_history.json scan_latest.json backtest_report.json watch_state.json paper_v93_state.json paper_v93_queue.json paper_v93_report.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update V9.1 scanner and alert history"
+            git commit -m "Update V9.3 scanner and virtual history"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
