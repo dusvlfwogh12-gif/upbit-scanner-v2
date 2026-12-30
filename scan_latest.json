@@ -1,6 +1,6 @@
 {
   "version": "V9.1",
-  "published_at": "2026-12-30T09:55:34.863838+09:00",
+  "published_at": "2026-12-30T10:00:48.862004+09:00",
   "healthy": true,
   "rr_rules": {
     "min_ratio": 2.0,
@@ -9,8 +9,8 @@
     "fee_per_side": 0.0005,
     "slippage_per_side": 0.0005
   },
-  "rr_checked_at": "2026-12-30T09:55:34.861976+09:00",
-  "run_at": "2026-12-30T09:53:26.633143+09:00",
+  "rr_checked_at": "2026-12-30T10:00:48.860389+09:00",
+  "run_at": "2026-12-30T09:58:45.741349+09:00",
   "completed_day_end": "2026-12-30T00:00:00+00:00",
   "coverage": "295/309개 일봉 (오류 0, 부족 14, 누락 0)",
   "market_context": "혼조",
@@ -111,19 +111,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 6485.0,
-      "live_change": 0.1544401544401497,
+      "live_price": 6490.0,
+      "live_change": 0.23166023166023564,
       "live_pace": null,
-      "live_volume_ratio": 0.014518393190925105,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:53:04.218000+00:00",
+      "live_volume_ratio": 0.014615169139916586,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:48.383000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 6305.2015,
       "pro_grade": "B",
-      "book_bid_share": 53.58209001410735,
-      "spread_pct": 0.30792917628945343,
-      "recent_buy_share": 28.495192693996373
+      "book_bid_share": 43.60168484841901,
+      "spread_pct": 0.2297970126388357,
+      "recent_buy_share": 32.065864821372465
     },
     {
       "market": "KRW-JST",
@@ -216,19 +216,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 245.0,
-      "live_change": -0.8097165991902799,
+      "live_price": 248.0,
+      "live_change": 0.4048582995951344,
       "live_pace": null,
-      "live_volume_ratio": 0.054439635375027294,
-      "live_hours": 0.76,
-      "live_timestamp": "2026-12-30T00:45:39.025000+00:00",
+      "live_volume_ratio": 0.08750409083532605,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.797000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 205.25,
       "pro_grade": "B",
-      "book_bid_share": 35.74847912731751,
-      "spread_pct": 0.4056795131845842,
-      "recent_buy_share": 36.04250143810653
+      "book_bid_share": 27.23042602741568,
+      "spread_pct": 0.8097165991902834,
+      "recent_buy_share": 60.34974344722869
     },
     {
       "market": "KRW-ALGO",
@@ -322,15 +322,15 @@
       "live_change": -1.9480519480519431,
       "live_pace": null,
       "live_volume_ratio": 0.03552600912169408,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:51.624000+00:00",
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.317000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 146.535,
       "pro_grade": "C",
-      "book_bid_share": 56.71795833640121,
+      "book_bid_share": 61.82475659747735,
       "spread_pct": 0.6600660066006601,
-      "recent_buy_share": 12.218273631229962
+      "recent_buy_share": 17.705780269084496
     },
     {
       "market": "KRW-SENT",
@@ -429,8 +429,8 @@
       "h4_up": false,
       "profile_poc": 35.6415,
       "pro_grade": "-",
-      "book_bid_share": 38.30222552493036,
-      "spread_pct": 0.5555555555555635,
+      "book_bid_share": 45.98690369274402,
+      "spread_pct": 0.5540166204986228,
       "recent_buy_share": 12.892295899698144
     },
     {
@@ -522,9 +522,9 @@
       "live_price": 20.1,
       "live_change": 1.005025125628145,
       "live_pace": null,
-      "live_volume_ratio": 0.11374864006944392,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:51.305000+00:00",
+      "live_volume_ratio": 0.11386368735899262,
+      "live_hours": 0.92,
+      "live_timestamp": "2026-12-30T00:55:05.490000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 20.6525,
@@ -622,8 +622,8 @@
       "live_change": 0.5119453924914641,
       "live_pace": null,
       "live_volume_ratio": 0.009207269263189754,
-      "live_hours": 0.72,
-      "live_timestamp": "2026-12-30T00:43:21.419000+00:00",
+      "live_hours": 0.91,
+      "live_timestamp": "2026-12-30T00:54:32.207000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 57.849999999999994,
@@ -719,16 +719,16 @@
       "live_price": 0.000531,
       "live_change": -0.561797752808979,
       "live_pace": null,
-      "live_volume_ratio": 0.010140551252531552,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:58.165000+00:00",
+      "live_volume_ratio": 0.010512942228261008,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:40.619000+00:00",
       "h1_up": false,
       "h4_up": true,
       "profile_poc": 0.0005295,
       "pro_grade": "-",
-      "book_bid_share": 86.60846455438347,
+      "book_bid_share": 86.1616911780618,
       "spread_pct": 0.3759398496240693,
-      "recent_buy_share": 51.024592421316115
+      "recent_buy_share": 49.22099525884869
     },
     {
       "market": "KRW-HOME",
@@ -816,19 +816,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 20.1,
-      "live_change": 1.5151515151515138,
+      "live_price": 20.0,
+      "live_change": 1.0101010101010166,
       "live_pace": null,
-      "live_volume_ratio": 0.03650074585577114,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.314000+00:00",
+      "live_volume_ratio": 0.03842751061418042,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.169000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 9.6905,
       "pro_grade": "C",
-      "book_bid_share": 43.66258809907959,
+      "book_bid_share": 47.33951374810525,
       "spread_pct": 0.4987531172069896,
-      "recent_buy_share": 33.389653556813805
+      "recent_buy_share": 34.613328910123606
     },
     {
       "market": "KRW-POD",
@@ -917,19 +917,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 549.0,
-      "live_change": 4.174573055028463,
+      "live_price": 546.0,
+      "live_change": 3.6053130929791344,
       "live_pace": null,
-      "live_volume_ratio": 0.7498452306809444,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.282000+00:00",
+      "live_volume_ratio": 0.7561492003639182,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.753000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 488.33349999999996,
       "pro_grade": "-",
-      "book_bid_share": 15.479518436143296,
-      "spread_pct": 0.36496350364963503,
-      "recent_buy_share": 53.20456732253217
+      "book_bid_share": 29.447052530371497,
+      "spread_pct": 0.7339449541284404,
+      "recent_buy_share": 25.166048766114237
     },
     {
       "market": "KRW-ELSA",
@@ -1018,12 +1018,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 128.0,
-      "live_change": -0.7751937984496138,
+      "live_price": 129.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.13600418487297922,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:52.294000+00:00",
+      "live_volume_ratio": 0.13745050860143768,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:07.634000+00:00",
       "h1_up": true,
       "h4_up": false,
       "profile_poc": 129.20850000000002,
@@ -1114,19 +1114,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 215.0,
-      "live_change": -0.9216589861751112,
+      "live_price": 218.0,
+      "live_change": 0.4608294930875667,
       "live_pace": null,
-      "live_volume_ratio": 0.0004350899580515986,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:40.392000+00:00",
+      "live_volume_ratio": 0.0004487931015772007,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:16.218000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 195.5485,
       "pro_grade": "C",
-      "book_bid_share": 42.76071309402941,
-      "spread_pct": 0.45977011494252873,
-      "recent_buy_share": 3.162470480257963
+      "book_bid_share": 40.80025332225772,
+      "spread_pct": 0.9174311926605505,
+      "recent_buy_share": 8.948110660593274
     },
     {
       "market": "KRW-RLUSD",
@@ -1216,12 +1216,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1349.0,
-      "live_change": -0.07407407407407085,
+      "live_price": 1351.0,
+      "live_change": 0.07407407407407085,
       "live_pace": null,
-      "live_volume_ratio": 0.001692790850464098,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:08.986000+00:00",
+      "live_volume_ratio": 0.001763449649709476,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.845000+00:00",
       "h1_up": true,
       "h4_up": false,
       "profile_poc": 1348.4375,
@@ -1315,19 +1315,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 48790.0,
-      "live_change": 1.3291796469366624,
+      "live_price": 48650.0,
+      "live_change": 1.0384215991692702,
       "live_pace": null,
-      "live_volume_ratio": 0.07177144343193012,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:06.126000+00:00",
+      "live_volume_ratio": 0.07221240820974875,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:37.824000+00:00",
       "h1_up": false,
       "h4_up": true,
       "profile_poc": 42424.861000000004,
       "pro_grade": "-",
-      "book_bid_share": 22.567799900743765,
-      "spread_pct": 0.1643047853768741,
-      "recent_buy_share": 52.7551485559362
+      "book_bid_share": 21.488143525918233,
+      "spread_pct": 0.14378145219266714,
+      "recent_buy_share": 52.4576181514899
     },
     {
       "market": "KRW-ONG",
@@ -1415,12 +1415,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 69.0,
-      "live_change": -0.7194244604316502,
+      "live_price": 68.7,
+      "live_change": -1.151079136690647,
       "live_pace": null,
-      "live_volume_ratio": 0.04455879992836128,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.984000+00:00",
+      "live_volume_ratio": 0.06845598674544535,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:23.224000+00:00",
       "h1_up": false,
       "h4_up": true,
       "profile_poc": 70.617,
@@ -1514,12 +1514,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 243500.0,
-      "live_change": 1.7976588628762613,
+      "live_price": 243200.0,
+      "live_change": 1.6722408026755842,
       "live_pace": null,
-      "live_volume_ratio": 0.046986963489292904,
-      "live_hours": 0.8,
-      "live_timestamp": "2026-12-30T00:47:50.967000+00:00",
+      "live_volume_ratio": 0.047532556264420545,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:12.090000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 250083.3335,
@@ -1614,9 +1614,9 @@
       "live_price": 409.0,
       "live_change": -0.24390243902439046,
       "live_pace": null,
-      "live_volume_ratio": 0.020909572207434578,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:43.852000+00:00",
+      "live_volume_ratio": 0.03121818091205771,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:43.808000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 434.6875,
@@ -1712,9 +1712,9 @@
       "live_price": 73.5,
       "live_change": 0.13623978201633413,
       "live_pace": null,
-      "live_volume_ratio": 0.0031337961170872395,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:50:59.522000+00:00",
+      "live_volume_ratio": 0.00367430635849217,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:48.100000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 66.8355,
@@ -1812,8 +1812,8 @@
       "live_change": 0.4733727810650956,
       "live_pace": null,
       "live_volume_ratio": 0.02758582657551294,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:49:31.147000+00:00",
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:42.210000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 1761.424,
@@ -1906,12 +1906,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 117.0,
-      "live_change": 0.0,
+      "live_price": 116.0,
+      "live_change": -0.8547008547008517,
       "live_pace": null,
-      "live_volume_ratio": 0.007912383253551475,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:23.727000+00:00",
+      "live_volume_ratio": 0.011392114820794207,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:25.772000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 94.2175,
@@ -2006,12 +2006,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1350.0,
-      "live_change": -0.07401924500369805,
+      "live_price": 1349.0,
+      "live_change": -0.1480384900074072,
       "live_pace": null,
-      "live_volume_ratio": 0.07007231542067774,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:23.707000+00:00",
+      "live_volume_ratio": 0.07007758588252525,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.658000+00:00",
       "h1_up": true,
       "h4_up": false,
       "profile_poc": 1355.6455,
@@ -2103,12 +2103,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 48.1,
-      "live_change": -1.8367346938775508,
+      "live_price": 48.0,
+      "live_change": -2.0408163265306145,
       "live_pace": null,
-      "live_volume_ratio": 0.6927570853209001,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.301000+00:00",
+      "live_volume_ratio": 0.6996708822425084,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.117000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 50.6465,
@@ -2202,9 +2202,9 @@
       "live_price": 5615.0,
       "live_change": 0.5371530886302489,
       "live_pace": null,
-      "live_volume_ratio": 0.003688534666347222,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:35.683000+00:00",
+      "live_volume_ratio": 0.0037768672185564587,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:37.232000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 5698.9725,
@@ -2300,19 +2300,19 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 139.0,
-      "live_change": -0.7142857142857117,
+      "live_price": 140.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.007824916872627836,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.311000+00:00",
+      "live_volume_ratio": 0.008959913422958708,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:52.721000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 130.39600000000002,
       "pro_grade": "-",
-      "book_bid_share": 45.33208765467019,
+      "book_bid_share": 48.93570758706848,
       "spread_pct": 0.7168458781362007,
-      "recent_buy_share": 38.191940172349
+      "recent_buy_share": 49.485625686010984
     },
     {
       "market": "KRW-UNI",
@@ -2400,12 +2400,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 6155.0,
-      "live_change": 0.9844134536505234,
+      "live_price": 6165.0,
+      "live_change": 1.1484823625922846,
       "live_pace": null,
-      "live_volume_ratio": 0.030676238214474558,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:43.642000+00:00",
+      "live_volume_ratio": 0.031368072607954205,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:52.402000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 6138.0,
@@ -2497,12 +2497,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 122.0,
-      "live_change": 4.2735042735042805,
+      "live_price": 120.0,
+      "live_change": 2.564102564102555,
       "live_pace": null,
-      "live_volume_ratio": 0.0900947140332642,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:53:05.810000+00:00",
+      "live_volume_ratio": 0.09814778559662586,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:36.238000+00:00",
       "h1_up": false,
       "h4_up": true,
       "profile_poc": 93.67699999999999,
@@ -2599,9 +2599,9 @@
       "live_price": 323.0,
       "live_change": -0.30864197530864335,
       "live_pace": null,
-      "live_volume_ratio": 0.016634756815482918,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.629000+00:00",
+      "live_volume_ratio": 0.017320818609762298,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:38.142000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 351.292,
@@ -2692,12 +2692,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 103.0,
-      "live_change": -0.9615384615384581,
+      "live_price": 102.0,
+      "live_change": -1.9230769230769273,
       "live_pace": null,
-      "live_volume_ratio": 0.027105531760389275,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:21.454000+00:00",
+      "live_volume_ratio": 0.030451077778448646,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:29.576000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 96.8865
@@ -2795,8 +2795,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.023119793860367673,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:20.810000+00:00",
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:09.866000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 27.6115,
@@ -2894,9 +2894,9 @@
       "live_price": 519.0,
       "live_change": 0.9727626459143934,
       "live_pace": null,
-      "live_volume_ratio": 0.0015464551543606841,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:08.030000+00:00",
+      "live_volume_ratio": 0.0019279365532171452,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:25.140000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 436.5415,
@@ -2992,9 +2992,9 @@
       "live_price": 142.0,
       "live_change": 4.4117647058823595,
       "live_pace": null,
-      "live_volume_ratio": 0.06106187745510121,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:17.589000+00:00",
+      "live_volume_ratio": 0.06756542462522866,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:38.466000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 113.4135,
@@ -3070,7 +3070,7 @@
         "market": 2,
         "risk": 0
       },
-      "warning": true,
+      "warning": false,
       "rr_ma5": 270.0,
       "rr_daily_resistances": [
         402.0,
@@ -3093,8 +3093,8 @@
       "live_change": -0.38022813688213253,
       "live_pace": null,
       "live_volume_ratio": 0.0652964939182807,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:19.512000+00:00",
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:08.585000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 283.3405,
@@ -3189,8 +3189,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.018445422626448993,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:51:59.765000+00:00",
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:04.969000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 200.0135,
@@ -3287,9 +3287,9 @@
       "live_price": 230.0,
       "live_change": -0.43290043290042934,
       "live_pace": null,
-      "live_volume_ratio": 0.016119613362042734,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:53:01.674000+00:00",
+      "live_volume_ratio": 0.022272904341177662,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:48.382000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 229.16649999999998,
@@ -3483,12 +3483,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 384.0,
-      "live_change": -0.5181347150259086,
+      "live_price": 386.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.04125413850488179,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:25.654000+00:00",
+      "live_volume_ratio": 0.04169752421166007,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:21.945000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 385.833,
@@ -3586,9 +3586,9 @@
       "live_price": 202.0,
       "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.011332793893456268,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:21.461000+00:00",
+      "live_volume_ratio": 0.011368212252859469,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:40.374000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 199.29149999999998,
@@ -3681,12 +3681,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 312.0,
-      "live_change": 2.2950819672131084,
+      "live_price": 313.0,
+      "live_change": 2.6229508196721207,
       "live_pace": null,
-      "live_volume_ratio": 0.07321716517481877,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.294000+00:00",
+      "live_volume_ratio": 0.07588299276931236,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:35.596000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 344.042,
@@ -3782,8 +3782,8 @@
       "live_change": 1.764705882352935,
       "live_pace": null,
       "live_volume_ratio": 0.013251715951105148,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:47.739000+00:00",
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:43.151000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 194.257,
@@ -3877,12 +3877,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 5.07,
-      "live_change": -0.19685039370078705,
+      "live_price": 5.05,
+      "live_change": -0.5905511811023723,
       "live_pace": null,
-      "live_volume_ratio": 0.008132930535667831,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:24.999000+00:00",
+      "live_volume_ratio": 0.00958805135235926,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:10.785000+00:00",
       "h1_up": false,
       "h4_up": false,
       "profile_poc": 6.3385,
@@ -3977,12 +3977,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 91.8,
-      "live_change": 3.2620922384701823,
+      "live_price": 91.3,
+      "live_change": 2.699662542182213,
       "live_pace": null,
-      "live_volume_ratio": 1.4021482132990954,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.961000+00:00",
+      "live_volume_ratio": 1.6439339714882806,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:47.004000+00:00",
       "h1_up": true,
       "h4_up": true,
       "profile_poc": 97.6425,
@@ -4080,8 +4080,8 @@
       "live_change": -1.0192525481313663,
       "live_pace": null,
       "live_volume_ratio": 0.016952181745520996,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:49.995000+00:00"
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:54:06.589000+00:00"
     },
     {
       "market": "KRW-TOSHI",
@@ -4266,12 +4266,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 75.1,
-      "live_change": 1.3495276653171295,
+      "live_price": 74.8,
+      "live_change": 0.9446693657219951,
       "live_pace": null,
-      "live_volume_ratio": 0.08741207749573475,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:51:17.020000+00:00"
+      "live_volume_ratio": 0.0875967982271101,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:17.288000+00:00"
     },
     {
       "market": "KRW-ORCA",
@@ -4359,12 +4359,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1361.0,
-      "live_change": 0.07352941176470562,
+      "live_price": 1362.0,
+      "live_change": 0.14705882352941124,
       "live_pace": null,
-      "live_volume_ratio": 0.007767409102769467,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.293000+00:00"
+      "live_volume_ratio": 0.007803373529716188,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:23.540000+00:00"
     },
     {
       "market": "KRW-CARV",
@@ -4456,9 +4456,9 @@
       "live_price": 28.5,
       "live_change": -0.34965034965035446,
       "live_pace": null,
-      "live_volume_ratio": 0.03613176229732974,
-      "live_hours": 0.77,
-      "live_timestamp": "2026-12-30T00:46:12.599000+00:00"
+      "live_volume_ratio": 0.03799370181376437,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:19.065000+00:00"
     },
     {
       "market": "KRW-XEC",
@@ -4550,9 +4550,9 @@
       "live_price": 0.00614,
       "live_change": -0.1626016260162677,
       "live_pace": null,
-      "live_volume_ratio": 0.002919090599894545,
-      "live_hours": 0.79,
-      "live_timestamp": "2026-12-30T00:47:32.093000+00:00"
+      "live_volume_ratio": 0.0031536837697220665,
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:54:05.950000+00:00"
     },
     {
       "market": "KRW-KNC",
@@ -4741,12 +4741,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 4.51,
-      "live_change": 1.8058690744920947,
+      "live_price": 4.45,
+      "live_change": 0.4514672686230403,
       "live_pace": null,
-      "live_volume_ratio": 0.22909535337027281,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:11.845000+00:00"
+      "live_volume_ratio": 0.27060996151848565,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:33.696000+00:00"
     },
     {
       "market": "KRW-CFG",
@@ -4836,12 +4836,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 81.8,
-      "live_change": 0.6150061500614923,
+      "live_price": 82.1,
+      "live_change": 0.9840098400983877,
       "live_pace": null,
-      "live_volume_ratio": 0.013013351483712162,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:09.631000+00:00"
+      "live_volume_ratio": 0.01316438274412324,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:00.322000+00:00"
     },
     {
       "market": "KRW-PENDLE",
@@ -4931,9 +4931,9 @@
       "live_price": 1299.0,
       "live_change": -0.1537279016141424,
       "live_pace": null,
-      "live_volume_ratio": 0.06457229542397779,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:25.984000+00:00"
+      "live_volume_ratio": 0.06463715755367348,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.344000+00:00"
     },
     {
       "market": "KRW-MON",
@@ -5025,9 +5025,9 @@
       "live_price": 12.2,
       "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.03927233606583085,
-      "live_hours": 0.82,
-      "live_timestamp": "2026-12-30T00:49:03.047000+00:00"
+      "live_volume_ratio": 0.039572956548564055,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:49.556000+00:00"
     },
     {
       "market": "KRW-STEEM",
@@ -5116,12 +5116,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 55.7,
-      "live_change": 1.8281535648994485,
+      "live_price": 55.5,
+      "live_change": 1.4625228519195455,
       "live_pace": null,
-      "live_volume_ratio": 0.8166478204102375,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:12.177000+00:00"
+      "live_volume_ratio": 0.8382281662940069,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:41.575000+00:00"
     },
     {
       "market": "KRW-PUMP",
@@ -5216,9 +5216,9 @@
       "live_price": 4.6,
       "live_change": 0.2178649237472685,
       "live_pace": null,
-      "live_volume_ratio": 0.008261246893637194,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:33.425000+00:00"
+      "live_volume_ratio": 0.009858874955253163,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:29.260000+00:00"
     },
     {
       "market": "KRW-ENA",
@@ -5309,12 +5309,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 158.0,
-      "live_change": 0.6369426751592355,
+      "live_price": 159.0,
+      "live_change": 1.273885350318471,
       "live_pace": null,
-      "live_volume_ratio": 0.037742390543044346,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:10.897000+00:00"
+      "live_volume_ratio": 0.03989058036531407,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:37.829000+00:00"
     },
     {
       "market": "KRW-TRUST",
@@ -5403,12 +5403,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 98.4,
-      "live_change": 0.3058103975535298,
+      "live_price": 97.7,
+      "live_change": -0.4077471967380175,
       "live_pace": null,
-      "live_volume_ratio": 0.7695163290680038,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.402000+00:00"
+      "live_volume_ratio": 0.8596476586831251,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.754000+00:00"
     },
     {
       "market": "KRW-SAHARA",
@@ -5497,12 +5497,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 5.29,
-      "live_change": -0.7504690431519689,
+      "live_price": 5.26,
+      "live_change": -1.3133208255159512,
       "live_pace": null,
-      "live_volume_ratio": 0.0750026792550601,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.966000+00:00"
+      "live_volume_ratio": 0.0789782750620722,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.122000+00:00"
     },
     {
       "market": "KRW-AI",
@@ -5594,8 +5594,8 @@
       "live_change": 0.6250000000000089,
       "live_pace": null,
       "live_volume_ratio": 0.00347630475412756,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:35.018000+00:00"
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:12.084000+00:00"
     },
     {
       "market": "KRW-COW",
@@ -5682,12 +5682,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 153.0,
-      "live_change": 0.0,
+      "live_price": 152.0,
+      "live_change": -0.6535947712418277,
       "live_pace": null,
-      "live_volume_ratio": 0.0176746120683696,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:20.782000+00:00"
+      "live_volume_ratio": 0.018288469262516857,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.635000+00:00"
     },
     {
       "market": "KRW-G",
@@ -5872,12 +5872,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 256.0,
-      "live_change": 0.39215686274509665,
+      "live_price": 257.0,
+      "live_change": 0.7843137254901933,
       "live_pace": null,
-      "live_volume_ratio": 0.02668994451655361,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:50:58.858000+00:00"
+      "live_volume_ratio": 0.026731961859050836,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:42.926000+00:00"
     },
     {
       "market": "KRW-EDGE",
@@ -5968,12 +5968,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 86.6,
-      "live_change": -2.1468926553672385,
+      "live_price": 86.4,
+      "live_change": -2.3728813559321993,
       "live_pace": null,
-      "live_volume_ratio": 0.017952235559811562,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:51:55.248000+00:00"
+      "live_volume_ratio": 0.017960633310272412,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:04.650000+00:00"
     },
     {
       "market": "KRW-MORPHO",
@@ -6258,12 +6258,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 52.8,
-      "live_change": -2.0408163265306145,
+      "live_price": 52.7,
+      "live_change": -2.226345083487935,
       "live_pace": null,
-      "live_volume_ratio": 0.028445165235196603,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:07.077000+00:00"
+      "live_volume_ratio": 0.02897971875393336,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:19.699000+00:00"
     },
     {
       "market": "KRW-WET",
@@ -6352,12 +6352,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 50.3,
-      "live_change": 0.6000000000000005,
+      "live_price": 50.1,
+      "live_change": 0.20000000000000018,
       "live_pace": null,
-      "live_volume_ratio": 0.007819026604557851,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:50:03.905000+00:00"
+      "live_volume_ratio": 0.008501897544301263,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:28.619000+00:00"
     },
     {
       "market": "KRW-VTHO",
@@ -6447,12 +6447,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 0.498,
-      "live_change": 0.0,
+      "live_price": 0.494,
+      "live_change": -0.8032128514056214,
       "live_pace": null,
-      "live_volume_ratio": 0.007636130067111269,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:11.537000+00:00"
+      "live_volume_ratio": 0.010009705223895077,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.168000+00:00"
     },
     {
       "market": "KRW-META2",
@@ -6542,12 +6542,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 3301.0,
-      "live_change": -0.8112980769230727,
+      "live_price": 3303.0,
+      "live_change": -0.7512019230769273,
       "live_pace": null,
-      "live_volume_ratio": 0.055720777557594754,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.637000+00:00"
+      "live_volume_ratio": 0.056676619300376485,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.479000+00:00"
     },
     {
       "market": "KRW-CELO",
@@ -6640,9 +6640,9 @@
       "live_price": 67.1,
       "live_change": 1.0542168674698704,
       "live_pace": null,
-      "live_volume_ratio": 0.1297574672632856,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:56.194000+00:00"
+      "live_volume_ratio": 0.13271591830201251,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:51.139000+00:00"
     },
     {
       "market": "KRW-DATA",
@@ -6730,12 +6730,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 77.8,
-      "live_change": -0.3841229193341844,
+      "live_price": 77.7,
+      "live_change": -0.5121638924455718,
       "live_pace": null,
-      "live_volume_ratio": 0.004081808096566038,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.315000+00:00"
+      "live_volume_ratio": 0.004169155477540178,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:21.310000+00:00"
     },
     {
       "market": "KRW-HOLO",
@@ -6826,12 +6826,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 46.6,
-      "live_change": -1.6877637130801593,
+      "live_price": 46.5,
+      "live_change": -1.898734177215189,
       "live_pace": null,
-      "live_volume_ratio": 0.06564277483735907,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.311000+00:00"
+      "live_volume_ratio": 0.06736435217826674,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.123000+00:00"
     },
     {
       "market": "KRW-BIGTIME",
@@ -6923,9 +6923,9 @@
       "live_price": 5.73,
       "live_change": 0.17482517482518833,
       "live_pace": null,
-      "live_volume_ratio": 0.015845222999606254,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:21.459000+00:00"
+      "live_volume_ratio": 0.0160154095001273,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.487000+00:00"
     },
     {
       "market": "KRW-MIRA",
@@ -7014,12 +7014,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 34.5,
-      "live_change": -0.28901734104046506,
+      "live_price": 34.6,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.011483523281626511,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:55.882000+00:00"
+      "live_volume_ratio": 0.011492625200738555,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:11.774000+00:00"
     },
     {
       "market": "KRW-IRYS",
@@ -7105,12 +7105,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 17.5,
-      "live_change": 0.5747126436781658,
+      "live_price": 17.4,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.011020024965728363,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:10.613000+00:00"
+      "live_volume_ratio": 0.018728345345692676,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:28.867000+00:00"
     },
     {
       "market": "KRW-BEAM",
@@ -7389,12 +7389,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 82.4,
-      "live_change": 0.0,
+      "live_price": 82.6,
+      "live_change": 0.24271844660193054,
       "live_pace": null,
-      "live_volume_ratio": 0.010368795647444489,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:13.134000+00:00"
+      "live_volume_ratio": 0.01037268422523918,
+      "live_hours": 0.92,
+      "live_timestamp": "2026-12-30T00:55:18.331000+00:00"
     },
     {
       "market": "KRW-WIF",
@@ -7483,12 +7483,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 161.0,
-      "live_change": 1.2578616352201255,
+      "live_price": 160.0,
+      "live_change": 0.6289308176100628,
       "live_pace": null,
-      "live_volume_ratio": 0.5255573262559116,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:52.955000+00:00"
+      "live_volume_ratio": 0.53677054438642,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:39.970000+00:00"
     },
     {
       "market": "KRW-OPEN",
@@ -7585,8 +7585,8 @@
       "live_change": -0.3018108651911544,
       "live_pace": null,
       "live_volume_ratio": 0.003655271767271025,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:39.747000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:38.783000+00:00"
     },
     {
       "market": "KRW-PROS",
@@ -7680,8 +7680,8 @@
       "live_change": 0.25839793281654533,
       "live_pace": null,
       "live_volume_ratio": 0.0013283065998851394,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:13.959000+00:00"
+      "live_hours": 0.91,
+      "live_timestamp": "2026-12-30T00:54:46.483000+00:00"
     },
     {
       "market": "KRW-HP",
@@ -7768,12 +7768,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 7.11,
-      "live_change": 0.0,
+      "live_price": 7.1,
+      "live_change": -0.14064697609001975,
       "live_pace": null,
-      "live_volume_ratio": 0.45580181356744126,
-      "live_hours": 0.82,
-      "live_timestamp": "2026-12-30T00:48:55.890000+00:00"
+      "live_volume_ratio": 0.45938593347822676,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:11.767000+00:00"
     },
     {
       "market": "KRW-SPX",
@@ -7960,9 +7960,9 @@
       "live_price": 2079000.0,
       "live_change": 0.28943560057888007,
       "live_pace": null,
-      "live_volume_ratio": 0.0214261175880643,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.630000+00:00"
+      "live_volume_ratio": 0.023138448714716035,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:43.886000+00:00"
     },
     {
       "market": "KRW-USDT",
@@ -8054,12 +8054,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1350.0,
-      "live_change": 0.14836795252226587,
+      "live_price": 1349.0,
+      "live_change": 0.07418397626113293,
       "live_pace": null,
-      "live_volume_ratio": 0.02668520519822951,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.277000+00:00"
+      "live_volume_ratio": 0.02748891560651354,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.786000+00:00"
     },
     {
       "market": "KRW-CKB",
@@ -8152,8 +8152,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.019429357346926114,
-      "live_hours": 0.79,
-      "live_timestamp": "2026-12-30T00:47:28.528000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:40.370000+00:00"
     },
     {
       "market": "KRW-PYUSD",
@@ -8341,12 +8341,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 87.8,
-      "live_change": 4.648390941597125,
+      "live_price": 88.2,
+      "live_change": 5.125148986889161,
       "live_pace": null,
-      "live_volume_ratio": 0.1376178203374602,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.653000+00:00"
+      "live_volume_ratio": 0.15515303831782115,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.525000+00:00"
     },
     {
       "market": "KRW-HUNT",
@@ -8441,12 +8441,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 85.1,
-      "live_change": -1.504629629629639,
+      "live_price": 85.5,
+      "live_change": -1.041666666666674,
       "live_pace": null,
-      "live_volume_ratio": 0.02811318322303698,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:07.392000+00:00"
+      "live_volume_ratio": 0.02819992922511164,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.203000+00:00"
     },
     {
       "market": "KRW-PEPE",
@@ -8541,9 +8541,9 @@
       "live_price": 0.00511,
       "live_change": 0.39292730844793233,
       "live_pace": null,
-      "live_volume_ratio": 0.0813693214228208,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:17.211000+00:00"
+      "live_volume_ratio": 0.08182198208833204,
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:54:15.975000+00:00"
     },
     {
       "market": "KRW-LINEA",
@@ -8812,12 +8812,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 9485.0,
-      "live_change": -0.7845188284518856,
+      "live_price": 9500.0,
+      "live_change": -0.6276150627615107,
       "live_pace": null,
-      "live_volume_ratio": 0.02047844871338965,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:41.713000+00:00"
+      "live_volume_ratio": 0.020876705263754923,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:10.178000+00:00"
     },
     {
       "market": "KRW-BOUNTY",
@@ -8996,12 +8996,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 24.1,
-      "live_change": 0.4166666666666652,
+      "live_price": 24.2,
+      "live_change": 0.8333333333333304,
       "live_pace": null,
-      "live_volume_ratio": 0.21009491780128992,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:17.263000+00:00"
+      "live_volume_ratio": 0.22977372779156158,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:18.115000+00:00"
     },
     {
       "market": "KRW-AWE",
@@ -9186,12 +9186,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 89.1,
-      "live_change": -0.6688963210702448,
+      "live_price": 89.3,
+      "live_change": -0.4459308807134965,
       "live_pace": null,
-      "live_volume_ratio": 0.029322483092055467,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:49.682000+00:00"
+      "live_volume_ratio": 0.03165825770291205,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:38.468000+00:00"
     },
     {
       "market": "KRW-MEGA",
@@ -9280,12 +9280,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 49.1,
-      "live_change": 0.4089979550102374,
+      "live_price": 49.0,
+      "live_change": 0.2044989775051187,
       "live_pace": null,
-      "live_volume_ratio": 0.021891634508457703,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:36.629000+00:00"
+      "live_volume_ratio": 0.02223551331739743,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:28.385000+00:00"
     },
     {
       "market": "KRW-USDE",
@@ -9473,12 +9473,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 88.0,
-      "live_change": 0.0,
+      "live_price": 88.2,
+      "live_change": 0.2272727272727204,
       "live_pace": null,
-      "live_volume_ratio": 0.028499486204232025,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:51:55.576000+00:00"
+      "live_volume_ratio": 0.029357169781103018,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:10.820000+00:00"
     },
     {
       "market": "KRW-COMP",
@@ -9570,8 +9570,8 @@
       "live_change": 0.07479431563202077,
       "live_pace": null,
       "live_volume_ratio": 0.010792462113652064,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:52.954000+00:00",
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:42.262000+00:00",
       "h1_up": true,
       "h4_up": false,
       "profile_poc": 16050.486499999999,
@@ -9666,9 +9666,9 @@
       "live_price": 167.0,
       "live_change": 1.8292682926829285,
       "live_pace": null,
-      "live_volume_ratio": 0.02046546734284538,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.988000+00:00"
+      "live_volume_ratio": 0.021794406156446334,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:02.866000+00:00"
     },
     {
       "market": "KRW-WCT",
@@ -9853,12 +9853,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 40.1,
-      "live_change": -0.4962779156327479,
+      "live_price": 40.0,
+      "live_change": -0.7444168734491274,
       "live_pace": null,
-      "live_volume_ratio": 0.001078327433542467,
-      "live_hours": 0.69,
-      "live_timestamp": "2026-12-30T00:41:10.994000+00:00"
+      "live_volume_ratio": 0.0011142640806644372,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:57:54.619000+00:00"
     },
     {
       "market": "KRW-TRUMP",
@@ -9948,12 +9948,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1024.0,
-      "live_change": 0.1956947162426559,
+      "live_price": 1025.0,
+      "live_change": 0.29354207436398383,
       "live_pace": null,
-      "live_volume_ratio": 0.018237500920508628,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.973000+00:00"
+      "live_volume_ratio": 0.019277936742817935,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:35.284000+00:00"
     },
     {
       "market": "KRW-ZORA",
@@ -10042,9 +10042,9 @@
       "live_price": 4.93,
       "live_change": -0.2024291497975894,
       "live_pace": null,
-      "live_volume_ratio": 0.007542792278950124,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:44.937000+00:00"
+      "live_volume_ratio": 0.007971335924666756,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:56:03.330000+00:00"
     },
     {
       "market": "KRW-AZTEC",
@@ -10135,8 +10135,8 @@
       "live_change": 0.92592592592593,
       "live_pace": null,
       "live_volume_ratio": 0.006827456814486963,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:33.943000+00:00"
+      "live_hours": 0.91,
+      "live_timestamp": "2026-12-30T00:54:31.557000+00:00"
     },
     {
       "market": "KRW-RED",
@@ -10321,12 +10321,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 3159.0,
-      "live_change": 2.798568174422389,
+      "live_price": 3146.0,
+      "live_change": 2.3755287992190066,
       "live_pace": null,
-      "live_volume_ratio": 0.2017065229021895,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:23.059000+00:00"
+      "live_volume_ratio": 0.21232782985909412,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.433000+00:00"
     },
     {
       "market": "KRW-ANIME",
@@ -10416,12 +10416,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 2.65,
-      "live_change": -0.375939849624074,
+      "live_price": 2.66,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.006285123902205452,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:51:15.723000+00:00"
+      "live_volume_ratio": 0.006304355947763861,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:44.456000+00:00"
     },
     {
       "market": "KRW-ZAMA",
@@ -10511,9 +10511,9 @@
       "live_price": 42.2,
       "live_change": 1.6867469879518149,
       "live_pace": null,
-      "live_volume_ratio": 0.35694085032001716,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:55.879000+00:00",
+      "live_volume_ratio": 0.42329890846390783,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:42.616000+00:00",
       "h1_up": true,
       "h4_up": false,
       "profile_poc": 51.1925,
@@ -10609,9 +10609,9 @@
       "live_price": 702.0,
       "live_change": 0.28571428571428914,
       "live_pace": null,
-      "live_volume_ratio": 0.02179662613392616,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:21.229000+00:00"
+      "live_volume_ratio": 0.02217335786903558,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:39.729000+00:00"
     },
     {
       "market": "KRW-WAL",
@@ -10891,8 +10891,8 @@
       "live_change": 0.1776198934280604,
       "live_pace": null,
       "live_volume_ratio": 0.017324055177330527,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:10.585000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:51.463000+00:00"
     },
     {
       "market": "KRW-BSV",
@@ -11079,8 +11079,8 @@
       "live_change": -0.545454545454549,
       "live_pace": null,
       "live_volume_ratio": 0.0058975319391929475,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:51:01.797000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:16.316000+00:00"
     },
     {
       "market": "KRW-AAVE",
@@ -11175,9 +11175,9 @@
       "live_price": 123700.0,
       "live_change": 1.227495908346965,
       "live_pace": null,
-      "live_volume_ratio": 0.05414742533683828,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.300000+00:00"
+      "live_volume_ratio": 0.05622613800852837,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:50.323000+00:00"
     },
     {
       "market": "KRW-AHT",
@@ -11270,9 +11270,9 @@
       "live_price": 0.671,
       "live_change": -1.7569546120058566,
       "live_pace": null,
-      "live_volume_ratio": 0.008004596030128689,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:18.222000+00:00"
+      "live_volume_ratio": 0.009287433458860734,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:22.902000+00:00"
     },
     {
       "market": "KRW-CFX",
@@ -11365,8 +11365,8 @@
       "live_change": -0.25839793281654533,
       "live_pace": null,
       "live_volume_ratio": 0.003979349013778789,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:49:31.149000+00:00"
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:49.712000+00:00"
     },
     {
       "market": "KRW-LIT",
@@ -11458,8 +11458,8 @@
       "live_change": -0.13422818791946067,
       "live_pace": null,
       "live_volume_ratio": 0.00951224142020737,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:29.393000+00:00"
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:09.520000+00:00"
     },
     {
       "market": "KRW-VANA",
@@ -11553,8 +11553,8 @@
       "live_change": -0.12642225031606058,
       "live_pace": null,
       "live_volume_ratio": 0.0265678768724689,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:50.978000+00:00"
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:17.320000+00:00"
     },
     {
       "market": "KRW-DRV",
@@ -11644,12 +11644,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 416.0,
-      "live_change": 0.0,
+      "live_price": 419.0,
+      "live_change": 0.7211538461538547,
       "live_pace": null,
-      "live_volume_ratio": 0.002384707567233428,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:47.160000+00:00"
+      "live_volume_ratio": 0.002390318979010437,
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:54:05.625000+00:00"
     },
     {
       "market": "KRW-PUNDIX",
@@ -11740,12 +11740,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 84.3,
-      "live_change": -2.543352601156068,
+      "live_price": 84.7,
+      "live_change": -2.0809248554913284,
       "live_pace": null,
-      "live_volume_ratio": 0.21609972247872355,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.295000+00:00"
+      "live_volume_ratio": 0.2172823688836208,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.158000+00:00"
     },
     {
       "market": "KRW-PUFFER",
@@ -11835,9 +11835,9 @@
       "live_price": 19.6,
       "live_change": -1.5075376884421954,
       "live_pace": null,
-      "live_volume_ratio": 0.034634054600136174,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.978000+00:00"
+      "live_volume_ratio": 0.03532911230476485,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:40.689000+00:00"
     },
     {
       "market": "KRW-B3",
@@ -11927,12 +11927,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 0.473,
-      "live_change": -0.6302521008403339,
+      "live_price": 0.472,
+      "live_change": -0.8403361344537785,
       "live_pace": null,
-      "live_volume_ratio": 0.04953890706272841,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:15.362000+00:00"
+      "live_volume_ratio": 0.04965511499208686,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.525000+00:00"
     },
     {
       "market": "KRW-ZK",
@@ -12025,8 +12025,8 @@
       "live_change": 0.3663003663003872,
       "live_pace": null,
       "live_volume_ratio": 0.005970581281166998,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:23.854000+00:00"
+      "live_hours": 0.91,
+      "live_timestamp": "2026-12-30T00:54:32.211000+00:00"
     },
     {
       "market": "KRW-XCN",
@@ -12116,12 +12116,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 3.52,
-      "live_change": -1.1235955056179803,
+      "live_price": 3.53,
+      "live_change": -0.8426966292134908,
       "live_pace": null,
-      "live_volume_ratio": 0.4355931466033987,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:22.424000+00:00"
+      "live_volume_ratio": 0.437894990785698,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:36.565000+00:00"
     },
     {
       "market": "KRW-0G",
@@ -12212,8 +12212,8 @@
       "live_change": 0.917431192660545,
       "live_pace": null,
       "live_volume_ratio": 0.013415295451911547,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:02.678000+00:00"
+      "live_hours": 0.91,
+      "live_timestamp": "2026-12-30T00:54:39.681000+00:00"
     },
     {
       "market": "KRW-KAITO",
@@ -12305,8 +12305,8 @@
       "live_change": -1.3605442176870763,
       "live_pace": null,
       "live_volume_ratio": 0.04366826502839406,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:13.763000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:43.805000+00:00"
     },
     {
       "market": "KRW-SUN",
@@ -12481,12 +12481,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 6.45,
-      "live_change": -0.3091190108191588,
+      "live_price": 6.44,
+      "live_change": -0.46367851622873824,
       "live_pace": null,
-      "live_volume_ratio": 0.00759886123444928,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:12.815000+00:00"
+      "live_volume_ratio": 0.008349637438623379,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:23.460000+00:00"
     },
     {
       "market": "KRW-PLUME",
@@ -12581,8 +12581,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.006657363551329706,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:41.486000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:43.807000+00:00"
     },
     {
       "market": "KRW-AXL",
@@ -12673,9 +12673,9 @@
       "live_price": 31.9,
       "live_change": -0.6230529595015688,
       "live_pace": null,
-      "live_volume_ratio": 0.0010380639789840929,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:49:33.693000+00:00"
+      "live_volume_ratio": 0.0012040656349721719,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:03.816000+00:00"
     },
     {
       "market": "KRW-XPL",
@@ -12766,12 +12766,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 32.0,
-      "live_change": 0.31347962382446415,
+      "live_price": 31.9,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.009288752896293499,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:22.740000+00:00"
+      "live_volume_ratio": 0.009355760810649684,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.960000+00:00"
     },
     {
       "market": "KRW-DOOD",
@@ -12864,8 +12864,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.009497937924492049,
-      "live_hours": 0.77,
-      "live_timestamp": "2026-12-30T00:46:04.179000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:33.382000+00:00"
     },
     {
       "market": "KRW-RSR",
@@ -13039,12 +13039,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 585.0,
-      "live_change": 0.5154639175257714,
+      "live_price": 582.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.028296052817847944,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:24.496000+00:00"
+      "live_volume_ratio": 0.02950462543064423,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:53.918000+00:00"
     },
     {
       "market": "KRW-EGLD",
@@ -13134,12 +13134,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 3338.0,
-      "live_change": 0.30048076923077094,
+      "live_price": 3339.0,
+      "live_change": 0.3305288461538547,
       "live_pace": null,
-      "live_volume_ratio": 0.005209217049635996,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:15.995000+00:00"
+      "live_volume_ratio": 0.005539487952282587,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:44.128000+00:00"
     },
     {
       "market": "KRW-SAFE",
@@ -13326,12 +13326,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 20.1,
-      "live_change": 0.0,
+      "live_price": 20.0,
+      "live_change": -0.4975124378109541,
       "live_pace": null,
-      "live_volume_ratio": 0.007012682821475224,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:20.910000+00:00"
+      "live_volume_ratio": 0.007744058724089869,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.994000+00:00"
     },
     {
       "market": "KRW-BAT",
@@ -13418,12 +13418,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 84.7,
-      "live_change": 0.8333333333333304,
+      "live_price": 84.6,
+      "live_change": 0.7142857142857117,
       "live_pace": null,
-      "live_volume_ratio": 0.009641259312870623,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:13.960000+00:00"
+      "live_volume_ratio": 0.013512173869480565,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:15.319000+00:00"
     },
     {
       "market": "KRW-QUID",
@@ -13516,8 +13516,8 @@
       "live_change": -0.6249999999999978,
       "live_pace": null,
       "live_volume_ratio": 0.006073148819330707,
-      "live_hours": 0.8,
-      "live_timestamp": "2026-12-30T00:47:55.819000+00:00"
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:21.910000+00:00"
     },
     {
       "market": "KRW-STRAX",
@@ -13610,8 +13610,8 @@
       "live_change": 0.6587615283267345,
       "live_pace": null,
       "live_volume_ratio": 0.0008652189782892798,
-      "live_hours": 0.73,
-      "live_timestamp": "2026-12-30T00:43:35.645000+00:00"
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:17.660000+00:00"
     },
     {
       "market": "KRW-T",
@@ -13705,9 +13705,9 @@
       "live_price": 4.42,
       "live_change": 0.22675736961450532,
       "live_pace": null,
-      "live_volume_ratio": 0.006799441981550586,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.361000+00:00"
+      "live_volume_ratio": 0.00855872841724897,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:08.904000+00:00"
     },
     {
       "market": "KRW-META",
@@ -13801,8 +13801,8 @@
       "live_change": 0.7042253521126751,
       "live_pace": null,
       "live_volume_ratio": 0.0016368456831271877,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:53.945000+00:00"
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:54:00.077000+00:00"
     },
     {
       "market": "KRW-ARDR",
@@ -13893,9 +13893,9 @@
       "live_price": 23.4,
       "live_change": 0.42918454935620964,
       "live_pace": null,
-      "live_volume_ratio": 0.017272484500769035,
-      "live_hours": 0.82,
-      "live_timestamp": "2026-12-30T00:49:03.693000+00:00"
+      "live_volume_ratio": 0.02149692528342884,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:08.208000+00:00"
     },
     {
       "market": "KRW-AGLD",
@@ -13987,8 +13987,8 @@
       "live_change": 0.7142857142857117,
       "live_pace": null,
       "live_volume_ratio": 0.01651619677710005,
-      "live_hours": 0.74,
-      "live_timestamp": "2026-12-30T00:44:09.524000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:13.368000+00:00"
     },
     {
       "market": "KRW-FCT2",
@@ -14081,8 +14081,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.00016128933078482388,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.958000+00:00"
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:25.135000+00:00"
     },
     {
       "market": "KRW-DKA",
@@ -14174,12 +14174,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 2.83,
-      "live_change": -0.35211267605632646,
+      "live_price": 2.81,
+      "live_change": -1.0563380281690127,
       "live_pace": null,
-      "live_volume_ratio": 0.02481250026034552,
-      "live_hours": 0.78,
-      "live_timestamp": "2026-12-30T00:46:31.637000+00:00"
+      "live_volume_ratio": 0.02486447331891495,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:39.540000+00:00"
     },
     {
       "market": "KRW-CRV",
@@ -14269,8 +14269,8 @@
       "live_change": -0.5714285714285672,
       "live_pace": null,
       "live_volume_ratio": 0.005558442514275972,
-      "live_hours": 0.67,
-      "live_timestamp": "2026-12-30T00:40:09.549000+00:00"
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:08.901000+00:00"
     },
     {
       "market": "KRW-MLK",
@@ -14362,12 +14362,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 35.3,
-      "live_change": 0.0,
+      "live_price": 35.1,
+      "live_change": -0.5665722379603277,
       "live_pace": null,
-      "live_volume_ratio": 0.010132124764378338,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:24.049000+00:00"
+      "live_volume_ratio": 0.017512461299350836,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:34.974000+00:00"
     },
     {
       "market": "KRW-FLOCK",
@@ -14647,9 +14647,9 @@
       "live_price": 29.7,
       "live_change": 1.3651877133105783,
       "live_pace": null,
-      "live_volume_ratio": 0.6059228512482295,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:20.468000+00:00"
+      "live_volume_ratio": 0.6077163237067108,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:34.583000+00:00"
     },
     {
       "market": "KRW-MET2",
@@ -14744,8 +14744,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.014978261983702421,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:10.612000+00:00"
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:53:58.132000+00:00"
     },
     {
       "market": "KRW-MBL",
@@ -14838,8 +14838,8 @@
       "live_change": -0.1477104874446078,
       "live_pace": null,
       "live_volume_ratio": 0.0006646157199433792,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:08.366000+00:00"
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:26.402000+00:00"
     },
     {
       "market": "KRW-WAXP",
@@ -14927,12 +14927,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 4.02,
-      "live_change": 0.0,
+      "live_price": 4.0,
+      "live_change": -0.4975124378109319,
       "live_pace": null,
-      "live_volume_ratio": 0.0004423071282498695,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:57.176000+00:00"
+      "live_volume_ratio": 0.0005628208841026066,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:36.247000+00:00"
     },
     {
       "market": "KRW-HIVE",
@@ -15020,12 +15020,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 37.9,
-      "live_change": 2.156334231805923,
+      "live_price": 37.8,
+      "live_change": 1.886792452830166,
       "live_pace": null,
-      "live_volume_ratio": 0.1004098139275463,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:23.062000+00:00"
+      "live_volume_ratio": 0.10495809948084596,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:22.270000+00:00"
     },
     {
       "market": "KRW-ETC",
@@ -15114,12 +15114,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 6265.0,
-      "live_change": 0.07987220447285281,
+      "live_price": 6260.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.016843397428082506,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:56.528000+00:00"
+      "live_volume_ratio": 0.01848097982747935,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:37.825000+00:00"
     },
     {
       "market": "KRW-LA",
@@ -15211,8 +15211,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.003576588451749411,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.309000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:37.749000+00:00"
     },
     {
       "market": "KRW-LINK",
@@ -15298,12 +15298,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 10010.0,
-      "live_change": 0.09999999999998899,
+      "live_price": 10030.0,
+      "live_change": 0.29999999999998916,
       "live_pace": null,
-      "live_volume_ratio": 0.045276250152482135,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:19.612000+00:00"
+      "live_volume_ratio": 0.046174704858333464,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:22.906000+00:00"
     },
     {
       "market": "KRW-BCH",
@@ -15394,12 +15394,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 241700.0,
-      "live_change": 0.041390728476820016,
+      "live_price": 241300.0,
+      "live_change": -0.12417218543046005,
       "live_pace": null,
-      "live_volume_ratio": 0.008212856865320247,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:21.121000+00:00"
+      "live_volume_ratio": 0.010158092028189384,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:35.282000+00:00"
     },
     {
       "market": "KRW-ZKP",
@@ -15492,8 +15492,8 @@
       "live_change": 0.33333333333334103,
       "live_pace": null,
       "live_volume_ratio": 0.007595212809103562,
-      "live_hours": 0.76,
-      "live_timestamp": "2026-12-30T00:45:25.245000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:38.465000+00:00"
     },
     {
       "market": "KRW-OPG",
@@ -15674,12 +15674,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 3767.0,
-      "live_change": 0.7488633324418403,
+      "live_price": 3760.0,
+      "live_change": 0.5616474993313636,
       "live_pace": null,
-      "live_volume_ratio": 0.022904208053685152,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:07.200000+00:00"
+      "live_volume_ratio": 0.030293191598001253,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.990000+00:00"
     },
     {
       "market": "KRW-NEWT",
@@ -15770,12 +15770,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 37.9,
-      "live_change": 1.3368983957219305,
+      "live_price": 37.8,
+      "live_change": 1.0695187165775444,
       "live_pace": null,
-      "live_volume_ratio": 0.04178857996472236,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:06.457000+00:00"
+      "live_volume_ratio": 0.04880982282780455,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:27.348000+00:00"
     },
     {
       "market": "KRW-ONT",
@@ -15960,8 +15960,8 @@
       "live_change": 0.4854368932038833,
       "live_pace": null,
       "live_volume_ratio": 5.7527197214961504e-05,
-      "live_hours": 0.25,
-      "live_timestamp": "2026-12-30T00:15:00.804000+00:00"
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.024000+00:00"
     },
     {
       "market": "KRW-NXPC",
@@ -16054,8 +16054,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.001927092643439017,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:55.222000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:48.903000+00:00"
     },
     {
       "market": "KRW-TOKAMAK",
@@ -16614,12 +16614,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 32.2,
-      "live_change": -0.3095975232197956,
+      "live_price": 32.3,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.008444820005742926,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:12.180000+00:00"
+      "live_volume_ratio": 0.008740247841348144,
+      "live_hours": 0.91,
+      "live_timestamp": "2026-12-30T00:54:39.047000+00:00"
     },
     {
       "market": "KRW-GRVT",
@@ -16802,12 +16802,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 123.0,
-      "live_change": 1.6528925619834656,
+      "live_price": 122.0,
+      "live_change": 0.8264462809917328,
       "live_pace": null,
-      "live_volume_ratio": 0.04344319097857034,
-      "live_hours": 0.75,
-      "live_timestamp": "2026-12-30T00:44:42.608000+00:00"
+      "live_volume_ratio": 0.04583871928836529,
+      "live_hours": 0.92,
+      "live_timestamp": "2026-12-30T00:55:27.038000+00:00"
     },
     {
       "market": "KRW-EUL",
@@ -16894,12 +16894,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 896.0,
-      "live_change": -0.11148272017836858,
+      "live_price": 904.0,
+      "live_change": 0.7803790412486133,
       "live_pace": null,
-      "live_volume_ratio": 0.0034393488468234252,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:03.007000+00:00"
+      "live_volume_ratio": 0.004843445315994485,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:40.045000+00:00"
     },
     {
       "market": "KRW-BLEND",
@@ -16993,9 +16993,9 @@
       "live_price": 48.3,
       "live_change": -0.8213552361396426,
       "live_pace": null,
-      "live_volume_ratio": 0.0030010594885535135,
-      "live_hours": 0.76,
-      "live_timestamp": "2026-12-30T00:45:28.444000+00:00"
+      "live_volume_ratio": 0.0034209142183156092,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:28.862000+00:00"
     },
     {
       "market": "KRW-CHZ",
@@ -17084,12 +17084,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 8.48,
-      "live_change": 0.23640661938533203,
+      "live_price": 8.49,
+      "live_change": 0.35460992907800915,
       "live_pace": null,
-      "live_volume_ratio": 0.006162467376040489,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:25.809000+00:00"
+      "live_volume_ratio": 0.006327218788870894,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:01.917000+00:00"
     },
     {
       "market": "KRW-IMX",
@@ -17274,12 +17274,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 86.7,
-      "live_change": 0.3472222222222099,
+      "live_price": 86.5,
+      "live_change": 0.11574074074074403,
       "live_pace": null,
-      "live_volume_ratio": 0.006371346622873284,
-      "live_hours": 0.82,
-      "live_timestamp": "2026-12-30T00:49:23.525000+00:00"
+      "live_volume_ratio": 0.007628549744380909,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:43.256000+00:00"
     },
     {
       "market": "KRW-SKR",
@@ -17464,12 +17464,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 122.0,
-      "live_change": -0.8130081300813052,
+      "live_price": 121.0,
+      "live_change": -1.6260162601625994,
       "live_pace": null,
-      "live_volume_ratio": 0.0388214531145809,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:52.622000+00:00"
+      "live_volume_ratio": 0.041336881744824826,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:43.565000+00:00"
     },
     {
       "market": "KRW-AKT",
@@ -17559,12 +17559,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 477.0,
-      "live_change": 1.4893617021276562,
+      "live_price": 473.0,
+      "live_change": 0.6382978723404209,
       "live_pace": null,
-      "live_volume_ratio": 0.07810848320923722,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:40.565000+00:00"
+      "live_volume_ratio": 0.08684212595091353,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:57:59.681000+00:00"
     },
     {
       "market": "KRW-WLFI",
@@ -17652,12 +17652,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 8.45,
-      "live_change": 0.3562945368170922,
+      "live_price": 8.44,
+      "live_change": 0.23752969121140222,
       "live_pace": null,
-      "live_volume_ratio": 0.0070686903417997325,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:21.552000+00:00"
+      "live_volume_ratio": 0.007512740411996889,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:31.790000+00:00"
     },
     {
       "market": "KRW-API3",
@@ -17747,8 +17747,8 @@
       "live_change": -1.025641025641022,
       "live_pace": null,
       "live_volume_ratio": 0.016839205852074785,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:13.473000+00:00"
+      "live_hours": 0.9,
+      "live_timestamp": "2026-12-30T00:53:51.054000+00:00"
     },
     {
       "market": "KRW-IN",
@@ -17838,9 +17838,9 @@
       "live_price": 20.5,
       "live_change": -0.9661835748792202,
       "live_pace": null,
-      "live_volume_ratio": 0.0369346361116177,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:20.136000+00:00"
+      "live_volume_ratio": 0.040792669335695066,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:23.217000+00:00"
     },
     {
       "market": "KRW-ZETA",
@@ -17931,9 +17931,9 @@
       "live_price": 28.4,
       "live_change": 0.7092198581560183,
       "live_pace": null,
-      "live_volume_ratio": 0.005149835951714025,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:42.046000+00:00"
+      "live_volume_ratio": 0.006435121051353195,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:22.589000+00:00"
     },
     {
       "market": "KRW-GLM",
@@ -18031,8 +18031,8 @@
       "live_change": 0.7261410788381717,
       "live_pace": null,
       "live_volume_ratio": 0.03739972056518697,
-      "live_hours": 0.76,
-      "live_timestamp": "2026-12-30T00:45:50.018000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:12.415000+00:00"
     },
     {
       "market": "KRW-LSK",
@@ -18122,9 +18122,9 @@
       "live_price": 151.0,
       "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.009276728779205726,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:36.521000+00:00"
+      "live_volume_ratio": 0.009437795993382406,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:56.472000+00:00"
     },
     {
       "market": "KRW-QTUM",
@@ -18306,12 +18306,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 60.6,
-      "live_change": -0.16474464579900872,
+      "live_price": 60.4,
+      "live_change": -0.49423393739703725,
       "live_pace": null,
-      "live_volume_ratio": 0.0414969954014008,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:04.620000+00:00"
+      "live_volume_ratio": 0.043993266402019844,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:35.205000+00:00"
     },
     {
       "market": "KRW-DOT",
@@ -18399,12 +18399,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 704.0,
-      "live_change": 0.5714285714285783,
+      "live_price": 703.0,
+      "live_change": 0.4285714285714226,
       "live_pace": null,
-      "live_volume_ratio": 0.08863804696282228,
-      "live_hours": 0.77,
-      "live_timestamp": "2026-12-30T00:46:24.587000+00:00"
+      "live_volume_ratio": 0.08895072884275942,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:19.389000+00:00"
     },
     {
       "market": "KRW-SKY",
@@ -18496,8 +18496,8 @@
       "live_change": -0.17391304347826875,
       "live_pace": null,
       "live_volume_ratio": 0.007825768632843158,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:50:03.587000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.633000+00:00"
     },
     {
       "market": "KRW-IOTA",
@@ -18591,8 +18591,8 @@
       "live_change": -0.3225806451612967,
       "live_pace": null,
       "live_volume_ratio": 0.015487627794627921,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:51:07.285000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:18.274000+00:00"
     },
     {
       "market": "KRW-IO",
@@ -18776,12 +18776,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1220.0,
-      "live_change": 0.0,
+      "live_price": 1218.0,
+      "live_change": -0.16393442622950616,
       "live_pace": null,
-      "live_volume_ratio": 0.017625344509377125,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:43.850000+00:00"
+      "live_volume_ratio": 0.01786253441163109,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.662000+00:00"
     },
     {
       "market": "KRW-LPT",
@@ -18874,8 +18874,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.006743200220011671,
-      "live_hours": 0.77,
-      "live_timestamp": "2026-12-30T00:46:14.235000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:30.520000+00:00"
     },
     {
       "market": "KRW-JPYC",
@@ -19059,12 +19059,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 80350.0,
-      "live_change": 0.4375000000000018,
+      "live_price": 80200.0,
+      "live_change": 0.24999999999999467,
       "live_pace": null,
-      "live_volume_ratio": 0.02464889863031739,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.964000+00:00"
+      "live_volume_ratio": 0.026768497560982877,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.167000+00:00"
     },
     {
       "market": "KRW-BTC",
@@ -19153,12 +19153,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 64957000.0,
-      "live_change": 0.16036266633772112,
+      "live_price": 64981000.0,
+      "live_change": 0.19736943549257813,
       "live_pace": null,
-      "live_volume_ratio": 0.024263844329574447,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.982000+00:00"
+      "live_volume_ratio": 0.02626981403082609,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.489000+00:00"
     },
     {
       "market": "KRW-1INCH",
@@ -19436,9 +19436,9 @@
       "live_price": 198.0,
       "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.014831589032829122,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:19.514000+00:00"
+      "live_volume_ratio": 0.017067011485864023,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:37.197000+00:00"
     },
     {
       "market": "KRW-RE",
@@ -19532,9 +19532,9 @@
       "live_price": 186.0,
       "live_change": 1.0869565217391353,
       "live_pace": null,
-      "live_volume_ratio": 0.08709333813693979,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:50:54.697000+00:00",
+      "live_volume_ratio": 0.0878680583841361,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:10.178000+00:00",
       "h1_up": null,
       "h4_up": false,
       "profile_poc": 212.3125
@@ -19627,9 +19627,9 @@
       "live_price": 56.8,
       "live_change": 8.812260536398453,
       "live_pace": null,
-      "live_volume_ratio": 2.1348769180846694,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.972000+00:00"
+      "live_volume_ratio": 2.1572039409692167,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.952000+00:00"
     },
     {
       "market": "KRW-ORBS",
@@ -19724,12 +19724,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 7.13,
-      "live_change": -0.9722222222222299,
+      "live_price": 7.18,
+      "live_change": -0.2777777777777879,
       "live_pace": null,
-      "live_volume_ratio": 0.039538199618898554,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:34.268000+00:00"
+      "live_volume_ratio": 0.03954684561654805,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:52.926000+00:00"
     },
     {
       "market": "KRW-ME",
@@ -19822,9 +19822,9 @@
       "live_price": 36.6,
       "live_change": 0.273972602739736,
       "live_pace": null,
-      "live_volume_ratio": 0.007905135268729185,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:49:40.054000+00:00"
+      "live_volume_ratio": 0.008092977484720964,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:26.646000+00:00"
     },
     {
       "market": "KRW-CP",
@@ -19913,12 +19913,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 5.78,
-      "live_change": 0.521739130434784,
+      "live_price": 5.81,
+      "live_change": 1.043478260869568,
       "live_pace": null,
-      "live_volume_ratio": 0.3614913595392789,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:22.734000+00:00"
+      "live_volume_ratio": 0.36175204707457964,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:31.477000+00:00"
     },
     {
       "market": "KRW-TFUEL",
@@ -20010,9 +20010,9 @@
       "live_price": 7.65,
       "live_change": -0.13054830287205776,
       "live_pace": null,
-      "live_volume_ratio": 0.012475218586173722,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.291000+00:00"
+      "live_volume_ratio": 0.013375975449365427,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.120000+00:00"
     },
     {
       "market": "KRW-MEW",
@@ -20106,8 +20106,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.003077434693339854,
-      "live_hours": 0.72,
-      "live_timestamp": "2026-12-30T00:43:12.618000+00:00"
+      "live_hours": 0.92,
+      "live_timestamp": "2026-12-30T00:54:54.571000+00:00"
     },
     {
       "market": "KRW-ELF",
@@ -20179,7 +20179,7 @@
         "market": 2,
         "risk": 0
       },
-      "warning": false,
+      "warning": true,
       "rr_ma5": 55.24000000000001,
       "rr_daily_resistances": [
         106.0,
@@ -20197,12 +20197,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 54.0,
-      "live_change": 0.5586592178770999,
+      "live_price": 54.2,
+      "live_change": 0.9310986964618184,
       "live_pace": null,
-      "live_volume_ratio": 0.18029004617733627,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:27.716000+00:00"
+      "live_volume_ratio": 0.18080423512515573,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:41.840000+00:00"
     },
     {
       "market": "KRW-KAT",
@@ -20295,9 +20295,9 @@
       "live_price": 3.0,
       "live_change": -0.6622516556291425,
       "live_pace": null,
-      "live_volume_ratio": 0.005201206431553326,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:22.103000+00:00"
+      "live_volume_ratio": 0.006421834704239227,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:31.405000+00:00"
     },
     {
       "market": "KRW-SNT",
@@ -20483,8 +20483,8 @@
       "live_change": 0.7587253414264028,
       "live_pace": null,
       "live_volume_ratio": 0.013699052919112224,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:28.286000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:08.532000+00:00"
     },
     {
       "market": "KRW-BIO",
@@ -20574,9 +20574,9 @@
       "live_price": 16.7,
       "live_change": 0.6024096385542022,
       "live_pace": null,
-      "live_volume_ratio": 0.0015522241366860232,
-      "live_hours": 0.63,
-      "live_timestamp": "2026-12-30T00:37:53.653000+00:00"
+      "live_volume_ratio": 0.0017979404644331762,
+      "live_hours": 0.92,
+      "live_timestamp": "2026-12-30T00:55:17.027000+00:00"
     },
     {
       "market": "KRW-MVL",
@@ -20671,8 +20671,8 @@
       "live_change": -0.4405286343612369,
       "live_pace": null,
       "live_volume_ratio": 0.00947545269922391,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.955000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:01.064000+00:00"
     },
     {
       "market": "KRW-CASHCAT",
@@ -20760,12 +20760,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 62.0,
-      "live_change": 0.6493506493506551,
+      "live_price": 62.1,
+      "live_change": 0.8116883116883189,
       "live_pace": null,
-      "live_volume_ratio": 0.0159782100004021,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:34.067000+00:00"
+      "live_volume_ratio": 0.016227893175306825,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:28.303000+00:00"
     },
     {
       "market": "KRW-F",
@@ -20852,12 +20852,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 2.36,
-      "live_change": -1.6666666666666718,
+      "live_price": 2.35,
+      "live_change": -2.083333333333326,
       "live_pace": null,
-      "live_volume_ratio": 0.27323613892319687,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:39.910000+00:00"
+      "live_volume_ratio": 0.2796462821074551,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:12.729000+00:00"
     },
     {
       "market": "KRW-TIA",
@@ -20949,8 +20949,8 @@
       "live_change": 0.6269592476489061,
       "live_pace": null,
       "live_volume_ratio": 0.01721654552306046,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:23.595000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:46.124000+00:00"
     },
     {
       "market": "KRW-ANKR",
@@ -21045,8 +21045,8 @@
       "live_change": -0.6006006006005982,
       "live_pace": null,
       "live_volume_ratio": 0.05784477669808588,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:51:59.763000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:01.049000+00:00"
     },
     {
       "market": "KRW-ERA",
@@ -21136,12 +21136,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 63.0,
-      "live_change": -0.31645569620253333,
+      "live_price": 62.7,
+      "live_change": -0.7911392405063333,
       "live_pace": null,
-      "live_volume_ratio": 0.021142563822715572,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.655000+00:00"
+      "live_volume_ratio": 0.022358261162837713,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:09.543000+00:00"
     },
     {
       "market": "KRW-TAIKO",
@@ -21228,12 +21228,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 57.9,
-      "live_change": 0.34662045060658286,
+      "live_price": 58.1,
+      "live_change": 0.6932409012131657,
       "live_pace": null,
-      "live_volume_ratio": 0.0017544747953846841,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:49:48.641000+00:00"
+      "live_volume_ratio": 0.0018264082942801658,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:33.851000+00:00"
     },
     {
       "market": "KRW-LAYER",
@@ -21323,9 +21323,9 @@
       "live_price": 44.7,
       "live_change": 0.44943820224718767,
       "live_pace": null,
-      "live_volume_ratio": 0.008578848483738404,
-      "live_hours": 0.8,
-      "live_timestamp": "2026-12-30T00:47:51.927000+00:00"
+      "live_volume_ratio": 0.008578848484043604,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:33.304000+00:00"
     },
     {
       "market": "KRW-ALT",
@@ -21416,8 +21416,8 @@
       "live_change": 0.1984126984126977,
       "live_pace": null,
       "live_volume_ratio": 0.002273657310945917,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:59.759000+00:00"
+      "live_hours": 0.92,
+      "live_timestamp": "2026-12-30T00:55:09.024000+00:00"
     },
     {
       "market": "KRW-ENSO",
@@ -21502,12 +21502,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 430.0,
-      "live_change": 0.7025761124121788,
+      "live_price": 429.0,
+      "live_change": 0.4683840749414525,
       "live_pace": null,
-      "live_volume_ratio": 0.04984273296386174,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:16.317000+00:00"
+      "live_volume_ratio": 0.05007694655267364,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:17.626000+00:00"
     },
     {
       "market": "KRW-BSB",
@@ -21697,8 +21697,8 @@
       "live_change": 0.16741071428572063,
       "live_pace": null,
       "live_volume_ratio": 0.03572785822176237,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:25.002000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:35.208000+00:00"
     },
     {
       "market": "KRW-ADA",
@@ -21788,12 +21788,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 167.0,
-      "live_change": 0.6024096385542244,
+      "live_price": 166.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.01577478439178629,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:53:04.862000+00:00"
+      "live_volume_ratio": 0.01606958964861898,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:40.939000+00:00"
     },
     {
       "market": "KRW-IOST",
@@ -21888,8 +21888,8 @@
       "live_change": -0.14513788098693414,
       "live_pace": null,
       "live_volume_ratio": 0.00840728355648166,
-      "live_hours": 0.76,
-      "live_timestamp": "2026-12-30T00:45:36.467000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.433000+00:00"
     },
     {
       "market": "KRW-QKC",
@@ -22076,12 +22076,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 37.1,
-      "live_change": 0.2702702702702675,
+      "live_price": 37.2,
+      "live_change": 0.5405405405405572,
       "live_pace": null,
-      "live_volume_ratio": 0.0649500809355693,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:49.371000+00:00"
+      "live_volume_ratio": 0.06527843378630743,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:02.689000+00:00"
     },
     {
       "market": "KRW-MOODENG",
@@ -22259,12 +22259,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 28.7,
-      "live_change": 1.0563380281690238,
+      "live_price": 28.6,
+      "live_change": 0.7042253521126751,
       "live_pace": null,
-      "live_volume_ratio": 0.020063751293788498,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:21.103000+00:00"
+      "live_volume_ratio": 0.022101161714802343,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.159000+00:00"
     },
     {
       "market": "KRW-MTL",
@@ -22358,12 +22358,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 234.0,
-      "live_change": 0.42918454935623185,
+      "live_price": 233.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.01946488317576845,
-      "live_hours": 0.81,
-      "live_timestamp": "2026-12-30T00:48:53.975000+00:00"
+      "live_volume_ratio": 0.032357801046927114,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:55.835000+00:00"
     },
     {
       "market": "KRW-XRP",
@@ -22456,9 +22456,9 @@
       "live_price": 1013.0,
       "live_change": 0.09881422924902239,
       "live_pace": null,
-      "live_volume_ratio": 0.031185513776744462,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:26.319000+00:00"
+      "live_volume_ratio": 0.03360009493743744,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.823000+00:00"
     },
     {
       "market": "KRW-DOGE",
@@ -22551,9 +22551,9 @@
       "live_price": 62.5,
       "live_change": 0.32102728731941976,
       "live_pace": null,
-      "live_volume_ratio": 0.016047340138788085,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:23.383000+00:00"
+      "live_volume_ratio": 0.01710929817688829,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:42.929000+00:00"
     },
     {
       "market": "KRW-ICP",
@@ -22734,12 +22734,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 60.9,
-      "live_change": 0.6611570247933907,
+      "live_price": 60.8,
+      "live_change": 0.49586776859502635,
       "live_pace": null,
-      "live_volume_ratio": 0.13685289748406748,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:02.363000+00:00"
+      "live_volume_ratio": 0.13802248589421148,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:12.088000+00:00"
     },
     {
       "market": "KRW-INJ",
@@ -22829,12 +22829,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 6690.0,
-      "live_change": 0.5259203606311047,
+      "live_price": 6700.0,
+      "live_change": 0.6761833208114298,
       "live_pace": null,
-      "live_volume_ratio": 0.014486607733602878,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:26.636000+00:00"
+      "live_volume_ratio": 0.015046209811861012,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:56:02.680000+00:00"
     },
     {
       "market": "KRW-FF",
@@ -22924,12 +22924,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 34.2,
-      "live_change": -3.3898305084745672,
+      "live_price": 34.3,
+      "live_change": -3.1073446327683607,
       "live_pace": null,
-      "live_volume_ratio": 0.31975801597928455,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:08.666000+00:00"
+      "live_volume_ratio": 0.3240682687014704,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:36.558000+00:00"
     },
     {
       "market": "KRW-GMT",
@@ -23120,8 +23120,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.002050495966668669,
-      "live_hours": 0.81,
-      "live_timestamp": "2026-12-30T00:48:33.946000+00:00"
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:52.301000+00:00"
     },
     {
       "market": "KRW-MNT",
@@ -23211,12 +23211,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 248.0,
-      "live_change": 0.0,
+      "live_price": 249.0,
+      "live_change": 0.40322580645162365,
       "live_pace": null,
-      "live_volume_ratio": 0.003169423378346569,
-      "live_hours": 0.82,
-      "live_timestamp": "2026-12-30T00:49:03.702000+00:00"
+      "live_volume_ratio": 0.003364910484771838,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:33.702000+00:00"
     },
     {
       "market": "KRW-A",
@@ -23310,8 +23310,8 @@
       "live_change": 1.2658227848101333,
       "live_pace": null,
       "live_volume_ratio": 0.06011162450639029,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:27.610000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.798000+00:00"
     },
     {
       "market": "KRW-SLX",
@@ -23399,12 +23399,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 28.4,
-      "live_change": -0.6993006993007089,
+      "live_price": 28.6,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.06366283632742753,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:37.980000+00:00"
+      "live_volume_ratio": 0.06755291723627281,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:53.039000+00:00"
     },
     {
       "market": "KRW-ATH",
@@ -23492,12 +23492,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 3.45,
-      "live_change": -0.28901734104045396,
+      "live_price": 3.47,
+      "live_change": 0.28901734104047616,
       "live_pace": null,
-      "live_volume_ratio": 0.0070041179856209,
-      "live_hours": 0.65,
-      "live_timestamp": "2026-12-30T00:39:09.963000+00:00"
+      "live_volume_ratio": 0.007018715577652042,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:38.779000+00:00"
     },
     {
       "market": "KRW-JUP",
@@ -23593,8 +23593,8 @@
       "live_change": -0.3891050583657574,
       "live_pace": null,
       "live_volume_ratio": 0.029980817180647473,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.971000+00:00"
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:46.106000+00:00"
     },
     {
       "market": "KRW-ARKM",
@@ -23778,12 +23778,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 24.2,
-      "live_change": 0.8333333333333304,
+      "live_price": 24.1,
+      "live_change": 0.4166666666666652,
       "live_pace": null,
-      "live_volume_ratio": 0.00938524882386425,
-      "live_hours": 0.63,
-      "live_timestamp": "2026-12-30T00:37:58.839000+00:00"
+      "live_volume_ratio": 0.03585099105677739,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:05.715000+00:00"
     },
     {
       "market": "KRW-ORDER",
@@ -23870,12 +23870,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 22.0,
-      "live_change": -0.4524886877828149,
+      "live_price": 22.1,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.03142034971330376,
-      "live_hours": 0.83,
-      "live_timestamp": "2026-12-30T00:49:54.066000+00:00"
+      "live_volume_ratio": 0.03251108748873382,
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:38.071000+00:00"
     },
     {
       "market": "KRW-MINA",
@@ -23968,8 +23968,8 @@
       "live_change": 0.42735042735042583,
       "live_pace": null,
       "live_volume_ratio": 0.0037716643627368177,
-      "live_hours": 0.81,
-      "live_timestamp": "2026-12-30T00:48:53.652000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:48.274000+00:00"
     },
     {
       "market": "KRW-SEI",
@@ -24055,12 +24055,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 39.3,
-      "live_change": 0.5115089514066362,
+      "live_price": 39.2,
+      "live_change": 0.2557544757033181,
       "live_pace": null,
-      "live_volume_ratio": 0.005868768965067138,
-      "live_hours": 0.79,
-      "live_timestamp": "2026-12-30T00:47:27.857000+00:00"
+      "live_volume_ratio": 0.015284176098202153,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:43.225000+00:00"
     },
     {
       "market": "KRW-ARB",
@@ -24155,9 +24155,9 @@
       "live_price": 128.0,
       "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.02215799463700541,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:16.004000+00:00"
+      "live_volume_ratio": 0.04021100687931069,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:45.163000+00:00"
     },
     {
       "market": "KRW-THETA",
@@ -24251,8 +24251,8 @@
       "live_change": 0.0,
       "live_pace": null,
       "live_volume_ratio": 0.00797009863621631,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:33.413000+00:00"
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:34.277000+00:00"
     },
     {
       "market": "KRW-ID",
@@ -24344,12 +24344,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 23.8,
-      "live_change": 2.145922746781115,
+      "live_price": 23.7,
+      "live_change": 1.716738197424883,
       "live_pace": null,
-      "live_volume_ratio": 1.4622788066885712,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:11.847000+00:00"
+      "live_volume_ratio": 1.4702307603935314,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.845000+00:00"
     },
     {
       "market": "KRW-USDS",
@@ -24439,12 +24439,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1350.0,
-      "live_change": 0.0741289844329085,
+      "live_price": 1346.0,
+      "live_change": -0.2223869532987366,
       "live_pace": null,
-      "live_volume_ratio": 0.0030693154782261683,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:33.924000+00:00"
+      "live_volume_ratio": 0.0032118687820947393,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:24.169000+00:00"
     },
     {
       "market": "KRW-O",
@@ -24531,12 +24531,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 202.0,
-      "live_change": -1.9417475728155331,
+      "live_price": 201.0,
+      "live_change": -2.4271844660194164,
       "live_pace": null,
-      "live_volume_ratio": 0.029177700566406065,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.331000+00:00"
+      "live_volume_ratio": 0.03523320546095336,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:46.435000+00:00"
     },
     {
       "market": "KRW-SOON",
@@ -24624,12 +24624,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 239.0,
-      "live_change": 0.42016806722688926,
+      "live_price": 238.0,
+      "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.005342469455459768,
-      "live_hours": 0.78,
-      "live_timestamp": "2026-12-30T00:47:00.559000+00:00"
+      "live_volume_ratio": 0.005609418588568014,
+      "live_hours": 0.93,
+      "live_timestamp": "2026-12-30T00:55:46.165000+00:00"
     },
     {
       "market": "KRW-ZKC",
@@ -24721,8 +24721,8 @@
       "live_change": 0.4310344827586299,
       "live_pace": null,
       "live_volume_ratio": 0.0015216156580534653,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:05.586000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:22.472000+00:00"
     },
     {
       "market": "KRW-DOS",
@@ -24811,12 +24811,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 72.1,
-      "live_change": 0.0,
+      "live_price": 71.9,
+      "live_change": -0.2773925104022079,
       "live_pace": null,
-      "live_volume_ratio": 0.013711488338519545,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:55.880000+00:00"
+      "live_volume_ratio": 0.013947272997820564,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:28.943000+00:00"
     },
     {
       "market": "KRW-MOC",
@@ -25004,8 +25004,8 @@
       "live_change": 0.9852216748768461,
       "live_pace": null,
       "live_volume_ratio": 0.008470128509142588,
-      "live_hours": 0.63,
-      "live_timestamp": "2026-12-30T00:37:59.488000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:29.810000+00:00"
     },
     {
       "market": "KRW-CLEAR",
@@ -25098,9 +25098,9 @@
       "live_price": 15.9,
       "live_change": -1.2422360248447228,
       "live_pace": null,
-      "live_volume_ratio": 0.011877141315789005,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:08.032000+00:00"
+      "live_volume_ratio": 0.011891237385146471,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:27.669000+00:00"
     },
     {
       "market": "KRW-POL",
@@ -25194,9 +25194,9 @@
       "live_price": 73.3,
       "live_change": 0.4109589041095818,
       "live_pace": null,
-      "live_volume_ratio": 0.06797440830182498,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.331000+00:00"
+      "live_volume_ratio": 0.06809408638312156,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:16.847000+00:00"
     },
     {
       "market": "KRW-CRO",
@@ -25375,12 +25375,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 50.6,
-      "live_change": 0.1980198019801982,
+      "live_price": 50.1,
+      "live_change": -0.7920792079207928,
       "live_pace": null,
-      "live_volume_ratio": 0.007059565987211655,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:05.913000+00:00"
+      "live_volume_ratio": 0.007284082257548216,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.637000+00:00"
     },
     {
       "market": "KRW-USDG",
@@ -25573,8 +25573,8 @@
       "live_change": 0.248447204968949,
       "live_pace": null,
       "live_volume_ratio": 0.012692657533756632,
-      "live_hours": 0.81,
-      "live_timestamp": "2026-12-30T00:48:18.290000+00:00"
+      "live_hours": 0.96,
+      "live_timestamp": "2026-12-30T00:57:46.996000+00:00"
     },
     {
       "market": "KRW-MASK",
@@ -25853,9 +25853,9 @@
       "live_price": 149.0,
       "live_change": 0.6756756756756799,
       "live_pace": null,
-      "live_volume_ratio": 0.023843851825641315,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.657000+00:00"
+      "live_volume_ratio": 0.024918280188906114,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:43.888000+00:00"
     },
     {
       "market": "KRW-XAUT",
@@ -25944,12 +25944,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 4776000.0,
-      "live_change": 0.14678129586915833,
+      "live_price": 4787000.0,
+      "live_change": 0.3774376179492611,
       "live_pace": null,
-      "live_volume_ratio": 0.05568446761900587,
-      "live_hours": 0.63,
-      "live_timestamp": "2026-12-30T00:37:48.444000+00:00"
+      "live_volume_ratio": 0.05659796444208244,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:00.320000+00:00"
     },
     {
       "market": "KRW-ASTR",
@@ -26130,12 +26130,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 29.8,
-      "live_change": -1.3245033112582738,
+      "live_price": 29.9,
+      "live_change": -0.9933774834437137,
       "live_pace": null,
-      "live_volume_ratio": 0.0074924895764672175,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:47.414000+00:00"
+      "live_volume_ratio": 0.007656401556540392,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:12.404000+00:00"
     },
     {
       "market": "KRW-MOCA",
@@ -26229,8 +26229,8 @@
       "live_change": 0.6872852233676952,
       "live_pace": null,
       "live_volume_ratio": 0.0012258842861662235,
-      "live_hours": 0.86,
-      "live_timestamp": "2026-12-30T00:51:46.832000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:43.568000+00:00"
     },
     {
       "market": "KRW-GTC",
@@ -26316,12 +26316,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 123.0,
-      "live_change": 0.8196721311475308,
+      "live_price": 124.0,
+      "live_change": 1.6393442622950838,
       "live_pace": null,
-      "live_volume_ratio": 0.004849398681228305,
-      "live_hours": 0.77,
-      "live_timestamp": "2026-12-30T00:46:19.385000+00:00"
+      "live_volume_ratio": 0.0053684558556114075,
+      "live_hours": 0.94,
+      "live_timestamp": "2026-12-30T00:56:06.901000+00:00"
     },
     {
       "market": "KRW-2Z",
@@ -26413,8 +26413,8 @@
       "live_change": -0.6024096385542244,
       "live_pace": null,
       "live_volume_ratio": 0.008533735408788972,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:52:32.450000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:35.597000+00:00"
     },
     {
       "market": "KRW-ZRO",
@@ -26506,9 +26506,9 @@
       "live_price": 696.0,
       "live_change": -0.1434720229555264,
       "live_pace": null,
-      "live_volume_ratio": 0.07442305877514471,
-      "live_hours": 0.85,
-      "live_timestamp": "2026-12-30T00:51:14.116000+00:00"
+      "live_volume_ratio": 0.07589778773642554,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:35.287000+00:00"
     },
     {
       "market": "KRW-AUCTION",
@@ -26691,12 +26691,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 13.5,
-      "live_change": -0.7352941176470562,
+      "live_price": 13.4,
+      "live_change": -1.4705882352941124,
       "live_pace": null,
-      "live_volume_ratio": 0.008486949800586147,
-      "live_hours": 0.88,
-      "live_timestamp": "2026-12-30T00:53:00.078000+00:00"
+      "live_volume_ratio": 0.017167136701430066,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:43.569000+00:00"
     },
     {
       "market": "KRW-ETHFI",
@@ -26786,12 +26786,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 430.0,
-      "live_change": 0.2331002331002363,
+      "live_price": 432.0,
+      "live_change": 0.6993006993007089,
       "live_pace": null,
-      "live_volume_ratio": 0.002765905244000137,
-      "live_hours": 0.84,
-      "live_timestamp": "2026-12-30T00:50:19.156000+00:00"
+      "live_volume_ratio": 0.005882518774031549,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.205000+00:00"
     },
     {
       "market": "KRW-NIL",
@@ -26878,9 +26878,9 @@
       "live_price": 44.0,
       "live_change": 0.2277904328018332,
       "live_pace": null,
-      "live_volume_ratio": 0.00023273168939265997,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:25.655000+00:00"
+      "live_volume_ratio": 0.00043064565290217065,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:03.666000+00:00"
     },
     {
       "market": "KRW-SHIB",
@@ -26971,12 +26971,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 0.00415,
-      "live_change": 0.9732360097323589,
+      "live_price": 0.00414,
+      "live_change": 0.7299270072992581,
       "live_pace": null,
-      "live_volume_ratio": 0.01631237275944502,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:12.489000+00:00"
+      "live_volume_ratio": 0.017757634346379288,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.341000+00:00"
     },
     {
       "market": "KRW-SUI",
@@ -27065,12 +27065,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 744.0,
-      "live_change": 0.540540540540535,
+      "live_price": 742.0,
+      "live_change": 0.2702702702702675,
       "live_pace": null,
-      "live_volume_ratio": 0.025198579763062234,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:16.951000+00:00"
+      "live_volume_ratio": 0.026523266463733625,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:14.947000+00:00"
     },
     {
       "market": "KRW-STX",
@@ -27160,9 +27160,9 @@
       "live_price": 235.0,
       "live_change": 1.2931034482758674,
       "live_pace": null,
-      "live_volume_ratio": 0.05538202065528279,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:18.546000+00:00"
+      "live_volume_ratio": 0.057042312366808075,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:09.231000+00:00"
     },
     {
       "market": "KRW-RENDER",
@@ -27254,12 +27254,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 1330.0,
-      "live_change": 0.605143721633894,
+      "live_price": 1329.0,
+      "live_change": 0.5295007564296572,
       "live_pace": null,
-      "live_volume_ratio": 0.006703350270873198,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:00.416000+00:00"
+      "live_volume_ratio": 0.01785788778148005,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:57:55.259000+00:00"
     },
     {
       "market": "KRW-AVAX",
@@ -27348,12 +27348,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 7440.0,
-      "live_change": 0.26954177897573484,
+      "live_price": 7435.0,
+      "live_change": 0.20215633423179558,
       "live_pace": null,
-      "live_volume_ratio": 0.04054026383266848,
-      "live_hours": 0.81,
-      "live_timestamp": "2026-12-30T00:48:45.905000+00:00"
+      "live_volume_ratio": 0.04415278928572047,
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:41.957000+00:00"
     },
     {
       "market": "KRW-APT",
@@ -27446,8 +27446,8 @@
       "live_change": -0.2272727272727315,
       "live_pace": null,
       "live_volume_ratio": 0.05609968692767474,
-      "live_hours": 0.78,
-      "live_timestamp": "2026-12-30T00:46:55.794000+00:00"
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.984000+00:00"
     },
     {
       "market": "KRW-XTZ",
@@ -27539,8 +27539,8 @@
       "live_change": -0.4166666666666652,
       "live_pace": null,
       "live_volume_ratio": 0.007655690481387196,
-      "live_hours": 0.73,
-      "live_timestamp": "2026-12-30T00:43:56.602000+00:00"
+      "live_hours": 0.98,
+      "live_timestamp": "2026-12-30T00:58:44.847000+00:00"
     },
     {
       "market": "KRW-GRT",
@@ -27632,9 +27632,9 @@
       "live_price": 17.6,
       "live_change": 0.0,
       "live_pace": null,
-      "live_volume_ratio": 0.06494179321247977,
-      "live_hours": 0.87,
-      "live_timestamp": "2026-12-30T00:52:07.523000+00:00"
+      "live_volume_ratio": 0.07245222096131643,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:57:13.055000+00:00"
     },
     {
       "market": "KRW-PYTH",
@@ -27727,12 +27727,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 50.2,
-      "live_change": 0.0,
+      "live_price": 50.3,
+      "live_change": 0.19920318725097363,
       "live_pace": null,
-      "live_volume_ratio": 0.014435186856097106,
-      "live_hours": 0.82,
-      "live_timestamp": "2026-12-30T00:49:19.702000+00:00"
+      "live_volume_ratio": 0.016665571667065195,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:20.026000+00:00"
     },
     {
       "market": "KRW-ESP",
@@ -27822,12 +27822,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 98.2,
-      "live_change": 1.1328527291452284,
+      "live_price": 98.0,
+      "live_change": 0.9268795056642798,
       "live_pace": null,
-      "live_volume_ratio": 0.10064317705458914,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:09.627000+00:00"
+      "live_volume_ratio": 0.10937839024472958,
+      "live_hours": 0.95,
+      "live_timestamp": "2026-12-30T00:56:56.809000+00:00"
     },
     {
       "market": "KRW-SIGN",
@@ -28015,12 +28015,12 @@
         "status": "excluded",
         "reason": "확정 일봉 선별 미충족"
       },
-      "live_price": 61.1,
-      "live_change": 0.49342105263159297,
+      "live_price": 61.0,
+      "live_change": 0.328947368421062,
       "live_pace": null,
-      "live_volume_ratio": 0.009529545981183635,
-      "live_hours": 0.89,
-      "live_timestamp": "2026-12-30T00:53:27.633000+00:00"
+      "live_volume_ratio": 0.012639560790360518,
+      "live_hours": 0.97,
+      "live_timestamp": "2026-12-30T00:58:26.400000+00:00"
     }
   ]
 }
