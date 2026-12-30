@@ -1,15 +1,16 @@
 name: Upbit Coin Scanner
+run-name: Upbit | ${{ github.event_name == 'schedule' && 'github_backup' || inputs.mode }}
 
 on:
   schedule:
     # KST 09:10 / 13:10 / 19:10 / 22:10 종합 보고서
     - cron: '10 0,4,10,13 * * *'
-    # 매시간 02,07,12,...,57분 장중 감시 + 누락된 종합 보고서 보충
-    - cron: '2-57/5 * * * *'
+    # Cloudflare 예약 중단 대비 예비 감시(매시간 40분).
+    - cron: '40 * * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: '전체 스캔 + 장중 감시 / 장중 감시만 / 전체 스캔만'
+        description: '전체 스캔 + 장중 감시 / 장중 감시만 / 전체 스캔만 / 자동 예약'
         required: true
         type: choice
         default: scan_and_watch
@@ -17,6 +18,7 @@ on:
           - scan_and_watch
           - watch_only
           - scan_only
+          - auto_schedule
       backtest_days:
         description: '기존 일봉 검증 기간 (0=생략, 1~90일)'
         required: false
@@ -61,11 +63,14 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
+          def is_automatic(event, mode):
+              return event == "schedule" or (event == "workflow_dispatch" and mode == "auto_schedule")
+
           def decide(now, event, mode, history):
-              if event == "workflow_dispatch":
-                  return mode != "watch_only", mode != "scan_only", "manual"
-              if event != "schedule":
-                  return False, False, "unsupported event"
+              if not is_automatic(event, mode):
+                  if event == "workflow_dispatch" and mode in ("scan_and_watch", "watch_only", "scan_only"):
+                      return mode != "watch_only", mode != "scan_only", "manual"
+                  return False, False, "unsupported event or mode"
 
               # V9.1 scanner.py의 telegram_slot과 동일한 KST 날짜/시간 키.
               # 매 시간 :10 이후에만 해당 슬롯 보고서를 보충한다.
@@ -89,7 +94,8 @@ jobs:
           mode = os.environ.get("MODE", "scan_and_watch")
           history = {}
           history_ok = True
-          if event == "schedule" and Path("scan_history.json").exists():
+          automatic = is_automatic(event, mode)
+          if automatic and Path("scan_history.json").exists():
               try:
                   history = json.loads(Path("scan_history.json").read_text(encoding="utf-8"))
                   if not isinstance(history, dict):
@@ -102,13 +108,13 @@ jobs:
               full = False
               reason = "scan_history.json invalid: report paused, watch continues"
           print(f"KST {now.isoformat()} | schedule {os.environ.get('SCHEDULE', '')}")
-          print(f"full={full} watch={watch} | {reason}")
+          print(f"automatic={automatic} full={full} watch={watch} | {reason}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"full={str(full).lower()}\nwatch={str(watch).lower()}\n")
+              f.write(f"full={str(full).lower()}\nwatch={str(watch).lower()}\nautomatic={str(automatic).lower()}\n")
           PY
 
       - name: Self-test
-        if: ${{ steps.plan.outputs.full == 'true' || github.event_name == 'workflow_dispatch' }}
+        if: ${{ steps.plan.outputs.full == 'true' || (github.event_name == 'workflow_dispatch' && steps.plan.outputs.automatic != 'true') }}
         run: python scanner.py --self-test
 
       - name: Full market scan or missing report recovery
@@ -117,7 +123,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BACKTEST_DAYS: ${{ inputs.backtest_days || '0' }}
-        run: python scanner.py --backtest-days "$BACKTEST_DAYS"
+          AUTO_MODE: ${{ steps.plan.outputs.automatic }}
+        run: |
+          if [ "$AUTO_MODE" = "true" ]; then
+            # The existing scanner uses this child-process environment value
+            # to mark a successfully delivered report in telegram_slot.
+            GITHUB_EVENT_NAME=schedule python scanner.py --backtest-days 0
+          else
+            python scanner.py --backtest-days "$BACKTEST_DAYS"
+          fi
 
       - name: Daily candle cache key (UTC)
         if: ${{ !cancelled() && steps.plan.outputs.watch == 'true' }}
