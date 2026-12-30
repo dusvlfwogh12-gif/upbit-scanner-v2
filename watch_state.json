@@ -12,6 +12,10 @@
     "KRW-SOMI": {
       "last_a": 1798634283,
       "a": false
+    },
+    "KRW-COW": {
+      "last_a": 1798636077,
+      "a": true
     }
   }
 }
