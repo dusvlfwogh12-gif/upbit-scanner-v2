@@ -3,7 +3,7 @@
   "markets": {
     "KRW-ALGO": {
       "last_a": 1798649290,
-      "a": true
+      "a": false
     },
     "KRW-EDGE": {
       "last_a": 1798618975,
