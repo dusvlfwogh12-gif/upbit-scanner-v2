@@ -45,6 +45,15 @@
       "entered_today": [],
       "peak": 10000000,
       "max_drawdown_pct": 0.0
+    },
+    "radar": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0
     }
   },
   "last_signal": null,
