@@ -2,9 +2,9 @@ name: Upbit Coin Scanner
 
 on:
   schedule:
-    # 기존 KST 09:10 / 13:10 / 19:10 / 22:10 전체 종합 분석
+    # KST 09:10 / 13:10 / 19:10 / 22:10 종합 보고서
     - cron: '10 0,4,10,13 * * *'
-    # 매 시간 02,07,12,...,57분 장중 신규 신호만 감시
+    # 매시간 02,07,12,...,57분 장중 감시 + 누락된 종합 보고서 보충
     - cron: '2-57/5 * * * *'
   workflow_dispatch:
     inputs:
@@ -45,33 +45,100 @@ jobs:
           python-version: '3.12'
       - name: Install libraries
         run: pip install pandas requests
+
+      - name: Decide watch and report recovery
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MODE: ${{ inputs.mode || 'scan_and_watch' }}
+          SCHEDULE: ${{ github.event.schedule }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          def decide(now, event, mode, history):
+              if event == "workflow_dispatch":
+                  return mode != "watch_only", mode != "scan_only", "manual"
+              if event != "schedule":
+                  return False, False, "unsupported event"
+
+              # V9.1 scanner.py의 telegram_slot과 동일한 KST 날짜/시간 키.
+              # 매 시간 :10 이후에만 해당 슬롯 보고서를 보충한다.
+              hour = max((h for h in (9, 13, 19, 22) if h <= now.hour), default=None)
+              if hour is None:
+                  return False, True, "overnight watch only"
+              due = now.replace(hour=hour, minute=10, second=0, microsecond=0)
+              slot = f"{now.date()}-{hour}"
+              if now < due:
+                  return False, True, f"not due yet: {slot}"
+              # 다음 슬롯 시간 경계 바로 직전에는 다음 예약 실행으로 미룬다.
+              # scanner.py가 실제 시작 시각으로 슬롯을 정하므로 경계 혼용 방지.
+              if now.hour in (12, 18, 21, 23) and now.minute == 59:
+                  return False, True, f"close to next boundary: {slot}"
+              if history.get("telegram_slot") == slot:
+                  return False, True, f"report already sent: {slot}"
+              return True, True, f"report due or missing: {slot}"
+
+          now = datetime.now(ZoneInfo("Asia/Seoul"))
+          event = os.environ.get("EVENT_NAME", "")
+          mode = os.environ.get("MODE", "scan_and_watch")
+          history = {}
+          history_ok = True
+          if event == "schedule" and Path("scan_history.json").exists():
+              try:
+                  history = json.loads(Path("scan_history.json").read_text(encoding="utf-8"))
+                  if not isinstance(history, dict):
+                      raise ValueError("history must be a JSON object")
+              except (OSError, ValueError):
+                  history_ok = False
+                  history = {}
+          full, watch, reason = decide(now, event, mode, history)
+          if not history_ok:
+              full = False
+              reason = "scan_history.json invalid: report paused, watch continues"
+          print(f"KST {now.isoformat()} | schedule {os.environ.get('SCHEDULE', '')}")
+          print(f"full={full} watch={watch} | {reason}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"full={str(full).lower()}\nwatch={str(watch).lower()}\n")
+          PY
+
       - name: Self-test
-        if: ${{ github.event.schedule == '10 0,4,10,13 * * *' || github.event_name == 'workflow_dispatch' }}
+        if: ${{ steps.plan.outputs.full == 'true' || github.event_name == 'workflow_dispatch' }}
         run: python scanner.py --self-test
-      - name: Full market scan
-        if: ${{ github.event.schedule == '10 0,4,10,13 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'watch_only') }}
+
+      - name: Full market scan or missing report recovery
+        if: ${{ steps.plan.outputs.full == 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BACKTEST_DAYS: ${{ inputs.backtest_days || '0' }}
         run: python scanner.py --backtest-days "$BACKTEST_DAYS"
+
       - name: Daily candle cache key (UTC)
-        if: ${{ github.event.schedule == '2-57/5 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scan_only') }}
+        if: ${{ !cancelled() && steps.plan.outputs.watch == 'true' }}
         id: day
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
       - name: Restore completed daily candles
-        if: ${{ steps.day.outputs.date != '' }}
+        if: ${{ !cancelled() && steps.day.outputs.date != '' }}
         uses: actions/cache@v4
         with:
           path: watch_daily_cache.json.gz
           key: upbit-watch-v91-${{ steps.day.outputs.date }}
+
       - name: Watch newly qualifying intraday signals
         timeout-minutes: 10
-        if: ${{ steps.day.outputs.date != '' }}
+        if: ${{ !cancelled() && steps.day.outputs.date != '' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py --watch
+
       - name: Save scanner and alert history
         if: ${{ !cancelled() }}
         run: |
