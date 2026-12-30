@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "accounts": {
+    "pullback": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0
+    },
+    "breakout": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0
+    },
+    "vcp": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0
+    },
+    "relative": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0
+    },
+    "reversal": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0
+    }
+  },
+  "last_signal": null,
+  "last_report_day": null,
+  "pending_alerts": [],
+  "daily_equity": [],
+  "processed": []
+}
