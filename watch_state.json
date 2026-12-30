@@ -1,4 +1,9 @@
 {
   "schema": 1,
-  "markets": {}
+  "markets": {
+    "KRW-ALGO": {
+      "last_a": 1798617173,
+      "a": true
+    }
+  }
 }
