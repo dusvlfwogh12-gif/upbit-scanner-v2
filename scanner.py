@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V8.2 | 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V8.3 | 조회 전용, 주문 기능 없음
 import argparse
 import json
 import math
@@ -688,8 +688,8 @@ def enrich_mtf(row, now):
 # ---- V8.1: 구조적 손익비 검색 (기존 V7/PRO 점수와 독립) ----
 # 수수료, 슬리피지는 실제 계좌 요율이 아닌 계산용 가정값.
 RR_MIN = 2.0
-RR_RISK_MIN = 0.03
-RR_RISK_MAX = 0.07
+RR_RISK_MIN = 0.01
+RR_RISK_MAX = 0.05
 RR_FEE = 0.0005
 RR_SLIPPAGE = 0.0005
 RR_BUY = (1 + RR_FEE) * (1 + RR_SLIPPAGE)
@@ -793,7 +793,7 @@ def rr_price_snapshot(ticker, now_utc, boundary):
 
 
 def rr_plan(row, df4, ticker, checked_at, boundary):
-    """순손익비 1:2 이상이며 손절 참조 폭 3~7%인 현재/눌림목 관찰 계획."""
+    """순손익비 1:2 이상이며 손절 참조 폭 1~5%인 현재/눌림목 관찰 계획."""
     result = {"status":"excluded", "reason":None, "current":None, "waiting":None}
     def reject(reason):
         result["reason"] = reason
@@ -854,7 +854,7 @@ def rr_plan(row, df4, ticker, checked_at, boundary):
     if current and current["rr"] >= RR_MIN and RR_RISK_MIN*100 <= current["risk_pct"] <= RR_RISK_MAX*100:
         result["status"] = "current"
         return result
-    # 유효 지지 위에서 최소 3% / 최대 7% 순손실폭을 갖는 가격대와
+    # 유효 지지 위에서 최소 1% / 최대 5% 순손실폭을 갖는 가격대와
     # MA5/20 위 조건을 모두 만족하는 구간. 목표가를 고정한 뒤 최대 진입가 역산.
     min_entry = max(support+atr4*0.05, ma_floor*(1+1e-8),
                     stop*RR_SELL/(RR_BUY*(1-RR_RISK_MIN)))
@@ -867,7 +867,7 @@ def rr_plan(row, df4, ticker, checked_at, boundary):
     t1 = wait_targets[0]
     max_entry = min(rr_max_entry(stop,t1),max_risk_entry,p*(1-1e-6))
     if max_entry < min_entry:
-        return reject("손익비 2배와 손절폭 3~7%를 동시에 충족하는 구간 없음")
+        return reject("손익비 2배와 손절폭 1~5%를 동시에 충족하는 구간 없음")
     waiting = plan_at(max_entry,wait_targets)
     # 수치 오차 허용. 1차 목표는 항상 실제 피벗 저항에서만 산출.
     if waiting is None or waiting["rr"] < RR_MIN-1e-9 or not RR_RISK_MIN*100-1e-7 <= waiting["risk_pct"] <= RR_RISK_MAX*100+1e-7:
@@ -917,7 +917,7 @@ def rr_report(results, telegram=False):
             reason = strategy.get("reason") or "미확인"
             failed[reason] = failed.get(reason,0)+1
     lines = [f'손익비 일봉 통과 {scanned}/{len(results)}개 | 현재가 {len(current)}개 / 대기 {len(waiting)}개',
-             "순손익비 2R+, 손절폭 3~7%; 수수료·슬리피지 각각 편도 0.05% 가정."]
+             "순손익비 2R+, 손절폭 1~5%; 수수료·슬리피지 각각 편도 0.05% 가정."]
     for label,rows,status in [("현재가 손익비 TOP 10",current,"current"),
                              ("눌림목 대기 TOP 10 (현재 매수 신호 아님)",waiting,"waiting")]:
         lines.append("\n"+label)
@@ -1101,7 +1101,7 @@ def telegram_text(now,boundary,context,results,change,coverage):
                 + (" | 과열" if r["overheat"] else "") + (" | 주의" if r["warning"] else ""))
     def section(name,items):
         return [name,*([short(r) for r in items[:5]] or ["없음"])]
-    lines=["📡 UPBIT PRO SCANNER V8.2",now.strftime("%m/%d %H:%M KST"),
+    lines=["📡 UPBIT PRO SCANNER V8.3",now.strftime("%m/%d %H:%M KST"),
            f'확정 기준: {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} 마감',
            f'BTC {context[0]} | {coverage} | PRO 확인 {len(pros)}개',
            f'A등급 {len(a)}개 | 진입 조건 확인 {len(eligible)}개']
@@ -1150,7 +1150,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
     rr_pass=sum(rr_daily_pass(r) for r in order)
-    lines=[f'📡 UPBIT V8.2 | {now.strftime("%m/%d %H:%M")} KST',
+    lines=[f'📡 UPBIT V8.3 | {now.strftime("%m/%d %H:%M")} KST',
            f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
            f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
            f'A {len(a)} / B {len(b)} / C {c}']
@@ -1162,20 +1162,23 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
         lines.append(f'신규 A: {fmt_names(change["new_a"])} | 이탈: {fmt_names(change["dropped_a"])}')
         lines.append(f'등급 변경 {len(change["grade_changes"])}개 | 거래지원 종료/목록 제외 {len(change["removed"])}개')
     lines.append("")
-    lines.append(f'🎯 손익비 2R+ / 손절폭 3~7%: 일봉 통과 {rr_pass}개 / 현재가 {len(current)}개 / 대기 {len(waiting)}개')
+    lines.append(f'🎯 손익비 2R+ / 손절폭 1~5%: 일봉 통과 {rr_pass}개 / 현재가 {len(current)}개 / 대기 {len(waiting)}개')
+    def rr_short(r,status):
+        strategy=r["rr_strategy"]
+        plan=strategy[status]
+        entry=rr_price_text(plan["entry"]) if status=="current" else (
+            rr_price_text(plan["entry_min"])+"~"+rr_price_text(plan["entry_max"]))
+        wait_note="(상단 기준)" if status=="waiting" else ""
+        return (f'{ticker(r)} | 현재 {rr_price_text(strategy["live_price"])}원'
+                f' | 진입가 {entry}원 | 손절가 {rr_price_text(plan["stop"])}원'
+                f' | 목표가 {rr_price_text(plan["target1"])}원 | 손절폭 -{fnum(plan["risk_pct"],2,"%")}{wait_note}'
+                f' | RR 1:{plan["rr"]:.2f}')
     if not current and not waiting:
         lines.append("2R 이상 조건 충족 없음")
+        if not rr_pass:
+            lines.append("일봉 선별 미통과: RSI·거래량·CMF·추세 등 기존 조건 유지")
     else:
-        def rr_short(r,status):
-            strategy=r["rr_strategy"]
-            plan=strategy[status]
-            entry=rr_price_text(plan["entry"]) if status=="current" else (
-                rr_price_text(plan["entry_min"])+"~"+rr_price_text(plan["entry_max"]))
-            return (f'{ticker(r)} | {entry}원'+(f' (현재 {rr_price_text(strategy["live_price"])})' if status=="waiting" else "")+f' | 1:{plan["rr"]:.2f}'
-                    f' | 손절 {rr_price_text(plan["stop"])}'
-                    f' | 목표 {rr_price_text(plan["target1"])}'
-                    f' | 손실폭 {fnum(plan["risk_pct"],1,"%")}')
-        lines.append("현재가 TOP 3:")
+        lines.append("현재가 TOP 3 (참고 진입가):")
         lines.extend([rr_short(r,"current") for r in current[:3]] or ["없음"])
         lines.append("눌림목 대기 TOP 3 (재검증 필요):")
         lines.extend([rr_short(r,"waiting") for r in waiting[:3]] or ["없음"])
@@ -1205,14 +1208,22 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
         flags=[]
         if r.get("warning"): flags.append("거래소 주의")
         if r.get("overheat"): flags.append("추격 주의")
-        if not r.get("risk_ok",False): flags.append("손절폭 주의")
+        if not r.get("risk_ok",False): flags.append("일봉 ATR 주의")
         if not r.get("liquid",False): flags.append("저유동성")
         live=finite(r.get("live_price"))
         price=rr_price_text(live if live is not None and live>0 else r["price"])
         time_label="장중" if live is not None and live>0 else "종가"
+        strategy=r.get("rr_strategy",{})
+        status=strategy.get("status")
+        plan=strategy.get(status) if status in ("current","waiting") else None
+        if plan:
+            entry=rr_price_text(plan["entry"]) if status=="current" else rr_price_text(plan["entry_min"])+"~"+rr_price_text(plan["entry_max"])
+            plan_text=f' | {"대기 진입가" if status=="waiting" else "참고 진입가"} {entry}원 | 손절가 {rr_price_text(plan["stop"])}원 | -{fnum(plan["risk_pct"],2,"%")}{"(상단)" if status=="waiting" else ""} | RR 1:{plan["rr"]:.2f}'
+        else:
+            plan_text=" | 진입가·손절가: 조건 미충족"
         lines.append(f'{ticker(r)} | V7 {r["grade"]}{r["score"]} / PRO {pr if pr is not None else "N/A"}'
                      f' | {time_label} {price}원 | RSI {fnum(r["rsi_advanced"])} | 거래량 {fnum(r["volume_ratio"],1,"x")}'
-                     + (" | "+", ".join(flags) if flags else ""))
+                     + (" | "+", ".join(flags) if flags else "")+plan_text)
     if not shown:
         lines.append("별도 후보 없음" if not rr_displayed else "손익비 목록에 표시")
     live_a=sorted([r for r in order if r.get("live_grade")=="A"],key=lambda r:r["live_score"],reverse=True)
@@ -1222,7 +1233,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
                   f'RSI≤30 {len(oversold)}개: {fmt_names([r["market"] for r in oversold],3)}'])
     if live_a:
         lines.append("잠정 A(미확정): "+fmt_names([r["market"] for r in live_a],4))
-    lines.append("손익비·가격은 참고용, 대기 구간 재검증 필요. 상세: scan_latest.json")
+    lines.append("순손절폭은 비용 가정 포함. 가격·손익비 참고용; 대기 구간 재검증. 상세: scan_latest.json")
     return "\n".join(lines)
 
 
@@ -1349,7 +1360,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V8.2")
+    print("UPBIT PRO SCANNER V8.3")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1511,7 +1522,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     if backtest_days:
         report_backtest(replay(frames,backtest_days,boundary))
     # 최신 전체 분석표: 확정 및 장중 지표를 구분된 키로 저장.
-    atomic_json("scan_latest.json",{"version":"V8.2","rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
+    atomic_json("scan_latest.json",{"version":"V8.3","rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
                 "completed_day_end":boundary.isoformat(),"coverage":coverage,
                 "market_context":context[0],"history_change":change,"results":order})
     # 매 예약 실행에서 요약 전송, 같은 예약 slot 재실행만 생략. 수동 실행은 항상 전송.
@@ -1532,7 +1543,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV8.2 스캔 완료!")
+    print("\nV8.3 스캔 완료!")
 
 
 def rr_self_test():
@@ -1554,7 +1565,7 @@ def rr_self_test():
         return {"trade_price":price,"timestamp":ms,"trade_timestamp":timestamp}
     current=rr_plan(row,df,t(100),checked,bd)
     assert current["status"]=="current",current
-    assert 3<=current["current"]["risk_pct"]<=7
+    assert 1<=current["current"]["risk_pct"]<=5
     assert current["current"]["rr"]>=2
     assert current["current"]["target2"]>current["current"]["target1"]
     waiting=rr_plan(row,df,t(104),checked,bd)
@@ -1562,7 +1573,12 @@ def rr_self_test():
     plan=waiting["waiting"]
     assert plan["entry_min"]<=plan["entry_max"]<104
     assert plan["rr"]>=2-1e-9 and plan["entry_max"]<=plan["max_entry_2r"]+1e-8
-    assert 3-1e-7<=plan["risk_pct"]<=7+1e-7
+    assert 1-1e-7<=plan["risk_pct"]<=5+1e-7
+    tight=rr_plan({**row,"rr_ma5":96.5,"ma20":96},df,t(97.5),checked,bd)
+    assert tight["status"]=="current" and 1<=tight["current"]["risk_pct"]<3,tight
+    wide=rr_plan(row,df,t(102),checked,bd)
+    assert wide["status"]!="current" and wide["current"]["risk_pct"]>5,wide
+    assert wide["current"]["stop"]==current["current"]["stop"] # 구조적 손절가를 강제로 당기지 않음
     blocked=rr_plan({**row,"rr_daily_resistances":[101,110,120]},df,t(100),checked,bd)
     assert blocked["status"]=="excluded",blocked # nearer resistance can't be skipped
     assert rr_plan({**row,"warning":True},df,t(100),checked,bd)["status"]=="excluded"
@@ -1638,14 +1654,14 @@ def self_test():
     assert isinstance(telegram_text(now,cutoff,market_context(df),[adv],first,"1/1"),str)
     rr_self_test()
     compact=compact_report(now,cutoff,market_context(df),[adv],first,"1/1",1,0)
-    assert "UPBIT V8.2" in compact and "손익비" in compact and "scan_latest.json" in compact
+    assert "UPBIT V8.3" in compact and "손익비" in compact and "scan_latest.json" in compact
     assert len(compact.splitlines())<=25 and len(compact)<3500
     print("COMPACT REPORT SELF-TEST PASS")
     print("SELF-TEST PASS: 일봉 경계, V7 보존, 지표, 장중 분리, 이력, 백테스트, 알림 문자열")
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V8.2")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V8.3")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
