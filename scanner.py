@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V9.1 | 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V9.2 | 조회 전용, 주문 기능 없음
 import argparse
 import json
 import math
@@ -674,15 +674,15 @@ def volume_profile_approx(df):
     return float(weights.idxmax().mid)
 
 
-def enrich_mtf(row, now):
-    h1,_ = timeframe(row["market"],now,60)
+def enrich_mtf(row, now, include_h1=False):
+    h1,df1 = timeframe(row["market"],now,60)
     h4,df4 = timeframe(row["market"],now,240)
     row.update(h1_up=h1,h4_up=h4,profile_poc=volume_profile_approx(df4))
     if h1 is None or h4 is None or row["week_up"] is None or row["rs7"] is None or row["rs20"] is None:
-        return df4
+        return (df4,df1) if include_h1 else df4
     row["pro_score"]=int(row["daily_score"]+5*int(h1)+7*int(h4)+3*int(row["week_up"] is True))
     row["pro_grade"]="S" if row["pro_score"]>=90 else "A" if row["pro_score"]>=80 else "B" if row["pro_score"]>=70 else "C" if row["pro_score"]>=60 else "-"
-    return df4
+    return (df4,df1) if include_h1 else df4
 
 
 # ---- V8.1: 구조적 손익비 검색 (기존 V7/PRO 점수와 독립) ----
@@ -792,7 +792,7 @@ def rr_price_snapshot(ticker, now_utc, boundary):
     return {"price":p,"timestamp":trade_ts.isoformat()}, None
 
 
-def rr_plan(row, df4, ticker, checked_at, boundary, gate=rr_daily_pass):
+def rr_plan(row, df4, ticker, checked_at, boundary, gate=rr_daily_pass, pattern=None):
     """순손익비 1:2 이상이며 손절 참조 폭 1~5%인 현재/눌림목 관찰 계획."""
     result = {"status":"excluded", "reason":None, "current":None, "waiting":None}
     def reject(reason):
@@ -813,12 +813,17 @@ def rr_plan(row, df4, ticker, checked_at, boundary, gate=rr_daily_pass):
     p = snapshot["price"]
     result["live_price"] = p
     result["live_timestamp"] = snapshot["timestamp"]
-    ma_floor = max(row["rr_ma5"],row["ma20"],
-                   row.get("live_ma5",0),row.get("live_ma20",0))
-    if p <= ma_floor:
-        return reject("현재가 MA5/MA20 하회")
-    if p / row["rr_ma5"] - 1 >= 0.08 or p / row["ma20"] - 1 >= 0.15:
-        return reject("장중 이격 과열")
+    if pattern is not None:
+        ma_floor=pattern["floor"]
+        if not ma_floor < p <= pattern["max_price"]:
+            return reject("지지 이탈 또는 반등 추격 주의")
+    else:
+        ma_floor = max(row["rr_ma5"],row["ma20"],
+                       row.get("live_ma5",0),row.get("live_ma20",0))
+        if p <= ma_floor:
+            return reject("현재가 MA5/MA20 하회")
+        if p / row["rr_ma5"] - 1 >= 0.08 or p / row["ma20"] - 1 >= 0.15:
+            return reject("장중 이격 과열")
     atr4 = rr_atr4(df4)
     if atr4 is None or atr4 <= 0:
         return reject("4시간 ATR 부족")
@@ -881,6 +886,121 @@ def rr_plan(row, df4, ticker, checked_at, boundary, gate=rr_daily_pass):
     return result
 
 
+
+# ---- V9.2: 가격 구조 기반 확인형 탐색 ----
+# 설정값은 검증할 가설이며, 승률 추정치는 아니다.
+PATTERN_MAS = (20, 25, 60)
+PATTERN_RVOL_MIN = 1.0
+PATTERN_BREAKOUT_RVOL = 1.2
+
+
+def pattern_levels(df):
+    """확정 일봉에서 상승 중인 MA20/25/60만 지지 후보로 사용."""
+    c = df.trade_price.astype(float)
+    levels = {}
+    for n in PATTERN_MAS:
+        if len(c) < n + 3:
+            continue
+        ma = c.rolling(n).mean()
+        a,b = finite(ma.iloc[-1]),finite(ma.iloc[-4])
+        if a is not None and b is not None and a > b > 0:
+            levels[str(n)] = a
+    return levels
+
+
+def pattern_pre(row):
+    """거래 유동성과 상승 MA 부근만 1차 검색; RSI/MACD/CMF는 하드 게이트 아님."""
+    if row.get("warning") or not row.get("liquid"):
+        return False
+    p = finite(row.get("live_price"),finite(row.get("price")))
+    if not positive(p):
+        return False
+    levels = row.get("pattern_levels",{})
+    return any(positive(v) and 0.97 <= p/v <= 1.12 for v in levels.values())
+
+
+def pattern_frames_fresh(df, now, unit, minimum):
+    if df is None or len(df)<minimum:
+        return False
+    cut=pd.Timestamp(now).tz_convert("UTC").floor(f"{unit}min")
+    return bool(df.ts.iloc[-1]==cut-pd.Timedelta(minutes=unit) and
+                (df.ts.diff().dropna().tail(minimum-1)==pd.Timedelta(minutes=unit)).all())
+
+
+def pattern_confirm(row, df4, df1, checked_at, p):
+    """확정 4H 상승 + 1H 반등/돌파 유지. 장중 미확정 봉을 확인봉으로 쓰지 않는다."""
+    if not pattern_frames_fresh(df4,checked_at,240,60) or not pattern_frames_fresh(df1,checked_at,60,25):
+        return None,"확정 1H/4H 데이터 부족"
+    if row.get("h4_up") is not True:
+        return None,"4시간 상승 추세 확인 전"
+    c1,h1,l1,o1,v1=(df1[x].astype(float) for x in ("trade_price","high_price","low_price","opening_price","candle_acc_trade_volume"))
+    c4,h4,v4=(df4[x].astype(float) for x in ("trade_price","high_price","candle_acc_trade_volume"))
+    c=float(c1.iloc[-1])
+    vol=finite(ratio(v1.iloc[-1],v1.iloc[-21:-1].mean()),0)
+    ema=c1.ewm(span=10,adjust=False).mean()
+    bull=bool(c1.iloc[-1]>o1.iloc[-1] and c1.iloc[-1]>c1.iloc[-2])
+    reclaim=bool(c1.iloc[-1]>h1.iloc[-2] or (c1.iloc[-1]>ema.iloc[-1] and c1.iloc[-2]<=ema.iloc[-2]))
+    # 마감한 1H 봉의 변동폭을 기준으로 MA 지지 허용 오차를 산정(최대 1.5%).
+    tr=pd.concat([h1-l1,(h1-c1.shift()).abs(),(l1-c1.shift()).abs()],axis=1).max(axis=1)
+    atr=finite(tr.ewm(alpha=1/14,adjust=False).mean().iloc[-1],0)
+    # 최근 6개 확정 시간봉이 상승 MA 부근을 실제로 시험하고,
+    # 마지막 시간봉이 회복·상승하며 거래량이 평균 이상일 때만 확인.
+    candidates=[]
+    if bull and reclaim and vol>=PATTERN_RVOL_MIN:
+        for n,level in row.get("pattern_levels",{}).items():
+            if not positive(level):
+                continue
+            tol=min(level*0.015,max(level*0.004,atr*0.35))
+            touched=bool(((l1.tail(6)>=level-tol) & (l1.tail(6)<=level+tol)).any())
+            # 깊은 이탈 후 돌아온 경우는 단순 눌림목으로 부르지 않는다.
+            preserved=float(l1.tail(3).min())>=level*0.965
+            floor=max(level,float(l1.iloc[-1])*0.998)
+            max_price=min(c*1.02,level*1.065)
+            if touched and preserved and c>level and floor<p<=max_price:
+                candidates.append((abs(p/level-1),{
+                    "name":f"MA{n} 눌림목 반등", "type":"pullback", "floor":float(floor),
+                    "max_price":float(max_price),"level":float(level),"rvol_1h":vol,
+                    "confirmed_at":(df1.ts.iloc[-1]+pd.Timedelta(hours=1)).isoformat()
+                }))
+    if candidates:
+        return min(candidates,key=lambda item:item[0])[1],None
+    # 확정 4H 돌파 + 1H 유지. 돌파봉 자체의 거래량을 이전 20봉 대비 비교.
+    for i in range(len(df4)-1,max(19,len(df4)-4),-1):
+        level=float(h4.iloc[i-20:i].max())
+        rvol=finite(ratio(v4.iloc[i],v4.iloc[i-20:i].mean()),0)
+        if c4.iloc[i]<=level or rvol<PATTERN_BREAKOUT_RVOL:
+            continue
+        if not (c4.iloc[i:]>=level).all() or c<level or vol<0.8:
+            continue
+        floor=max(level,float(l1.iloc[-1])*0.998)
+        max_price=min(c*1.02,level*1.06)
+        if floor<p<=max_price:
+            return {"name":"4H 돌파 후 유지","type":"breakout","floor":float(floor),
+                    "max_price":float(max_price),"level":level,"rvol_1h":vol,
+                    "rvol_4h":rvol,"confirmed_at":(df1.ts.iloc[-1]+pd.Timedelta(hours=1)).isoformat()},None
+    return None,"눌림목/돌파 확인봉 대기"
+
+
+def pattern_rr(row, df4, df1, ticker, checked_at, boundary):
+    """기존 구조 손익비 계산을 그대로 사용하고 MA 바닥만 패턴별로 분리."""
+    snap,why=rr_price_snapshot(ticker,pd.Timestamp(checked_at).tz_convert("UTC"),boundary)
+    if snap is None:
+        return None
+    decision={**row,"live_price":snap["price"]}
+    if not pattern_pre(decision):
+        return {"status":"excluded","reason":"패턴 1차 선별 미충족"}
+    if decision.get("h4_up") is None:
+        return None
+    pat,why=pattern_confirm(decision,df4,df1,checked_at,snap["price"])
+    if pat is None:
+        if why=="확정 1H/4H 데이터 부족":
+            return None  # 미확인은 이탈로 취급하지 않음.
+        return {"status":"excluded","reason":why}
+    result=rr_plan(decision,df4,ticker,checked_at,boundary,gate=pattern_pre,pattern=pat)
+    result["pattern"]=pat
+    return result
+
+
 def rr_rank(results, status):
     rows = [r for r in results if r.get("rr_strategy",{}).get("status") == status]
     key = "current" if status == "current" else "waiting"
@@ -910,11 +1030,11 @@ def rr_line(row, status):
 
 def rr_report(results, telegram=False):
     current,waiting = rr_rank(results,"current"),rr_rank(results,"waiting")
-    scanned = sum(rr_daily_pass(r) for r in results)
+    scanned = sum(pattern_pre(r) for r in results)
     failed = {}
     for r in results:
         strategy = r.get("rr_strategy",{})
-        if strategy.get("status") == "excluded" and rr_daily_pass(r):
+        if strategy.get("status") == "excluded" and pattern_pre(r):
             reason = strategy.get("reason") or "미확인"
             failed[reason] = failed.get(reason,0)+1
     lines = [f'손익비 일봉 통과 {scanned}/{len(results)}개 | 현재가 {len(current)}개 / 대기 {len(waiting)}개',
@@ -1102,7 +1222,7 @@ def telegram_text(now,boundary,context,results,change,coverage):
                 + (" | 과열" if r["overheat"] else "") + (" | 주의" if r["warning"] else ""))
     def section(name,items):
         return [name,*([short(r) for r in items[:5]] or ["없음"])]
-    lines=["📡 UPBIT PRO SCANNER V9.1",now.strftime("%m/%d %H:%M KST"),
+    lines=["📡 UPBIT PRO SCANNER V9.2",now.strftime("%m/%d %H:%M KST"),
            f'확정 기준: {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} 마감',
            f'BTC {context[0]} | {coverage} | PRO 확인 {len(pros)}개',
            f'A등급 {len(a)}개 | 진입 조건 확인 {len(eligible)}개']
@@ -1150,8 +1270,8 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
     c=sum(r["grade"]=="C" for r in order)
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
-    rr_pass=sum(rr_daily_pass(r) for r in order)
-    lines=[f'📡 UPBIT V9.1 | {now.strftime("%m/%d %H:%M")} KST',
+    rr_pass=sum(pattern_pre(r) for r in order)
+    lines=[f'📡 UPBIT V9.2 | {now.strftime("%m/%d %H:%M")} KST',
            f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
            f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
            f'A {len(a)} / B {len(b)} / C {c}']
@@ -1163,21 +1283,21 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
         lines.append(f'신규 A: {fmt_names(change["new_a"])} | 이탈: {fmt_names(change["dropped_a"])}')
         lines.append(f'등급 변경 {len(change["grade_changes"])}개 | 거래지원 종료/목록 제외 {len(change["removed"])}개')
     lines.append("")
-    lines.append(f'🎯 손익비 2R+ / 손절폭 1~5%: 일봉 통과 {rr_pass}개 / 현재가 {len(current)}개 / 대기 {len(waiting)}개')
+    lines.append(f'🎯 손익비 2R+ / 손절폭 1~5%: 패턴 선별 {rr_pass}개 / 현재가 {len(current)}개 / 대기 {len(waiting)}개')
     def rr_short(r,status):
         strategy=r["rr_strategy"]
         plan=strategy[status]
         entry=rr_price_text(plan["entry"]) if status=="current" else (
             rr_price_text(plan["entry_min"])+"~"+rr_price_text(plan["entry_max"]))
         wait_note="(상단 기준)" if status=="waiting" else ""
-        return (f'{ticker(r)} | 현재 {rr_price_text(strategy["live_price"])}원'
+        return (f'{ticker(r)} | {strategy.get("pattern",{}).get("name","구조 확인")} | 현재 {rr_price_text(strategy["live_price"])}원'
                 f' | 진입가 {entry}원 | 손절가 {rr_price_text(plan["stop"])}원'
                 f' | 목표가 {rr_price_text(plan["target1"])}원 | 손절폭 -{fnum(plan["risk_pct"],2,"%")}{wait_note}'
                 f' | RR 1:{plan["rr"]:.2f} ({rr_quality(plan["rr"])})')
     if not current and not waiting:
         lines.append("2R 이상 조건 충족 없음")
         if not rr_pass:
-            lines.append("일봉 선별 미통과: RSI·거래량·CMF·추세 등 기존 조건 유지")
+            lines.append("상승 MA 주변·유동성 조건 통과 없음")
     else:
         lines.append("현재가 TOP 3 (참고 진입가):")
         lines.extend([rr_short(r,"current") for r in current[:3]] or ["없음"])
@@ -1187,7 +1307,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
         failed={}
         for r in order:
             strategy=r.get("rr_strategy",{})
-            if strategy.get("status")=="excluded" and rr_daily_pass(r):
+            if strategy.get("status")=="excluded" and pattern_pre(r):
                 why=strategy.get("reason") or "미확인"
                 failed[why]=failed.get(why,0)+1
         if failed:
@@ -1361,7 +1481,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V9.1")
+    print("UPBIT PRO SCANNER V9.2")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1402,9 +1522,10 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
                     raise ValueError("가격 오류")
                 row=advanced(df,base,btc,context,boundary)
                 row["warning"]=bool(warnings.get(market,False))
+                row["pattern_levels"]=pattern_levels(df)
                 row["rr_ma5"]=float(df.trade_price.rolling(5).mean().iloc[-1])
                 row["rr_daily_resistances"]=[v for _,v in confirmed_pivots(df,window=3,lookback=90)]
-                row["rr_strategy"]={"status":"excluded","reason":"확정 일봉 선별 미충족"}
+                row["rr_strategy"]={"status":"excluded","reason":"패턴 1차 선별 미충족"}
                 live_fields(row,ticker.get(market),boundary)
                 # 장중 계산은 별도 열; 확정 등급/점수/이력에는 미반영.
                 provisional(row,df,ticker.get(market),boundary)
@@ -1431,17 +1552,18 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         [r for r in order if r["breakout"] or r["pullback"]][:5])
     # 손익비용 일봉 기준은 전체 분석 대상에 적용하고,
     # 통과한 종목은 PRO 순위와 무관하게 전부 4H 상세 확인.
-    rr_candidates=[r for r in order if rr_daily_pass(r)]
+    rr_candidates=[r for r in order if pattern_pre(r)]
+    rr_candidates_set={r["market"] for r in rr_candidates}
     shortlist=list({r["market"]:r for r in order[:SHORTLIST]+extra_candidates+rr_candidates}.values())
     rr_frames={}
-    print("손익비 일봉 선별 통과:",len(rr_candidates),flush=True)
+    print("상승 MA 패턴 1차 선별 통과:",len(rr_candidates),flush=True)
     print("다중시간봉 상세 확인:",len(shortlist),flush=True)
     mtf_errors=0
     for i,row in enumerate(shortlist,1):
         try:
-            frame4=enrich_mtf(row,now)
-            if rr_daily_pass(row):
-                rr_frames[row["market"]]=frame4
+            frame4,frame1=enrich_mtf(row,now,include_h1=True)
+            if row["market"] in rr_candidates_set:
+                rr_frames[row["market"]]=(frame4,frame1)
         except APIError as e:
             if "IP 차단" in str(e): raise
             mtf_errors+=1
@@ -1470,8 +1592,8 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     rr_checked_at=datetime.now(TZ)
     for row in rr_candidates:
         try:
-            row["rr_strategy"]=rr_plan(row,rr_frames.get(row["market"]),
-                                       rr_ticks.get(row["market"]),rr_checked_at,boundary)
+            frame4,frame1=rr_frames.get(row["market"],(None,None))
+            row["rr_strategy"]=pattern_rr(row,frame4,frame1,rr_ticks.get(row["market"]),rr_checked_at,boundary) or {"status":"excluded","reason":"확정 1H/4H 또는 최신 시세 재확인 필요"}
         except Exception as e:
             row["rr_strategy"]={"status":"excluded","reason":"손익비 계산 오류"}
             print("손익비 계산 오류:",row["market"],type(e).__name__)
@@ -1523,7 +1645,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     if backtest_days:
         report_backtest(replay(frames,backtest_days,boundary))
     # 최신 전체 분석표: 확정 및 장중 지표를 구분된 키로 저장.
-    atomic_json("scan_latest.json",{"version":"V9.1","published_at":datetime.now(TZ).isoformat(),"healthy":healthy,"rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
+    atomic_json("scan_latest.json",{"version":"V9.2","published_at":datetime.now(TZ).isoformat(),"healthy":healthy,"rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
                 "completed_day_end":boundary.isoformat(),"coverage":coverage,
                 "market_context":context[0],"history_change":change,"results":order})
     # 매 예약 실행에서 요약 전송, 같은 예약 slot 재실행만 생략. 수동 실행은 항상 전송.
@@ -1544,7 +1666,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV9.1 스캔 완료!")
+    print("\nV9.2 스캔 완료!")
 
 
 # ============================================================
@@ -1857,7 +1979,7 @@ def paper_run(no_telegram=False):
     if snapshot_path.exists():
         snap=json.loads(snapshot_path.read_text(encoding="utf-8"))
         published=snap.get("published_at")
-        if published and snap.get("version") in ("V9","V9.1") and snap.get("healthy") is True and published!=state.get("last_signal"):
+        if published and snap.get("version") in ("V9","V9.1","V9.2") and snap.get("healthy") is True and published!=state.get("last_signal"):
             published_ts=pd.Timestamp(published)
             age=(cutoff-published_ts).total_seconds()/60
             if age>PAPER_SIGNAL_AGE_MIN:
@@ -2094,7 +2216,7 @@ def self_test():
 
 
 # ============================================================
-# V9.1 장중 경량 감시: 확정 일봉 캐시 + 실시간 ticker + 확정 4H
+# V9.2 장중 경량 감시: 확정 일봉 캐시 + 실시간 ticker + 확정 4H
 # ============================================================
 WATCH_CACHE = Path("watch_daily_cache.json.gz")
 WATCH_STATE = Path("watch_state.json")
@@ -2182,6 +2304,7 @@ def watch_partial(market, cached, tick, now, boundary, warning):
     frame[WATCH_COLUMNS] = frame[WATCH_COLUMNS].astype(float)
     if len(frame)<MIN_CANDLES or frame.ts.iloc[-1] != boundary-pd.Timedelta(days=1):
         return None
+    levels=pattern_levels(frame)
     frame.loc[len(frame)] = [boundary,*vals]
     row = analyze(market,frame)
     if row is None:
@@ -2191,7 +2314,7 @@ def watch_partial(market, cached, tick, now, boundary, warning):
                 v.tail(20).sum())
     rsi = finite(corrected_rsi(c).iloc[-1])
     pace = finite(ratio(vals[-2], cached["avg_volume"]*hours/24),0)
-    row.update(confirmed_grade=cached["grade"], rsi_advanced=rsi, cmf=finite(cmf),
+    row.update(confirmed_grade=cached["grade"], rsi_advanced=rsi, cmf=finite(cmf), pattern_levels=levels,
                live_pace=pace, warning=bool(warning), live_price=p,
                liquid=bool(cached["avg_turnover"]>=MIN_TURNOVER),
                overheat=bool(rsi is None or rsi>=70 or row["extension"]>=8 or row["ma20_distance"]>=15),
@@ -2256,7 +2379,12 @@ def watch_transition(previous,row,strategy,now):
         # 2R→3R→4R 또는 대기→현재가 진입은 즉시. 같은 단계 재출현만 30분 제한.
         last_key=f"last_{status}_{tier}"
         signature_recent=epoch-before.get(last_key,0)<WATCH_COOLDOWN
-        if (changed or upgraded) and (not signature_recent or upgraded or reached):
+        pat_stamp=(strategy.get("pattern") or {}).get("confirmed_at")
+        stamp_key=f"last_pattern_{status}_{tier}"
+        same_confirmation=bool(pat_stamp and before.get(stamp_key)==pat_stamp)
+        if (changed or upgraded) and (not signature_recent or upgraded or reached) and (not same_confirmation or upgraded or reached):
+            if pat_stamp:
+                after[stamp_key]=pat_stamp
             events.append("arrival" if reached else ("upgrade" if upgraded else status))
             after[last_key]=epoch
             if status=="waiting":
@@ -2273,7 +2401,7 @@ def watch_event_text(row,strategy,events):
     p=rr_price_text(row["live_price"])
     lines=[]
     if "a" in events:
-        lines.append(f"⭐ {market} | 신규 잠정 A {row['score']}점 (확정 {row['confirmed_grade']})")
+        lines.append(f"⭐ {market} | 신규 잠정 A {row['score']}점 (확정 {row['confirmed_grade']}, 추세 관찰)")
         lines.append(f"현재 {p}원 | RSI {fnum(row['rsi_advanced'])} | 거래량 속도 {fnum(row['live_pace'],1,'x')}"
                      + (" | 추격 주의" if row["overheat"] else ""))
     for e in events:
@@ -2283,6 +2411,9 @@ def watch_event_text(row,strategy,events):
         label={"arrival":"대기 진입가 도달·재검증 통과","upgrade":"손익비 등급 상승",
                "current":"신규 현재가 손익비 조건","waiting":"신규 눌림목 대기"}[e]
         entry=rr_price_text(plan["entry"]) if status=="current" else f"{rr_price_text(plan['entry_min'])}~{rr_price_text(plan['entry_max'])}"
+        pattern_name=(strategy.get("pattern") or {}).get("name")
+        if pattern_name:
+            label=f"{pattern_name} · {label}"
         lines += [f"🎯 {market} | {label} | {rr_quality(plan['rr'])}",
                   f"현재 {p}원 | {'진입 참고' if status=='current' else '대기 진입'} {entry}원",
                   f"손절 {rr_price_text(plan['stop'])}원 (-{plan['risk_pct']:.2f}%) | 목표 {rr_price_text(plan['target1'])}원 (+{plan['reward_pct']:.2f}%)",
@@ -2293,7 +2424,7 @@ def watch_event_text(row,strategy,events):
 def watch_run(no_telegram=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
-    print("UPBIT V9.1 장중 감시",now.isoformat(),flush=True)
+    print("UPBIT V9.2 장중 감시",now.isoformat(),flush=True)
     state=watch_state_load()
     # 최초 30분은 당일 거래량 속도 왜곡 방지. 경계 갱신은 30분 뒤 첫 점검에서 수행.
     if (pd.Timestamp(now).tz_convert("UTC")-boundary).total_seconds()/3600 < WATCH_MIN_HOURS:
@@ -2323,8 +2454,8 @@ def watch_run(no_telegram=False):
         except Exception as e:
             skipped+=1
             print("장중 분석 제외:",market,type(e).__name__)
-    eligible=[m for m,r in rows.items() if rr_live_pass(r)]
-    print(f"장중 분석 {len(rows)}/{len(markets)} | RR 장중 선별 {len(eligible)} | 계산 오류 {skipped}",flush=True)
+    eligible=[m for m,r in rows.items() if pattern_pre(r)]
+    print(f"장중 분석 {len(rows)}/{len(markets)} | 패턴 장중 선별 {len(eligible)} | 계산 오류 {skipped}",flush=True)
     if skipped>0.05*len(markets):
         raise RuntimeError("장중 분석 데이터 부족: 알림 보류")
     # 통과 종목만 4H 캔들 조회; 4H 미확인/조회 실패 종목은 이전 RR 상태 보존.
@@ -2333,7 +2464,9 @@ def watch_run(no_telegram=False):
         try:
             up,df4=timeframe(market,datetime.now(TZ),240)
             if up is not None and df4 is not None:
-                frames4[market]=(up,df4)
+                # 상승 추세가 아니면 추가 1H 호출을 생략.
+                _,df1=timeframe(market,datetime.now(TZ),60) if up else (None,None)
+                frames4[market]=(up,df4,df1)
         except APIError as e:
             if "IP 차단" in str(e):
                 raise
@@ -2358,20 +2491,19 @@ def watch_run(no_telegram=False):
     for market,row in rows.items():
         strategy={"status":"excluded"} if market not in eligible else None
         if market in frames4 and market in rr_ticks:
-            up,df4=frames4[market]
+            up,df4,df1=frames4[market]
             # 상세 조회 동안 시세가 바뀌었을 수 있어 잠정 지표 또한 다시 계산.
             try:
                 latest=watch_partial(market,cache[market],rr_ticks[market],final_now,boundary,warnings.get(market,False))
                 if latest is not None:
                     row=latest
                     row["h4_up"]=up
-                    if not rr_live_pass(row):
+                    if not pattern_pre(row):
                         strategy={"status":"excluded"}
-                    elif df4.ts.iloc[-1]==pd.Timestamp(final_now).tz_convert("UTC").floor("240min")-pd.Timedelta(hours=4):
-                        strategy=rr_plan(row,df4,rr_ticks[market],final_now,boundary,gate=rr_live_pass)
-                        # 시간 간격이 끊긴 구조 데이터는 조건 해제가 아니라 미확인.
-                        if strategy.get("reason")=="최근 4시간봉 시간 간격 누락":
-                            strategy=None
+                    elif not up and pattern_frames_fresh(df4,final_now,240,60):
+                        strategy={"status":"excluded","reason":"4시간 상승 추세 확인 전"}
+                    else:
+                        strategy=pattern_rr(row,df4,df1,rr_ticks[market],final_now,boundary)
             except Exception as e:
                 print("RR 실시간 재검증 실패:",market,type(e).__name__)
                 strategy=None
@@ -2396,7 +2528,7 @@ def watch_run(no_telegram=False):
             if market not in markets:
                 del old[market]
                 dirty=True
-    header=f"⚡ UPBIT V9.1 장중 알림 | {final_now.strftime('%m/%d %H:%M')} KST"
+    header=f"⚡ UPBIT V9.2 장중 알림 | {final_now.strftime('%m/%d %H:%M')} KST"
     footer="미확정 장중 신호 · 순손익비 비용 가정 포함 · 실제 주문 없음"
     batch=[]
     length=len(header)+len(footer)+4
@@ -2472,8 +2604,57 @@ def watch_self_test():
 
 
 
+
+def pattern_self_test():
+    import numpy as np
+    checked=datetime(2026,12,30,12,15,tzinfo=TZ)
+    bd=day_boundary(checked)
+    cut=pd.Timestamp(checked).tz_convert("UTC")
+    c4=np.linspace(95,99.5,80); lows=c4-.8;lows[70]=96.6
+    df4=pd.DataFrame({"ts": pd.date_range(end=cut.floor("240min")-pd.Timedelta(hours=4),periods=80,freq="4h"),"trade_price":c4,"high_price":c4+.9,"low_price":lows,"opening_price":c4-.1,"candle_acc_trade_volume":1e6})
+    c1=np.linspace(97.5,99.4,60);c1[-2]=99.;c1[-1]=100
+    df1=pd.DataFrame({"ts":pd.date_range(end=cut.floor("60min")-pd.Timedelta(hours=1),periods=60,freq="h"),"trade_price":c1,"opening_price":c1-.1,"high_price":c1+.2,"low_price":c1-.3,"candle_acc_trade_volume":1e6})
+    df1.loc[59,"low_price"]=99.1
+    row={"market":"KRW-TEST","warning":False,"liquid":True,"h4_up":True,"price":100,"live_price":100,"pattern_levels":{"20":99},"rr_daily_resistances":[110,120],"rr_ma5":99,"ma20":98}
+    ms=int(checked.timestamp()*1000)
+    tick={"trade_price":100,"timestamp":ms,"trade_timestamp":ms}
+    pat,why=pattern_confirm(row,df4,df1,checked,100)
+    assert pat and pat["type"]=="pullback",why
+    assert pattern_pre(row)
+    assert not pattern_pre({**row,"warning":True})
+    assert not pattern_pre({**row,"liquid":False})
+    assert pattern_levels(pd.DataFrame({"trade_price":np.arange(1.,100.)}))
+    assert not pattern_levels(pd.DataFrame({"trade_price":np.arange(100.,1.,-1.)}))
+    assert pattern_confirm({**row,"h4_up":False},df4,df1,checked,100)[0] is None
+    assert pattern_confirm(row,df4,df1,checked,98.9)[0] is None
+    assert pattern_confirm(row,df4,df1,checked,103)[0] is None
+    assert pattern_confirm(row,df4,df1.drop(index=55),checked,100)[0] is None
+    assert pattern_confirm(row,df4,df1,checked+timedelta(hours=1),100)[0] is None
+    lowvol=df1.copy()
+    lowvol.loc[59,"candle_acc_trade_volume"]=100
+    assert pattern_confirm(row,df4,lowvol,checked,100)[0] is None
+    negative=df1.copy()
+    negative.loc[59,"opening_price"]=100.1
+    assert pattern_confirm(row,df4,negative,checked,100)[0] is None
+    plan=pattern_rr(row,df4,df1,tick,checked,bd)
+    assert plan["status"]=="current" and plan["current"]["rr"]>=2,plan
+    assert 1<=plan["current"]["risk_pct"]<=5
+    assert pattern_rr(row,df4,df1,{**tick,"trade_timestamp":ms-700000},checked,bd) is None
+    b4=df4.copy()
+    b4.loc[79,["trade_price","opening_price","high_price","low_price","candle_acc_trade_volume"]]=[102,99.4,103,99.3,2e6]
+    b1=df1.copy()
+    for i,x in enumerate(np.linspace(101,102.1,60)):
+      b1.loc[i,["trade_price","opening_price","high_price","low_price"]]=[x,x-.1,x+.2,x-.3]
+    brow={**row,"pattern_levels":{"20":98}}
+    pat,why=pattern_confirm(brow,b4,b1,checked,102.1)
+    assert pat and pat["type"]=="breakout",why
+    b4.loc[79,"candle_acc_trade_volume"]=1e6
+    assert pattern_confirm(brow,b4,b1,checked,102.1)[0] is None
+    print("PATTERN SELF-TEST PASS: 상승 MA, 1H 반등, 4H 돌파, 추격/이탈/거래량/누락 방지")
+
+
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V9.1")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V9.2")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
@@ -2484,6 +2665,7 @@ if __name__=="__main__":
     if args.self_test:
         self_test()
         watch_self_test()
+        pattern_self_test()
     elif args.watch:
         watch_run(args.no_telegram)
     elif args.paper:
