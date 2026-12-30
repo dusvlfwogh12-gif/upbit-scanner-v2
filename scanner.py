@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V8.1 | 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V8.2 | 조회 전용, 주문 기능 없음
 import argparse
 import json
 import math
@@ -1101,7 +1101,7 @@ def telegram_text(now,boundary,context,results,change,coverage):
                 + (" | 과열" if r["overheat"] else "") + (" | 주의" if r["warning"] else ""))
     def section(name,items):
         return [name,*([short(r) for r in items[:5]] or ["없음"])]
-    lines=["📡 UPBIT PRO SCANNER V8.1",now.strftime("%m/%d %H:%M KST"),
+    lines=["📡 UPBIT PRO SCANNER V8.2",now.strftime("%m/%d %H:%M KST"),
            f'확정 기준: {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} 마감',
            f'BTC {context[0]} | {coverage} | PRO 확인 {len(pros)}개',
            f'A등급 {len(a)}개 | 진입 조건 확인 {len(eligible)}개']
@@ -1131,6 +1131,98 @@ def telegram_text(now,boundary,context,results,change,coverage):
     lines.append("\n⚡ 장중 거래량 속도 (추정)")
     lines.extend([f'{r["market"][4:]} {fnum(r["live_pace"],1,"x")} | 장중변동 {fnum(r.get("live_change"),1,"%")}' for r in live[:5]] or ["없음/2시간 미경과"])
     lines.append("\n참고용 신호이며 매수 추천 아님. 장중 거래량 속도는 시간 균등 가정.")
+    return "\n".join(lines)
+
+
+def compact_report(now, boundary, context, results, change, coverage, mtf_total, mtf_errors):
+    """1회 알림에 필요한 핵심 지표만. 모든 지표/전체 종목은 scan_latest.json에 유지."""
+    def ticker(r):
+        return r["market"].removeprefix("KRW-")
+    def fmt_names(names, limit=5):
+        names=[s.removeprefix("KRW-") for s in names]
+        if not names:
+            return "없음"
+        return ", ".join(names[:limit])+(f" 외 {len(names)-limit}개" if len(names)>limit else "")
+    order=sorted(results,key=rank_key,reverse=True)
+    a=sorted([r for r in order if r["grade"]=="A"],key=lambda r:r["score"],reverse=True)
+    b=sorted([r for r in order if r["grade"]=="B"],key=lambda r:r["score"],reverse=True)
+    c=sum(r["grade"]=="C" for r in order)
+    pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
+    current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
+    rr_pass=sum(rr_daily_pass(r) for r in order)
+    lines=[f'📡 UPBIT V8.2 | {now.strftime("%m/%d %H:%M")} KST',
+           f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
+           f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
+           f'A {len(a)} / B {len(b)} / C {c}']
+    if change.get("warning"):
+        lines.append("⚠️ "+change["warning"])
+    elif change.get("first"):
+        lines.append("이력 기준점 저장")
+    else:
+        lines.append(f'신규 A: {fmt_names(change["new_a"])} | 이탈: {fmt_names(change["dropped_a"])}')
+        lines.append(f'등급 변경 {len(change["grade_changes"])}개 | 거래지원 종료/목록 제외 {len(change["removed"])}개')
+    lines.append("")
+    lines.append(f'🎯 손익비 2R+ / 손절폭 3~7%: 일봉 통과 {rr_pass}개 / 현재가 {len(current)}개 / 대기 {len(waiting)}개')
+    if not current and not waiting:
+        lines.append("2R 이상 조건 충족 없음")
+    else:
+        def rr_short(r,status):
+            strategy=r["rr_strategy"]
+            plan=strategy[status]
+            entry=rr_price_text(plan["entry"]) if status=="current" else (
+                rr_price_text(plan["entry_min"])+"~"+rr_price_text(plan["entry_max"]))
+            return (f'{ticker(r)} | {entry}원'+(f' (현재 {rr_price_text(strategy["live_price"])})' if status=="waiting" else "")+f' | 1:{plan["rr"]:.2f}'
+                    f' | 손절 {rr_price_text(plan["stop"])}'
+                    f' | 목표 {rr_price_text(plan["target1"])}'
+                    f' | 손실폭 {fnum(plan["risk_pct"],1,"%")}')
+        lines.append("현재가 TOP 3:")
+        lines.extend([rr_short(r,"current") for r in current[:3]] or ["없음"])
+        lines.append("눌림목 대기 TOP 3 (재검증 필요):")
+        lines.extend([rr_short(r,"waiting") for r in waiting[:3]] or ["없음"])
+    if rr_pass and not current and not waiting:
+        failed={}
+        for r in order:
+            strategy=r.get("rr_strategy",{})
+            if strategy.get("status")=="excluded" and rr_daily_pass(r):
+                why=strategy.get("reason") or "미확인"
+                failed[why]=failed.get(why,0)+1
+        if failed:
+            lines.append("주요 제외: "+", ".join(f"{k}({v})" for k,v in sorted(failed.items(),key=lambda x:-x[1])[:2]))
+    lines.extend(["","⭐ 주요 관찰 종목 (A/B + PRO 상위, 중복 제외)"])
+    # A 최대 3, PRO 최대 3, B 최대 3을 순서대로 합치되 종목당 1회만 출력.
+    seen=set()
+    rr_displayed={r["market"] for r in current[:3]+waiting[:3]}
+    shown=[]
+    for r in a[:3]+pros[:3]+b[:3]:
+        if r["market"] in seen or r["market"] in rr_displayed:
+            continue
+        seen.add(r["market"])
+        shown.append(r)
+        if len(shown)>=6:
+            break
+    for r in shown:
+        pr=r.get("pro_score")
+        flags=[]
+        if r.get("warning"): flags.append("거래소 주의")
+        if r.get("overheat"): flags.append("추격 주의")
+        if not r.get("risk_ok",False): flags.append("손절폭 주의")
+        if not r.get("liquid",False): flags.append("저유동성")
+        live=finite(r.get("live_price"))
+        price=rr_price_text(live if live is not None and live>0 else r["price"])
+        time_label="장중" if live is not None and live>0 else "종가"
+        lines.append(f'{ticker(r)} | V7 {r["grade"]}{r["score"]} / PRO {pr if pr is not None else "N/A"}'
+                     f' | {time_label} {price}원 | RSI {fnum(r["rsi_advanced"])} | 거래량 {fnum(r["volume_ratio"],1,"x")}'
+                     + (" | "+", ".join(flags) if flags else ""))
+    if not shown:
+        lines.append("별도 후보 없음" if not rr_displayed else "손익비 목록에 표시")
+    live_a=sorted([r for r in order if r.get("live_grade")=="A"],key=lambda r:r["live_score"],reverse=True)
+    oversold=sorted([r for r in order if finite(r["rsi_advanced"],100)<=30],key=lambda r:r["rsi_advanced"])
+    candidates=[r for r in pros if clean_candidate(r)]
+    lines.extend(["",f'고급 관찰 {len(candidates)}개: {fmt_names([r["market"] for r in candidates],3)}',
+                  f'RSI≤30 {len(oversold)}개: {fmt_names([r["market"] for r in oversold],3)}'])
+    if live_a:
+        lines.append("잠정 A(미확정): "+fmt_names([r["market"] for r in live_a],4))
+    lines.append("손익비·가격은 참고용, 대기 구간 재검증 필요. 상세: scan_latest.json")
     return "\n".join(lines)
 
 
@@ -1253,11 +1345,11 @@ def report_backtest(report):
     atomic_json("backtest_report.json",report)
 
 
-def run(backtest_days=0, no_telegram=False):
+def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V8.1")
+    print("UPBIT PRO SCANNER V8.2")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1312,7 +1404,7 @@ def run(backtest_days=0, no_telegram=False):
         except Exception as e:
             errors+=1
             print("분석 오류:",market,type(e).__name__)
-        if i%30==0 or i==len(markets):
+        if i%(30 if verbose else 100)==0 or i==len(markets):
             print(f"일봉 진행 {i}/{len(markets)}",flush=True)
     if not results:
         raise RuntimeError("분석 성공 0건: 기존 이력 보존")
@@ -1343,7 +1435,7 @@ def run(backtest_days=0, no_telegram=False):
             mtf_errors+=1
         except Exception:
             mtf_errors+=1
-        if i%10==0 or i==len(shortlist):
+        if i%(10 if verbose else 20)==0 or i==len(shortlist):
             print(f"상세 진행 {i}/{len(shortlist)}",flush=True)
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     for row in pros[:MICRO_LIMIT]:
@@ -1380,51 +1472,49 @@ def run(backtest_days=0, no_telegram=False):
         for row in rr_candidates:
             row["rr_strategy"]={"status":"excluded","reason":"전체 스캔 데이터 부족"}
     coverage=f"{len(results)}/{len(markets)}개 일봉 (오류 {errors}, 부족 {short}, 누락 {stale})"
-    print("\n========== 분석 통계 ==========")
-    print(coverage,"| BTC 시장:",context[0],"| 상세 오류:",mtf_errors)
-    print("V7 등급:",{g:sum(r["grade"]==g for r in results) for g in ("A","B","C","-")})
-    print("PRO 점수 계산:",len(pros),"개 / 상세 대상",len(shortlist),"개")
-    print("A등급 변화:",change)
-    print("\n========== V8.1 구조적 손익비 검색 ==========")
-    print(rr_report(results))
-    sections=[
-        ("V7 A등급",sorted([r for r in order if r["grade"]=="A"],key=lambda r:r["score"],reverse=True),10),
-        ("V7 B등급",sorted([r for r in order if r["grade"]=="B"],key=lambda r:r["score"],reverse=True),5),
-        ("V7 C등급",sorted([r for r in order if r["grade"]=="C"],key=lambda r:r["score"],reverse=True),5),
-        ("PRO TOP",pros,10),
-        ("고급 진입 관찰 후보",[r for r in pros if clean_candidate(r)],10),
-        ("상승 초기",[r for r in order if r["rising_early"]],5),
-        ("돌파",[r for r in order if r["breakout"]],5),
-        ("눌림목",[r for r in order if r["pullback"]],5),
-        ("매수 압력 증가",[r for r in order if positive(r["cmf"]) and finite(r["mfi"],0)>50 and r["volume_ratio"]>=1.2],5),
-        ("과매도 반등",[r for r in order if r["oversold_rebound"]],5),
-        ("RSI 30 이하",sorted([r for r in order if finite(r["rsi_advanced"],100)<=30],key=lambda r:r["rsi_advanced"]),10),
-        ("추격 주의",[r for r in order if r["overheat"]],5),
-        ("위험 경고",[r for r in order if r["warning"] or not r["risk_ok"] or not r["liquid"]],5)]
-    for name,items,n in sections:
-        print(f"\n========== {name} ({len(items)}개) ==========")
-        for row in items[:n]:
-            print(details(row))
-        if not items:
-            print("없음")
-    live_a=sorted([r for r in order if r.get("live_grade")=="A"],key=lambda r:r["live_score"],reverse=True)
-    print("\n========== 장중 잠정 A (확정 아님) ==========")
-    for r in live_a[:10]:
-        print(r["market"],r["live_score"],"점 | 장중 거래량 속도",fnum(r.get("live_pace"),2,"배"))
-    if not live_a:
-        print("없음/2시간 미경과")
+    summary=compact_report(now,boundary,context,results,change,coverage,len(shortlist),mtf_errors)
+    print("\n"+summary)
+    if verbose:
+        print("\n========== 분석 통계 ==========")
+        print(coverage,"| BTC 시장:",context[0],"| 상세 오류:",mtf_errors)
+        print("V7 등급:",{g:sum(r["grade"]==g for r in results) for g in ("A","B","C","-")})
+        print("PRO 점수 계산:",len(pros),"개 / 상세 대상",len(shortlist),"개")
+        print("A등급 변화:",change)
+        print("\n========== V8.1 구조적 손익비 검색 ==========")
+        print(rr_report(results))
+        sections=[
+            ("V7 A등급",sorted([r for r in order if r["grade"]=="A"],key=lambda r:r["score"],reverse=True),10),
+            ("V7 B등급",sorted([r for r in order if r["grade"]=="B"],key=lambda r:r["score"],reverse=True),5),
+            ("V7 C등급",sorted([r for r in order if r["grade"]=="C"],key=lambda r:r["score"],reverse=True),5),
+            ("PRO TOP",pros,10),
+            ("고급 진입 관찰 후보",[r for r in pros if clean_candidate(r)],10),
+            ("상승 초기",[r for r in order if r["rising_early"]],5),
+            ("돌파",[r for r in order if r["breakout"]],5),
+            ("눌림목",[r for r in order if r["pullback"]],5),
+            ("매수 압력 증가",[r for r in order if positive(r["cmf"]) and finite(r["mfi"],0)>50 and r["volume_ratio"]>=1.2],5),
+            ("과매도 반등",[r for r in order if r["oversold_rebound"]],5),
+            ("RSI 30 이하",sorted([r for r in order if finite(r["rsi_advanced"],100)<=30],key=lambda r:r["rsi_advanced"]),10),
+            ("추격 주의",[r for r in order if r["overheat"]],5),
+            ("위험 경고",[r for r in order if r["warning"] or not r["risk_ok"] or not r["liquid"]],5)]
+        for name,items,n in sections:
+            print(f"\n========== {name} ({len(items)}개) ==========")
+            for row in items[:n]:
+                print(details(row))
+            if not items:
+                print("없음")
+        live_a=sorted([r for r in order if r.get("live_grade")=="A"],key=lambda r:r["live_score"],reverse=True)
+        print("\n========== 장중 잠정 A (확정 아님) ==========")
+        for r in live_a[:10]:
+            print(r["market"],r["live_score"],"점 | 장중 거래량 속도",fnum(r.get("live_pace"),2,"배"))
+        if not live_a:
+            print("없음/2시간 미경과")
     if backtest_days:
         report_backtest(replay(frames,backtest_days,boundary))
     # 최신 전체 분석표: 확정 및 장중 지표를 구분된 키로 저장.
-    atomic_json("scan_latest.json",{"version":"V8.1","rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
+    atomic_json("scan_latest.json",{"version":"V8.2","rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
                 "completed_day_end":boundary.isoformat(),"coverage":coverage,
                 "market_context":context[0],"history_change":change,"results":order})
     # 매 예약 실행에서 요약 전송, 같은 예약 slot 재실행만 생략. 수동 실행은 항상 전송.
-    summary=telegram_text(now,boundary,context,results,change,coverage)
-    rr_summary=rr_report(results,telegram=True)
-    summary="📡 V8.1 구조적 손익비 검색\n"+rr_summary+"\n\n"+summary
-    if live_a:
-        summary+="\n\n🕒 장중 잠정 A(확정 아님): "+", ".join(f'{r["market"][4:]} {r["live_score"]}점' for r in live_a[:5])
     is_manual=os.getenv("GITHUB_EVENT_NAME","workflow_dispatch")!="schedule"
     # KST 09:10, 13:10, 19:10, 22:10 슬롯. 연속 실행/재시도로 중복 발송 방지.
     slot=f'{now.date()}-{max([h for h in (9,13,19,22) if h<=now.hour],default=0)}'
@@ -1442,7 +1532,7 @@ def run(backtest_days=0, no_telegram=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV8.1 스캔 완료!")
+    print("\nV8.2 스캔 완료!")
 
 
 def rr_self_test():
@@ -1547,16 +1637,21 @@ def self_test():
     assert rep["market_count"]==1 and sum(v["signals_with_entry"] for v in rep["results"].values())>0
     assert isinstance(telegram_text(now,cutoff,market_context(df),[adv],first,"1/1"),str)
     rr_self_test()
+    compact=compact_report(now,cutoff,market_context(df),[adv],first,"1/1",1,0)
+    assert "UPBIT V8.2" in compact and "손익비" in compact and "scan_latest.json" in compact
+    assert len(compact.splitlines())<=25 and len(compact)<3500
+    print("COMPACT REPORT SELF-TEST PASS")
     print("SELF-TEST PASS: 일봉 경계, V7 보존, 지표, 장중 분리, 이력, 백테스트, 알림 문자열")
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V8.1")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V8.2")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
+    parser.add_argument("--verbose",action="store_true",help="전체 상세 로그 출력(텔레그램은 요약 유지)")
     args=parser.parse_args()
     if args.self_test:
         self_test()
     else:
-        run(args.backtest_days,args.no_telegram)
+        run(args.backtest_days,args.no_telegram,args.verbose)
