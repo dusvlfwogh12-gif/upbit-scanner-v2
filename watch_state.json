@@ -2,8 +2,8 @@
   "schema": 1,
   "markets": {
     "KRW-ALGO": {
-      "last_a": 1798636991,
-      "a": false
+      "last_a": 1798639379,
+      "a": true
     },
     "KRW-EDGE": {
       "last_a": 1798618975,
