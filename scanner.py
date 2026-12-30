@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V8.3 | 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V9 | 조회 전용, 주문 기능 없음
 import argparse
 import json
 import math
@@ -845,7 +845,7 @@ def rr_plan(row, df4, ticker, checked_at, boundary):
         t2 = targets[1] if len(targets)>1 and targets[1]>t1 else None
         r2 = rr_net(entry,stop,t2)[0] if t2 is not None else None
         return {"entry":entry, "stop":stop,"target1":t1,"target2":t2,
-                "rr":r,"rr2":r2,"risk_pct":100*loss_pct,
+                "rr":r,"rr_quality":rr_quality(r),"rr2":r2,"risk_pct":100*loss_pct,
                 "reward_pct":100*(t1*RR_SELL/(entry*RR_BUY)-1),
                 "max_entry_2r":rr_max_entry(stop,t1,2),
                 "max_entry_3r":rr_max_entry(stop,t1,3)}
@@ -902,7 +902,7 @@ def rr_line(row, status):
             f'  {label} {entry}원 | 조회 {rr_price_text(data["live_price"])}원'
             f' | 지지 {rr_price_text(data["support"])}원 | 손절 참고 {rr_price_text(plan["stop"])}원\n'
             f'  1차 저항 앞 {rr_price_text(plan["target1"])}원 | 2차 {rr_price_text(plan["target2"])}원'
-            f' | 순손익비 1:{plan["rr"]:.2f} | 가정 손실폭 {plan["risk_pct"]:.2f}% | 가정 수익폭 {plan["reward_pct"]:.2f}%\n'
+            f' | 순손익비 1:{plan["rr"]:.2f} ({rr_quality(plan["rr"])}) | 가정 손실폭 {plan["risk_pct"]:.2f}% | 가정 수익폭 {plan["reward_pct"]:.2f}%\n'
             f'  이론 최대 진입가(손익비만) 2R {rr_price_text(plan["max_entry_2r"])}원 / 3R {rr_price_text(plan["max_entry_3r"])}원'
             f' | 체결 시각 {local_time}')
 
@@ -1101,7 +1101,7 @@ def telegram_text(now,boundary,context,results,change,coverage):
                 + (" | 과열" if r["overheat"] else "") + (" | 주의" if r["warning"] else ""))
     def section(name,items):
         return [name,*([short(r) for r in items[:5]] or ["없음"])]
-    lines=["📡 UPBIT PRO SCANNER V8.3",now.strftime("%m/%d %H:%M KST"),
+    lines=["📡 UPBIT PRO SCANNER V9",now.strftime("%m/%d %H:%M KST"),
            f'확정 기준: {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} 마감',
            f'BTC {context[0]} | {coverage} | PRO 확인 {len(pros)}개',
            f'A등급 {len(a)}개 | 진입 조건 확인 {len(eligible)}개']
@@ -1150,7 +1150,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
     rr_pass=sum(rr_daily_pass(r) for r in order)
-    lines=[f'📡 UPBIT V8.3 | {now.strftime("%m/%d %H:%M")} KST',
+    lines=[f'📡 UPBIT V9 | {now.strftime("%m/%d %H:%M")} KST',
            f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
            f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
            f'A {len(a)} / B {len(b)} / C {c}']
@@ -1172,7 +1172,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
         return (f'{ticker(r)} | 현재 {rr_price_text(strategy["live_price"])}원'
                 f' | 진입가 {entry}원 | 손절가 {rr_price_text(plan["stop"])}원'
                 f' | 목표가 {rr_price_text(plan["target1"])}원 | 손절폭 -{fnum(plan["risk_pct"],2,"%")}{wait_note}'
-                f' | RR 1:{plan["rr"]:.2f}')
+                f' | RR 1:{plan["rr"]:.2f} ({rr_quality(plan["rr"])})')
     if not current and not waiting:
         lines.append("2R 이상 조건 충족 없음")
         if not rr_pass:
@@ -1218,7 +1218,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
         plan=strategy.get(status) if status in ("current","waiting") else None
         if plan:
             entry=rr_price_text(plan["entry"]) if status=="current" else rr_price_text(plan["entry_min"])+"~"+rr_price_text(plan["entry_max"])
-            plan_text=f' | {"대기 진입가" if status=="waiting" else "참고 진입가"} {entry}원 | 손절가 {rr_price_text(plan["stop"])}원 | -{fnum(plan["risk_pct"],2,"%")}{"(상단)" if status=="waiting" else ""} | RR 1:{plan["rr"]:.2f}'
+            plan_text=f' | {"대기 진입가" if status=="waiting" else "참고 진입가"} {entry}원 | 손절가 {rr_price_text(plan["stop"])}원 | -{fnum(plan["risk_pct"],2,"%")}{"(상단)" if status=="waiting" else ""} | RR 1:{plan["rr"]:.2f} ({rr_quality(plan["rr"])})'
         else:
             plan_text=" | 진입가·손절가: 조건 미충족"
         lines.append(f'{ticker(r)} | V7 {r["grade"]}{r["score"]} / PRO {pr if pr is not None else "N/A"}'
@@ -1360,7 +1360,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V8.3")
+    print("UPBIT PRO SCANNER V9")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1522,7 +1522,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     if backtest_days:
         report_backtest(replay(frames,backtest_days,boundary))
     # 최신 전체 분석표: 확정 및 장중 지표를 구분된 키로 저장.
-    atomic_json("scan_latest.json",{"version":"V8.3","rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
+    atomic_json("scan_latest.json",{"version":"V9","published_at":datetime.now(TZ).isoformat(),"healthy":healthy,"rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
                 "completed_day_end":boundary.isoformat(),"coverage":coverage,
                 "market_context":context[0],"history_change":change,"results":order})
     # 매 예약 실행에서 요약 전송, 같은 예약 slot 재실행만 생략. 수동 실행은 항상 전송.
@@ -1543,7 +1543,437 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV8.3 스캔 완료!")
+    print("\nV9 스캔 완료!")
+
+
+# ============================================================
+# V9 가상 자동매매: 공용 시세 조회만 사용, 실제 주문/API 키 없음.
+# ============================================================
+PAPER_STATE = Path("paper_state.json")
+PAPER_REPORT = Path("paper_report.json")
+PAPER_CAPITAL = 10_000_000
+PAPER_NOTIONAL = 1_000_000
+PAPER_MAX_POSITIONS = 5
+PAPER_HOLD_DAYS = 7
+PAPER_SIGNAL_AGE_MIN = 60
+PAPER_STRATEGIES = {"A":"V7 A등급", "PRO":"PRO 70점 이상",
+                    "RR2":"구조 손익비 2R+", "RR3":"구조 손익비 3R+"}
+
+
+def rr_quality(r):
+    v=finite(r)
+    if v is None:
+        return "미산정"
+    return "최우수" if v>=4 else "매우 좋음" if v>=3 else "좋음" if v>=2 else "보통" if v>=1.5 else "나쁨"
+
+
+def paper_new_state():
+    return {"schema":1,"accounts":{
+        key:{"cash":PAPER_CAPITAL,"positions":{},"closed":[],"day_key":None,
+             "entered_today":[],"peak":PAPER_CAPITAL,"max_drawdown_pct":0.0}
+        for key in PAPER_STRATEGIES},
+        "last_signal":None,"last_report_day":None,"pending_alerts":[],"daily_equity":[]}
+
+
+def paper_load():
+    if not PAPER_STATE.exists():
+        return paper_new_state()
+    data=json.loads(PAPER_STATE.read_text(encoding="utf-8"))
+    if data.get("schema")!=1 or set(data.get("accounts",{}))!=set(PAPER_STRATEGIES):
+        raise ValueError("가상계좌 이력 형식 오류: 기존 파일 보존")
+    for a in data["accounts"].values():
+        if not math.isfinite(a["cash"]) or a["cash"]< -1e-6:
+            raise ValueError("가상계좌 현금 오류")
+    return data
+
+
+def paper_minute_bars(market, start, cutoff):
+    # API 최대 200봉: 페이지를 역방향으로 조회하여 누락된 예약 실행도 복원.
+    # 최대 12페이지를 넘는 공백은 임의로 건너뛰지 않고 해당 포지션 보류.
+    before=cutoff
+    frames=[]
+    covered=False
+    for _ in range(12):
+        data=api("/candles/minutes/1",{"market":market,"count":200,"to":before.isoformat()})
+        if not data:
+            covered=bool(frames)
+            break
+        frame=candle_frame(data,before)
+        if frame.empty or len(frame)!=len(data):
+            raise APIError("분봉 응답 불완전")
+        oldest=frame.ts.iloc[0]
+        frames.append(frame)
+        if oldest<=start or len(data)<200:
+            covered=True
+            break
+        if oldest>=before:
+            break
+        before=oldest
+    if not covered:
+        raise APIError("분봉 조회 공백 또는 페이지 한도")
+    combined=pd.concat(frames,ignore_index=True).sort_values("ts").drop_duplicates("ts")
+    return combined[(combined.ts>=start)&(combined.ts<cutoff)].reset_index(drop=True)
+
+
+def paper_candidates(snapshot, strategy):
+    # 거래소 경보 / 유동성 부족 제외. A/PRO 기준 계좌는 지표 자체의 성과를 실험하기 위해
+    # 과열을 별도로 거르지 않고, 순손실 3% 고정 비교용 가상 브래킷을 적용한다.
+    rows=[r for r in snapshot.get("results",[]) if r.get("liquid") and not r.get("warning")
+          and positive(r.get("live_price"))]
+    if strategy=="A":
+        return sorted([r for r in rows if r.get("grade")=="A"],key=lambda r:r["score"],reverse=True)[:5]
+    if strategy=="PRO":
+        return sorted([r for r in rows if finite(r.get("pro_score"),0)>=70],
+                      key=lambda r:r["pro_score"],reverse=True)[:5]
+    minimum=2 if strategy=="RR2" else 3
+    selected=[]
+    for r in rows:
+        setup=r.get("rr_strategy",{})
+        plan=setup.get("current")
+        if setup.get("status")=="current" and plan and finite(plan.get("rr"),0)>=minimum:
+            selected.append(r)
+    return sorted(selected,key=lambda r:r["rr_strategy"]["current"]["rr"],reverse=True)[:5]
+
+
+def paper_bracket(row,strategy,entry):
+    # 실제 주문 신호가 아니라 비교를 위한 가상 가격 규칙.
+    # A/PRO는 동일 3% 비용 포함 손실 기준과 2R/3R 목표,
+    # RR2/RR3는 V8.3 구조적 목표/손절을 새 분봉 종가에서 재검증.
+    if not positive(entry):
+        return None
+    reference=finite(row.get("live_price"))
+    if strategy in ("RR2","RR3"):
+        reference=finite(row["rr_strategy"].get("live_price"))
+    if not reference or abs(entry/reference-1)>0.02:
+        return None # 스캔 이후 2% 이상 가격이 달라졌으면 다음 스캔까지 대기
+    if strategy in ("A","PRO"):
+        stop=entry*RR_BUY*(1-0.03)/RR_SELL
+        target1=entry*RR_BUY*(1+0.06)/RR_SELL
+        target2=entry*RR_BUY*(1+0.09)/RR_SELL
+        return stop,target1,target2
+    setup=row["rr_strategy"]
+    plan=setup["current"]
+    stop=finite(plan.get("stop"))
+    target1=finite(plan.get("target1"))
+    target2=finite(plan.get("target2"))
+    if stop is None or target1 is None or not 0<stop<entry<target1:
+        return None
+    if entry<=max(finite(setup.get("support"),math.inf),finite(row.get("rr_ma5"),math.inf),finite(row.get("ma20"),math.inf)):
+        return None
+    rr,risk=rr_net(entry,stop,target1)
+    required=2 if strategy=="RR2" else 3
+    if rr is None or rr<required-1e-9 or not RR_RISK_MIN-1e-9<=risk<=RR_RISK_MAX+1e-9:
+        return None
+    if target2 is not None and target2<=target1:
+        target2=None
+    return stop,target1,target2
+
+
+def paper_event(state,text):
+    state["pending_alerts"].append(text)
+    # 전체 체결 성과는 closed/positions에 별도로 영구 기록.
+    state["pending_alerts"]=state["pending_alerts"][-100:]
+
+
+def paper_open(state,strategy,row,entry,cutoff,signal_id,day):
+    a=state["accounts"][strategy]
+    market=row["market"]
+    if market in a["positions"] or market in a["entered_today"] or len(a["positions"])>=PAPER_MAX_POSITIONS:
+        return False
+    bracket=paper_bracket(row,strategy,entry)
+    if bracket is None or a["cash"]<PAPER_NOTIONAL:
+        return False
+    stop,t1,t2=bracket
+    qty=PAPER_NOTIONAL/(entry*RR_BUY)
+    a["cash"]-=PAPER_NOTIONAL
+    a["entered_today"].append(market)
+    a["positions"][market]={"market":market,"entry":entry,"stop":stop,"target1":t1,"target2":t2,
+                            "qty":qty,"qty_initial":qty,"cost":PAPER_NOTIONAL,"proceeds":0.0,
+                            "entry_at":cutoff.isoformat(),"cursor":cutoff.isoformat(),"mark":entry,
+                            "mark_at":cutoff.isoformat(),"target1_hit":False,"signal":signal_id,
+                            "fills":[]}
+    rr,_=rr_net(entry,stop,t1)
+    paper_event(state,f'🟢 {strategy} {market[4:]} 가상진입 {rr_price_text(entry)}원 | 손절 {rr_price_text(stop)} | 목표 {rr_price_text(t1)} | 1:{rr:.2f}')
+    return True
+
+
+def paper_sell(state,strategy,pos,quantity,price,reason,ts):
+    a=state["accounts"][strategy]
+    quantity=min(pos["qty"],quantity)
+    if quantity<=0:
+        return
+    amount=quantity*price*RR_SELL
+    a["cash"]+=amount
+    pos["proceeds"]+=amount
+    pos["qty"]-=quantity
+    pos["fills"].append({"reason":reason,"reference_price":price,"qty":quantity,"net_proceeds":amount,"bar_at":ts.isoformat()})
+    if pos["qty"]>pos["qty_initial"]*1e-10:
+        paper_event(state,f'🟡 {strategy} {pos["market"][4:]} 1차 가상익절 (50%) {rr_price_text(price)}원')
+        return
+    pos["qty"]=0.0
+    pnl=pos["proceeds"]-pos["cost"]
+    record={"market":pos["market"],"entry_at":pos["entry_at"],"exit_bar_at":ts.isoformat(),
+            "entry":pos["entry"],"stop":pos["stop"],"target1":pos["target1"],"target2":pos["target2"],
+            "cost":pos["cost"],"proceeds":pos["proceeds"],"pnl":pnl,
+            "return_pct":100*pnl/pos["cost"],"exit_reason":reason,
+            "target1_hit":pos["target1_hit"],"fills":pos["fills"],"signal":pos["signal"]}
+    a["closed"].append(record)
+    del a["positions"][pos["market"]]
+    paper_event(state,f'{"🟢" if pnl>0 else "🔴"} {strategy} {pos["market"][4:]} 가상종료 {reason} | {record["return_pct"]:+.2f}% ({pnl:+,.0f}원)')
+
+
+def paper_walk(state,strategy,market,bars,cutoff):
+    a=state["accounts"][strategy]
+    if market not in a["positions"]:
+        return
+    pos=a["positions"][market]
+    if bars.empty:
+        # 오래된 시세를 신선한 가격으로 간주하지 않음. 커서는 유지.
+        pos["stale"]=True
+        return
+    for bar in bars.itertuples(index=False):
+        if market not in a["positions"]:
+            break
+        if bar.ts<pd.Timestamp(pos["cursor"]) or bar.ts>=cutoff:
+            continue
+        h,l,o,c=map(float,(bar.high_price,bar.low_price,bar.opening_price,bar.trade_price))
+        if not 0<l<=o<=h or not l<=c<=h:
+            pos["stale"]=True
+            return
+        pos["mark"]=c
+        pos["mark_at"]=(bar.ts+pd.Timedelta(minutes=1)).isoformat()
+        pos["cursor"]=(bar.ts+pd.Timedelta(minutes=1)).isoformat()
+        pos["stale"]=False
+        # 분봉 내 순서는 알 수 없으므로 목표가와 손절가 동시 터치 시 손절 우선.
+        # 갭 하락은 손절선보다 나쁜 시가를 반영.
+        if l<=pos["stop"]:
+            paper_sell(state,strategy,pos,pos["qty"],min(o,pos["stop"]),"손절",bar.ts)
+            continue
+        if not pos["target1_hit"] and h>=pos["target1"]:
+            pos["target1_hit"]=True
+            q=pos["qty"] if pos["target2"] is None else pos["qty_initial"]*0.5
+            paper_sell(state,strategy,pos,q,pos["target1"],"1차 목표",bar.ts)
+        if market in a["positions"] and pos["target1_hit"] and pos["target2"] is not None and h>=pos["target2"]:
+            paper_sell(state,strategy,pos,pos["qty"],pos["target2"],"2차 목표",bar.ts)
+        if market in a["positions"] and bar.ts+pd.Timedelta(minutes=1)>=pd.Timestamp(pos["entry_at"])+pd.Timedelta(days=PAPER_HOLD_DAYS):
+            paper_sell(state,strategy,pos,pos["qty"],c,"7일 만기",bar.ts)
+    if market in a["positions"]:
+        # 조회 범위가 완전하면 거래가 없어 생략된 분봉도 재조회할 필요 없음.
+        pos["cursor"]=cutoff.isoformat()
+        pos["stale"]=pd.Timestamp(pos["mark_at"])<cutoff-pd.Timedelta(minutes=2)
+
+
+def paper_stats(state):
+    out={}
+    for key,a in state["accounts"].items():
+        realized=sum(z["pnl"] for z in a["closed"])
+        closed=len(a["closed"])
+        wins=sum(z["pnl"]>0 for z in a["closed"])
+        losses=sum(z["pnl"]<0 for z in a["closed"])
+        gross_gain=sum(max(0,z["pnl"]) for z in a["closed"])
+        gross_loss=sum(max(0,-z["pnl"]) for z in a["closed"])
+        equity=a["cash"]+sum(p["qty"]*p["mark"]*RR_SELL for p in a["positions"].values())
+        stale=sum(bool(p.get("stale")) for p in a["positions"].values())
+        # 최신 마크가 누락된 경우 고점/낙폭을 갱신하지 않음.
+        if not stale:
+            a["peak"]=max(a["peak"],equity)
+            a["max_drawdown_pct"]=max(a["max_drawdown_pct"],100*(1-equity/a["peak"]))
+        out[key]={"strategy":PAPER_STRATEGIES[key],"equity":equity,"cash":a["cash"],
+                  "return_pct":100*(equity/PAPER_CAPITAL-1),"realized_pnl":realized,
+                  "closed_trades":closed,"wins":wins,"losses":losses,
+                  "flat":closed-wins-losses,"win_rate_pct":100*wins/closed if closed else None,
+                  "profit_factor":gross_gain/gross_loss if gross_loss else None,
+                  "max_drawdown_pct_sampled":a["max_drawdown_pct"],"open_positions":len(a["positions"]),
+                  "stale_positions":stale}
+    return out
+
+
+def paper_summary(now,state,stats):
+    lines=[f'🧪 V9 가상매매 | {now.strftime("%m/%d %H:%M")} KST',
+           "각 1천만원 / 실제 돈·주문 없음", "승률: 종료한 가상 거래 기준"]
+    for key,x in stats.items():
+        win="표본 없음" if x["win_rate_pct"] is None else f'{x["win_rate_pct"]:.1f}%'
+        lines.append(f'{key} {x["strategy"]} | {x["equity"]:,.0f}원 ({x["return_pct"]:+.2f}%)'
+                     f' | 승률 {win} ({x["wins"]}/{x["closed_trades"]}) | 보유 {x["open_positions"]} | MDD {x["max_drawdown_pct_sampled"]:.2f}%'
+                     +(f' | 시세 보류 {x["stale_positions"]}' if x["stale_positions"] else ""))
+    lines.append("비용·분봉 체결 가정; 실거래 성과와 다를 수 있음")
+    return "\n".join(lines)
+
+
+def paper_send(message):
+    token=os.getenv("TELEGRAM_BOT_TOKEN")
+    chat=os.getenv("TELEGRAM_PAPER_CHAT_ID")
+    if not token or not chat:
+        print("가상매매 전용 TELEGRAM_PAPER_CHAT_ID 미설정: 가상 기록만 저장")
+        return False
+    if chat==os.getenv("TELEGRAM_CHAT_ID"):
+        print("가상매매 채팅방 ID가 기존 알림과 같아 전송 생략")
+        return False
+    # 별도 수신자만. 기존 스캐너 방으로 우회 전송하지 않음.
+    try:
+        payload=urlencode({"chat_id":chat,"text":message,"disable_web_page_preview":"true"}).encode()
+        req=Request(f"https://api.telegram.org/bot{token}/sendMessage",data=payload,method="POST")
+        with urlopen(req,timeout=20) as r:
+            ok=bool(json.load(r).get("ok"))
+        print("가상매매 텔레그램 전송 성공" if ok else "가상매매 텔레그램 전송 실패")
+        return ok
+    except Exception:
+        print("가상매매 텔레그램 전송 실패: 그룹 ID/봇 초대 확인")
+        return False
+
+
+def paper_run(no_telegram=False):
+    now=datetime.now(TZ)
+    cutoff=pd.Timestamp(now).tz_convert("UTC").floor("min")
+    state=paper_load()
+    initial=json.dumps(state,ensure_ascii=False,sort_keys=True)
+    new_file=not PAPER_STATE.exists()
+    print("V9 가상 계좌 모니터링",now.isoformat(),flush=True)
+    # 먼저 기존 포지션의 진입 이후 확정 분봉을 chronological replay.
+    # 여러 계좌가 같은 종목을 보유하면 시세를 한 번만 조회.
+    earliest={}
+    for a in state["accounts"].values():
+        for market,p in a["positions"].items():
+            ts=pd.Timestamp(p["cursor"])
+            earliest[market]=min(earliest.get(market,ts),ts)
+    for market,start in earliest.items():
+        if start>=cutoff:
+            continue
+        try:
+            bars=paper_minute_bars(market,start,cutoff)
+            for strategy,a in state["accounts"].items():
+                if market in a["positions"]:
+                    paper_walk(state,strategy,market,bars,cutoff)
+        except Exception as e:
+            if isinstance(e,APIError) and "IP 차단" in str(e):
+                raise
+            print("가상 포지션 분봉 확인 보류:",market,type(e).__name__)
+            for a in state["accounts"].values():
+                if market in a["positions"]:
+                    a["positions"][market]["stale"]=True
+    # 신호 파일은 V9 스캐너가 전체 분석 후 발행. 다음 확정 1분봉 종가부터 가상 체결.
+    snapshot_path=Path("scan_latest.json")
+    if snapshot_path.exists():
+        snap=json.loads(snapshot_path.read_text(encoding="utf-8"))
+        published=snap.get("published_at")
+        if published and snap.get("version")=="V9" and snap.get("healthy") is True and published!=state.get("last_signal"):
+            published_ts=pd.Timestamp(published)
+            age=(cutoff-published_ts).total_seconds()/60
+            if age>PAPER_SIGNAL_AGE_MIN:
+                print("오래된 신호: 가상 신규 진입하지 않음")
+                state["last_signal"]=published
+            elif age>=1 and cutoff-pd.Timedelta(minutes=1)>=published_ts:
+                # 진입 시점이 신호 발행보다 뒤이며, 해당 1분봉 종가가 확정된 경우만.
+                day=snap["completed_day_end"]
+                candidate_map={s:paper_candidates(snap,s) for s in PAPER_STRATEGIES}
+                targets={r["market"] for rows in candidate_map.values() for r in rows}
+                marks={}
+                retry=False
+                if targets:
+                    try:
+                        active,warning=markets_and_warnings()
+                        active=set(active)
+                        for market in sorted(targets):
+                            if market not in active or warning.get(market):
+                                continue
+                            try:
+                                bars=paper_minute_bars(market,cutoff-pd.Timedelta(minutes=1),cutoff)
+                                if not bars.empty and bars.ts.iloc[-1]==cutoff-pd.Timedelta(minutes=1):
+                                    marks[market]=float(bars.trade_price.iloc[-1])
+                            except APIError as e:
+                                if "IP 차단" in str(e): raise
+                                retry=True
+                    except APIError as e:
+                        if "IP 차단" in str(e): raise
+                        retry=True
+                if not retry:
+                    for strategy,rows in candidate_map.items():
+                        a=state["accounts"][strategy]
+                        if a["day_key"]!=day:
+                            a["day_key"]=day
+                            a["entered_today"]=[]
+                        # 청산 데이터를 확인하지 못한 계좌는 신규 매매 보류.
+                        if any(p.get("stale") for p in a["positions"].values()):
+                            continue
+                        for r in rows:
+                            if r["market"] in marks:
+                                paper_open(state,strategy,r,marks[r["market"]],cutoff,published,day)
+                    state["last_signal"]=published
+                    print("최신 V9 신호 확인 완료: 중복 진입 방지")
+                else:
+                    print("진입 시세 일부 실패: 신규 진입 보류, 다음 실행 재시도")
+            else:
+                print("스캔 발행 후 완성된 1분봉 대기")
+        elif not published:
+            print("V9 발행 신호 대기")
+    stats=paper_stats(state)
+    summary=paper_summary(now,state,stats)
+    print(summary)
+    manual=os.getenv("GITHUB_EVENT_NAME","workflow_dispatch")!="schedule"
+    need_report=now.hour>=22 and state.get("last_report_day")!=str(now.date())
+    # 일별 장부: 늦은 시간 첫 점검 시 저장, 알림 성공 여부와 독립적.
+    daily=state.setdefault("daily_equity",[])
+    if now.hour>=22 and not any(x["date"]==str(now.date()) for x in daily[-2:]):
+        daily.append({"date":str(now.date()),"checked_at":now.isoformat(),"accounts":stats})
+        state["daily_equity"]=daily[-400:]
+    pending=state["pending_alerts"]
+    # 신규 체결/종료가 있거나 일일(22시 이후)/수동 보고 시만 발송.
+    if not no_telegram and (pending or need_report or manual or new_file):
+        display=pending[:15]
+        msg=("\n".join(display)+"\n\n" if display else "")+summary
+        if paper_send(msg):
+            state["pending_alerts"]=pending[len(display):]
+            if need_report:
+                state["last_report_day"]=str(now.date())
+    changed=new_file or json.dumps(state,ensure_ascii=False,sort_keys=True)!=initial
+    if changed:
+        atomic_json(PAPER_STATE,state)
+        atomic_json(PAPER_REPORT,{"generated_at":now.isoformat(),"virtual_only":True,
+                    "strategy_rules":PAPER_STRATEGIES,"initial_capital_each":PAPER_CAPITAL,
+                    "note":"A/PRO: 비용 포함 고정 3% 손절, 2R·3R 분할목표. RR2/RR3: 구조 손익비 재검증. 확정 1분 종가 가상진입, 편도 수수료 및 슬리피지 각각 0.05%, 양쪽 터치 시 손절 우선. 대기 후보 미진입. 미체결/체결 순서/실제 호가/시장 충격은 근사. MDD는 점검 시점 기준.",
+                    "accounts":stats,"daily_equity":state.get("daily_equity",[]),"positions":{k:a["positions"] for k,a in state["accounts"].items()}})
+        print("가상계좌 이력 저장 완료")
+    else:
+        print("가상계좌 변경 없음")
+
+
+def paper_self_test():
+    state=paper_new_state()
+    cut=pd.Timestamp("2026-12-30T03:00:00Z")
+    row={"market":"KRW-TEST","live_price":100,"liquid":True,"warning":False,"grade":"A","score":85}
+    assert paper_open(state,"A",row,100,cut,"signal1","day1")
+    assert not paper_open(state,"A",row,100,cut,"signal1","day1")
+    pos=state["accounts"]["A"]["positions"]["KRW-TEST"]
+    assert abs(state["accounts"]["A"]["cash"]-9_000_000)<1e-6
+    assert not state["accounts"]["PRO"]["positions"]
+    # 같은 봉에서 목표/손절 동시 터치 -> 손절 우선.
+    both=pd.DataFrame([dict(ts=cut,opening_price=100,high_price=120,low_price=90,trade_price=103)])
+    paper_walk(state,"A","KRW-TEST",both,cut+pd.Timedelta(minutes=1))
+    st=paper_stats(state)["A"]
+    assert st["closed_trades"]==1 and st["losses"]==1 and abs(st["realized_pnl"]+30000)<1e-6
+    assert not paper_open(state,"A",row,100,cut+pd.Timedelta(minutes=2),"signal2","day1")
+    # 부분익절 후 2차 도달 시 종료 수익률은 비용 포함 7.5%.
+    assert paper_open(state,"PRO",row,100,cut,"signal1","day1")
+    p=state["accounts"]["PRO"]["positions"]["KRW-TEST"]
+    bar=pd.DataFrame([dict(ts=cut,opening_price=100,high_price=p["target1"]+0.01,low_price=99,trade_price=p["target1"])])
+    paper_walk(state,"PRO","KRW-TEST",bar,cut+pd.Timedelta(minutes=1))
+    assert abs(p["qty"]-p["qty_initial"]/2)<1e-8
+    t=cut+pd.Timedelta(minutes=1)
+    bp=pd.DataFrame([dict(ts=t,opening_price=p["target1"],high_price=p["target2"]+0.01,low_price=100,trade_price=p["target2"])])
+    paper_walk(state,"PRO","KRW-TEST",bp,t+pd.Timedelta(minutes=1))
+    assert abs(paper_stats(state)["PRO"]["realized_pnl"]-75000)<1e-6
+    for r,expected in [(1.4,"나쁨"),(1.5,"보통"),(2,"좋음"),(3,"매우 좋음"),(4,"최우수")]:
+        assert rr_quality(r)==expected
+    # 실제 가상 체결가가 달라져 RR 기준 미달이면 RR 계좌 신규 진입 배제.
+    r={**row,"rr_ma5":96,"ma20":95,
+       "rr_strategy":{"status":"current","live_price":100,"support":97,
+                      "current":{"stop":96.9,"target1":110,"target2":120,"rr":3.0}}}
+    assert paper_bracket(r,"RR2",100) is not None
+    assert paper_bracket(r,"RR3",102) is None
+    assert paper_bracket(r,"RR2",104) is None
+    assert paper_stats(state)["RR2"]["win_rate_pct"] is None
+    assert "표본 없음" in paper_summary(datetime.now(TZ),state,paper_stats(state))
+    print("PAPER SELF-TEST PASS: 독립 계좌, 중복방지, 손절 우선, 분할익절, 비용, 승률")
 
 
 def rr_self_test():
@@ -1653,21 +2083,25 @@ def self_test():
     assert rep["market_count"]==1 and sum(v["signals_with_entry"] for v in rep["results"].values())>0
     assert isinstance(telegram_text(now,cutoff,market_context(df),[adv],first,"1/1"),str)
     rr_self_test()
+    paper_self_test()
     compact=compact_report(now,cutoff,market_context(df),[adv],first,"1/1",1,0)
-    assert "UPBIT V8.3" in compact and "손익비" in compact and "scan_latest.json" in compact
+    assert "UPBIT V9" in compact and "손익비" in compact and "scan_latest.json" in compact
     assert len(compact.splitlines())<=25 and len(compact)<3500
     print("COMPACT REPORT SELF-TEST PASS")
     print("SELF-TEST PASS: 일봉 경계, V7 보존, 지표, 장중 분리, 이력, 백테스트, 알림 문자열")
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V8.3")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V9")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
+    parser.add_argument("--paper",action="store_true",help="가상 계좌 모니터링 전용(실주문 없음)")
     parser.add_argument("--verbose",action="store_true",help="전체 상세 로그 출력(텔레그램은 요약 유지)")
     args=parser.parse_args()
     if args.self_test:
         self_test()
+    elif args.paper:
+        paper_run(args.no_telegram)
     else:
         run(args.backtest_days,args.no_telegram,args.verbose)
