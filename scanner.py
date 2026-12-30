@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V9 | 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V9.1 | 조회 전용, 주문 기능 없음
 import argparse
 import json
 import math
@@ -792,14 +792,14 @@ def rr_price_snapshot(ticker, now_utc, boundary):
     return {"price":p,"timestamp":trade_ts.isoformat()}, None
 
 
-def rr_plan(row, df4, ticker, checked_at, boundary):
+def rr_plan(row, df4, ticker, checked_at, boundary, gate=rr_daily_pass):
     """순손익비 1:2 이상이며 손절 참조 폭 1~5%인 현재/눌림목 관찰 계획."""
     result = {"status":"excluded", "reason":None, "current":None, "waiting":None}
     def reject(reason):
         result["reason"] = reason
         return result
-    if not rr_daily_pass(row):
-        return reject("확정 일봉 선별 미충족")
+    if not gate(row):
+        return reject("손익비 선별 미충족")
     if row.get("h4_up") is not True or df4 is None or len(df4) < 51:
         return reject("4시간봉 상승/데이터 조건 미충족")
     utc_now = pd.Timestamp(checked_at).tz_convert("UTC")
@@ -813,7 +813,8 @@ def rr_plan(row, df4, ticker, checked_at, boundary):
     p = snapshot["price"]
     result["live_price"] = p
     result["live_timestamp"] = snapshot["timestamp"]
-    ma_floor = max(row["rr_ma5"],row["ma20"])
+    ma_floor = max(row["rr_ma5"],row["ma20"],
+                   row.get("live_ma5",0),row.get("live_ma20",0))
     if p <= ma_floor:
         return reject("현재가 MA5/MA20 하회")
     if p / row["rr_ma5"] - 1 >= 0.08 or p / row["ma20"] - 1 >= 0.15:
@@ -1101,7 +1102,7 @@ def telegram_text(now,boundary,context,results,change,coverage):
                 + (" | 과열" if r["overheat"] else "") + (" | 주의" if r["warning"] else ""))
     def section(name,items):
         return [name,*([short(r) for r in items[:5]] or ["없음"])]
-    lines=["📡 UPBIT PRO SCANNER V9",now.strftime("%m/%d %H:%M KST"),
+    lines=["📡 UPBIT PRO SCANNER V9.1",now.strftime("%m/%d %H:%M KST"),
            f'확정 기준: {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} 마감',
            f'BTC {context[0]} | {coverage} | PRO 확인 {len(pros)}개',
            f'A등급 {len(a)}개 | 진입 조건 확인 {len(eligible)}개']
@@ -1150,7 +1151,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
     rr_pass=sum(rr_daily_pass(r) for r in order)
-    lines=[f'📡 UPBIT V9 | {now.strftime("%m/%d %H:%M")} KST',
+    lines=[f'📡 UPBIT V9.1 | {now.strftime("%m/%d %H:%M")} KST',
            f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
            f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
            f'A {len(a)} / B {len(b)} / C {c}']
@@ -1360,7 +1361,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V9")
+    print("UPBIT PRO SCANNER V9.1")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1522,7 +1523,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     if backtest_days:
         report_backtest(replay(frames,backtest_days,boundary))
     # 최신 전체 분석표: 확정 및 장중 지표를 구분된 키로 저장.
-    atomic_json("scan_latest.json",{"version":"V9","published_at":datetime.now(TZ).isoformat(),"healthy":healthy,"rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
+    atomic_json("scan_latest.json",{"version":"V9.1","published_at":datetime.now(TZ).isoformat(),"healthy":healthy,"rr_rules":{"min_ratio":RR_MIN,"risk_min_pct":RR_RISK_MIN*100,"risk_max_pct":RR_RISK_MAX*100,"fee_per_side":RR_FEE,"slippage_per_side":RR_SLIPPAGE},"rr_checked_at":rr_checked_at.isoformat(),"run_at":now.isoformat(),
                 "completed_day_end":boundary.isoformat(),"coverage":coverage,
                 "market_context":context[0],"history_change":change,"results":order})
     # 매 예약 실행에서 요약 전송, 같은 예약 slot 재실행만 생략. 수동 실행은 항상 전송.
@@ -1543,7 +1544,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV9 스캔 완료!")
+    print("\nV9.1 스캔 완료!")
 
 
 # ============================================================
@@ -1856,7 +1857,7 @@ def paper_run(no_telegram=False):
     if snapshot_path.exists():
         snap=json.loads(snapshot_path.read_text(encoding="utf-8"))
         published=snap.get("published_at")
-        if published and snap.get("version")=="V9" and snap.get("healthy") is True and published!=state.get("last_signal"):
+        if published and snap.get("version") in ("V9","V9.1") and snap.get("healthy") is True and published!=state.get("last_signal"):
             published_ts=pd.Timestamp(published)
             age=(cutoff-published_ts).total_seconds()/60
             if age>PAPER_SIGNAL_AGE_MIN:
@@ -2091,16 +2092,400 @@ def self_test():
     print("SELF-TEST PASS: 일봉 경계, V7 보존, 지표, 장중 분리, 이력, 백테스트, 알림 문자열")
 
 
+
+# ============================================================
+# V9.1 장중 경량 감시: 확정 일봉 캐시 + 실시간 ticker + 확정 4H
+# ============================================================
+WATCH_CACHE = Path("watch_daily_cache.json.gz")
+WATCH_STATE = Path("watch_state.json")
+WATCH_MIN_HOURS = 0.5
+WATCH_COOLDOWN = 30 * 60
+WATCH_COLUMNS = ["opening_price", "high_price", "low_price", "trade_price",
+                 "candle_acc_trade_volume", "candle_acc_trade_price"]
+
+
+def watch_cache_load(boundary, markets):
+    import gzip
+    if not WATCH_CACHE.exists():
+        return None
+    try:
+        with gzip.open(WATCH_CACHE, "rt", encoding="utf-8") as f:
+            obj = json.load(f)
+        if obj.get("schema") != 1 or obj.get("boundary") != boundary.isoformat():
+            return None
+        if not isinstance(obj.get("rows"), dict):
+            return None
+        if sum(m in obj["rows"] for m in markets) < 0.85 * len(markets):
+            return None
+        return obj["rows"]
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def watch_cache_build(boundary, markets):
+    import gzip
+    rows = {}
+    errors = 0
+    for i, market in enumerate(markets, 1):
+        try:
+            df = candles(market, boundary)
+            if len(df) >= MIN_CANDLES and df.ts.iloc[-1] == boundary - pd.Timedelta(days=1):
+                base = analyze(market, df)
+                if base is not None:
+                    rows[market] = {
+                        "grade": base["grade"],
+                        "avg_volume": finite(df.candle_acc_trade_volume.tail(20).mean(), 0),
+                        "avg_turnover": finite(df.candle_acc_trade_price.tail(20).mean(), 0),
+                        "ma5": float(df.trade_price.tail(5).mean()),
+                        "ma20":float(df.trade_price.tail(20).mean()),
+                        "resistances":[v for _,v in confirmed_pivots(df,window=3,lookback=90)],
+                        "bars":[[t.isoformat(), *vals] for t, *vals in df[["ts", *WATCH_COLUMNS]].itertuples(index=False,name=None)],
+                    }
+        except APIError as e:
+            if "IP 차단" in str(e):
+                raise
+            errors += 1
+        except Exception:
+            errors += 1
+        if i % 100 == 0 or i == len(markets):
+            print(f"일봉 캐시 준비 {i}/{len(markets)}",flush=True)
+    if len(rows) < 0.85 * len(markets) or errors > 0.05 * len(markets):
+        raise RuntimeError(f"일봉 캐시 데이터 부족: {len(rows)}/{len(markets)}, 오류 {errors}; 기존 상태 보존")
+    if day_boundary(datetime.now(TZ)) != boundary:
+        raise RuntimeError("일봉 마감 경계 변경: 다음 점검에 재시도")
+    tmp = WATCH_CACHE.with_name(WATCH_CACHE.name + ".tmp")
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=5) as f:
+        json.dump(clean_json({"schema":1,"boundary":boundary.isoformat(),"rows":rows}),
+                  f, ensure_ascii=False, allow_nan=False, separators=(",",":"))
+    os.replace(tmp, WATCH_CACHE)
+    return rows
+
+
+def watch_partial(market, cached, tick, now, boundary, warning):
+    """현재가/당일 누적 OHLCV로 미확정 일봉 구성. 확정 등급 파일에는 쓰지 않음."""
+    snapshot, _ = rr_price_snapshot(tick, pd.Timestamp(now).tz_convert("UTC"), boundary)
+    if snapshot is None:
+        return None
+    stamp = pd.to_datetime(tick["timestamp"],unit="ms",utc=True)
+    hours = (stamp - boundary).total_seconds()/3600
+    if hours < WATCH_MIN_HOURS:
+        return None
+    src = ("opening_price","high_price","low_price","trade_price","acc_trade_volume","acc_trade_price")
+    vals = [finite(tick.get(k)) for k in src]
+    if any(v is None for v in vals):
+        return None
+    o,h,l,p,v,turn = vals
+    if not (0 < l <= min(o,p) <= max(o,p) <= h and v >= 0 and turn >= 0):
+        return None
+    frame = pd.DataFrame(cached["bars"][-199:],columns=["ts",*WATCH_COLUMNS])
+    frame["ts"] = pd.to_datetime(frame.ts,utc=True)
+    frame[WATCH_COLUMNS] = frame[WATCH_COLUMNS].astype(float)
+    if len(frame)<MIN_CANDLES or frame.ts.iloc[-1] != boundary-pd.Timedelta(days=1):
+        return None
+    frame.loc[len(frame)] = [boundary,*vals]
+    row = analyze(market,frame)
+    if row is None:
+        return None
+    c,h,l,v = frame.trade_price,frame.high_price,frame.low_price,frame.candle_acc_trade_volume
+    cmf = ratio((((2*c-h-l)/(h-l).replace(0,math.nan)).fillna(0)*v).tail(20).sum(),
+                v.tail(20).sum())
+    rsi = finite(corrected_rsi(c).iloc[-1])
+    pace = finite(ratio(vals[-2], cached["avg_volume"]*hours/24),0)
+    row.update(confirmed_grade=cached["grade"], rsi_advanced=rsi, cmf=finite(cmf),
+               live_pace=pace, warning=bool(warning), live_price=p,
+               liquid=bool(cached["avg_turnover"]>=MIN_TURNOVER),
+               overheat=bool(rsi is None or rsi>=70 or row["extension"]>=8 or row["ma20_distance"]>=15),
+               live_ma5=float(c.tail(5).mean()), live_ma20=float(c.tail(20).mean()),
+               rr_ma5=cached["ma5"], ma20=cached["ma20"],
+               rr_daily_resistances=cached["resistances"])
+    return row
+
+
+def rr_live_pass(row):
+    """장중 독립 선별. 거래량은 24시간 균등 속도 가정(참고)으로 평가."""
+    rsi=finite(row.get("rsi_advanced"))
+    return bool(not row.get("warning") and row.get("liquid") and not row.get("overheat")
+                and rsi is not None and 45<=rsi<=65
+                and finite(row.get("live_pace"),0)>=1.5 and positive(row.get("cmf"))
+                and finite(row.get("macd"),-math.inf)>finite(row.get("signal"),math.inf)
+                and row["price"]>max(row["rr_ma5"],row["ma20"],row["live_ma5"],row["live_ma20"]))
+
+
+def watch_state_load():
+    if not WATCH_STATE.exists():
+        return {"schema":1,"markets":{}}
+    with WATCH_STATE.open(encoding="utf-8") as f:
+        state=json.load(f)
+    if state.get("schema")!=1 or not isinstance(state.get("markets"),dict):
+        raise ValueError("장중 알림 이력 이상: 기존 상태 보존")
+    return state
+
+
+def watch_tier(plan):
+    r=finite(plan.get("rr"),0) if plan else 0
+    return 4 if r>=4-1e-9 else 3 if r>=3-1e-9 else 2 if r>=2-1e-9 else 0
+
+
+def watch_transition(previous,row,strategy,now):
+    """신규 상태/등급 상승만 발송. 미확인 RR(None)은 이전 상태 유지."""
+    before = previous or {}
+    after = dict(before)
+    events = []
+    epoch = int(now.timestamp())
+    a = bool(row["grade"]=="A" and row["confirmed_grade"]!="A" and row["liquid"] and not row["warning"])
+    was_a = bool(before.get("a"))
+    if a and not was_a and epoch-before.get("last_a",0)>=WATCH_COOLDOWN:
+        events.append("a")
+        after["last_a"]=epoch
+    if a or "a" in before:
+        after["a"]=a
+    if strategy is not None:
+        status = strategy.get("status")
+        status = status if status in ("current","waiting") else "none"
+        plan = strategy.get(status)
+        tier = watch_tier(plan)
+        if not tier:
+            status="none"
+        old_status,old_tier=before.get("rr_status","none"),before.get("rr_tier",0)
+        # 기존 알림의 대기 가격 범위 안에서 새 현재가 계획이 확인된 경우에만 도달로 표기.
+        old_band=before.get("wait_band")
+        reached=bool(status=="current" and old_status=="waiting" and old_band
+                     and old_band[0]<=row["live_price"]<=old_band[1])
+        upgraded=status==old_status and tier>old_tier
+        changed=status!="none" and status!=old_status
+        # 2R→3R→4R 또는 대기→현재가 진입은 즉시. 같은 단계 재출현만 30분 제한.
+        last_key=f"last_{status}_{tier}"
+        signature_recent=epoch-before.get(last_key,0)<WATCH_COOLDOWN
+        if (changed or upgraded) and (not signature_recent or upgraded or reached):
+            events.append("arrival" if reached else ("upgrade" if upgraded else status))
+            after[last_key]=epoch
+            if status=="waiting":
+                after["wait_band"]=[plan["entry_min"],plan["entry_max"]]
+        if status!="waiting":
+            after.pop("wait_band",None)
+        if status!="none" or "rr_status" in before:
+            after["rr_status"],after["rr_tier"]=status,tier
+    return after,events
+
+
+def watch_event_text(row,strategy,events):
+    market=row["market"]
+    p=rr_price_text(row["live_price"])
+    lines=[]
+    if "a" in events:
+        lines.append(f"⭐ {market} | 신규 잠정 A {row['score']}점 (확정 {row['confirmed_grade']})")
+        lines.append(f"현재 {p}원 | RSI {fnum(row['rsi_advanced'])} | 거래량 속도 {fnum(row['live_pace'],1,'x')}"
+                     + (" | 추격 주의" if row["overheat"] else ""))
+    for e in events:
+        if e=="a":
+            continue
+        status=strategy["status"]; plan=strategy[status]
+        label={"arrival":"대기 진입가 도달·재검증 통과","upgrade":"손익비 등급 상승",
+               "current":"신규 현재가 손익비 조건","waiting":"신규 눌림목 대기"}[e]
+        entry=rr_price_text(plan["entry"]) if status=="current" else f"{rr_price_text(plan['entry_min'])}~{rr_price_text(plan['entry_max'])}"
+        lines += [f"🎯 {market} | {label} | {rr_quality(plan['rr'])}",
+                  f"현재 {p}원 | {'진입 참고' if status=='current' else '대기 진입'} {entry}원",
+                  f"손절 {rr_price_text(plan['stop'])}원 (-{plan['risk_pct']:.2f}%) | 목표 {rr_price_text(plan['target1'])}원 (+{plan['reward_pct']:.2f}%)",
+                  f"순손익비 1:{plan['rr']:.2f}"+(" (대기 상단 기준)" if status=="waiting" else "")]
+    return "\n".join(lines)
+
+
+def watch_run(no_telegram=False):
+    now=datetime.now(TZ)
+    boundary=day_boundary(now)
+    print("UPBIT V9.1 장중 감시",now.isoformat(),flush=True)
+    state=watch_state_load()
+    # 최초 30분은 당일 거래량 속도 왜곡 방지. 경계 갱신은 30분 뒤 첫 점검에서 수행.
+    if (pd.Timestamp(now).tz_convert("UTC")-boundary).total_seconds()/3600 < WATCH_MIN_HOURS:
+        print("일봉 마감 직후 30분: 장중 신호 판정 대기")
+        return
+    markets,warnings=markets_and_warnings()
+    if not markets:
+        raise APIError("KRW 마켓 없음")
+    cache=watch_cache_load(boundary,markets)
+    if cache is None:
+        print("확정 일봉 캐시 초기화(하루 1회, 또는 캐시 유실 시)",flush=True)
+        cache=watch_cache_build(boundary,markets)
+    # 캐시 생성 후 새 ticker를 조회하여 오래된 현재가 사용 방지.
+    ticks=ticker_map(markets)
+    checked=datetime.now(TZ)
+    if day_boundary(checked)!=boundary or len(ticks)<0.85*len(markets):
+        raise RuntimeError("스냅샷 누락/일봉 경계 변경: 기존 알림 상태 보존")
+    rows={}
+    skipped=0
+    for market in markets:
+        if market not in cache:
+            continue
+        try:
+            row=watch_partial(market,cache[market],ticks.get(market),checked,boundary,warnings.get(market,False))
+            if row is not None:
+                rows[market]=row
+        except Exception as e:
+            skipped+=1
+            print("장중 분석 제외:",market,type(e).__name__)
+    eligible=[m for m,r in rows.items() if rr_live_pass(r)]
+    print(f"장중 분석 {len(rows)}/{len(markets)} | RR 장중 선별 {len(eligible)} | 계산 오류 {skipped}",flush=True)
+    if skipped>0.05*len(markets):
+        raise RuntimeError("장중 분석 데이터 부족: 알림 보류")
+    # 통과 종목만 4H 캔들 조회; 4H 미확인/조회 실패 종목은 이전 RR 상태 보존.
+    frames4={}
+    for market in eligible:
+        try:
+            up,df4=timeframe(market,datetime.now(TZ),240)
+            if up is not None and df4 is not None:
+                frames4[market]=(up,df4)
+        except APIError as e:
+            if "IP 차단" in str(e):
+                raise
+            print("4H 조회 실패:",market)
+        except Exception:
+            print("4H 계산 실패:",market)
+    rr_ticks={}
+    if eligible:
+        try:
+            rr_ticks=ticker_map(eligible)
+        except APIError as e:
+            if "IP 차단" in str(e):
+                raise
+            print("RR 최신가 조회 실패: 기존 RR 상태 보존")
+    final_now=datetime.now(TZ)
+    if day_boundary(final_now)!=boundary:
+        print("일봉 경계 통과: 알림 보류")
+        return
+    old=state["markets"]
+    next_states={}
+    notices=[]
+    for market,row in rows.items():
+        strategy={"status":"excluded"} if market not in eligible else None
+        if market in frames4 and market in rr_ticks:
+            up,df4=frames4[market]
+            # 상세 조회 동안 시세가 바뀌었을 수 있어 잠정 지표 또한 다시 계산.
+            try:
+                latest=watch_partial(market,cache[market],rr_ticks[market],final_now,boundary,warnings.get(market,False))
+                if latest is not None:
+                    row=latest
+                    row["h4_up"]=up
+                    if not rr_live_pass(row):
+                        strategy={"status":"excluded"}
+                    elif df4.ts.iloc[-1]==pd.Timestamp(final_now).tz_convert("UTC").floor("240min")-pd.Timedelta(hours=4):
+                        strategy=rr_plan(row,df4,rr_ticks[market],final_now,boundary,gate=rr_live_pass)
+                        # 시간 간격이 끊긴 구조 데이터는 조건 해제가 아니라 미확인.
+                        if strategy.get("reason")=="최근 4시간봉 시간 간격 누락":
+                            strategy=None
+            except Exception as e:
+                print("RR 실시간 재검증 실패:",market,type(e).__name__)
+                strategy=None
+        after,events=watch_transition(old.get(market),row,strategy,final_now)
+        if events:
+            notices.append((market,after,watch_event_text(row,strategy,events)))
+        elif after!=old.get(market,{}):
+            next_states[market]=after
+    # 조건 해제 등 조용한 변경부터 저장; 전송 실패 신규 알림은 이전 상태로 남겨 재시도.
+    if no_telegram:
+        for _,_,body in notices:
+            print(body)
+        print(f"테스트 모드: 신규 {len(notices)}종목, Telegram 및 상태 저장 생략")
+        return
+    dirty=False
+    for market,after in next_states.items():
+        old[market]=after
+        dirty=True
+    # 상장 종료 마켓은 제거하되 일시적인 누락 시장 전체 결과는 위에서 거름.
+    if len(markets)>=0.85*max(1,len(cache)):
+        for market in list(old):
+            if market not in markets:
+                del old[market]
+                dirty=True
+    header=f"⚡ UPBIT V9.1 장중 알림 | {final_now.strftime('%m/%d %H:%M')} KST"
+    footer="미확정 장중 신호 · 순손익비 비용 가정 포함 · 실제 주문 없음"
+    batch=[]
+    length=len(header)+len(footer)+4
+    def deliver(items):
+        if not items:
+            return True
+        msg=header+"\n\n"+"\n\n".join(x[2] for x in items)+"\n\n"+footer
+        print(msg)
+        if send_telegram(msg):
+            for m,new,_ in items:
+                old[m]=new
+            atomic_json(WATCH_STATE,state)
+            return True
+        return False
+    failures=0
+    for item in notices:
+        if batch and length+len(item[2])+2>3000:
+            if not deliver(batch):
+                failures+=1
+            batch=[]
+            length=len(header)+len(footer)+4
+        batch.append(item)
+        length+=len(item[2])+2
+    if batch and not deliver(batch):
+        failures+=1
+    if dirty or not WATCH_STATE.exists():
+        atomic_json(WATCH_STATE,state)
+    print(f"신규 알림 {len(notices)}종목 | 전송 실패 묶음 {failures} | 미변경 종목 반복 발송 없음",flush=True)
+    if failures:
+        raise RuntimeError("일부 텔레그램 전송 실패: 해당 신호 다음 실행에서 재시도")
+
+
+def watch_self_test():
+    import numpy as np
+    now=datetime(2026,12,30,12,0,tzinfo=TZ)
+    row={"market":"KRW-TEST","grade":"A","confirmed_grade":"B","score":82,"liquid":True,
+         "warning":False,"live_price":100,"rsi_advanced":56,"live_pace":2,"overheat":False}
+    plan={"entry":100,"stop":97,"target1":110,"risk_pct":3.2,"reward_pct":9.8,"rr":3.06}
+    cur={"status":"current","current":plan}
+    state,events=watch_transition({},row,cur,now)
+    assert events==["a","current"]
+    assert "손절 97원" in watch_event_text(row,cur,events)
+    assert watch_transition(state,row,cur,now+timedelta(minutes=5))[1]==[]
+    better={"status":"current","current":{**plan,"rr":4.1}}
+    new,events=watch_transition(state,row,better,now+timedelta(minutes=5))
+    assert events==["upgrade"]
+    unchanged,events=watch_transition(new,row,None,now+timedelta(minutes=10))
+    assert unchanged["rr_tier"]==4 and not events
+    waiting={"status":"waiting","waiting":{**plan,"rr":2.4,"entry_min":99,"entry_max":101}}
+    s,events=watch_transition({},row,waiting,now)
+    assert "waiting" in events
+    assert watch_transition(s,row,cur,now+timedelta(minutes=5))[1]==["arrival"]
+    a_off={**row,"grade":"B"}
+    s,_=watch_transition(state,a_off,{"status":"excluded"},now+timedelta(minutes=5))
+    assert watch_transition(s,row,cur,now+timedelta(minutes=10))[1]==[]
+    assert watch_transition(s,row,cur,now+timedelta(minutes=35))[1]==["a","current"]
+    assert watch_transition({}, {**row,"confirmed_grade":"A"}, None,now)[1]==[]
+    assert watch_transition({}, {**row,"warning":True}, None,now)[1]==[]
+    # 장중 거래량/RSI/MA 및 확정 일봉 경계, 오래된 체결 거부.
+    bd=day_boundary(now)
+    c=np.linspace(90,100,100)
+    bars=[[t.isoformat(),float(p),float(p*1.01),float(p*.99),float(p),1_000_000,float(p*1_000_000)]
+          for t,p in zip(pd.date_range(end=bd-pd.Timedelta(days=1),periods=100,freq="D"),c)]
+    cached={"grade":"B","avg_volume":1_000_000,"avg_turnover":150_000_000,
+            "ma5":99,"ma20":98,"resistances":[110],"bars":bars}
+    ms=int(now.timestamp()*1000)
+    tick={"timestamp":ms,"trade_timestamp":ms,"opening_price":100,"high_price":102,
+          "low_price":99,"trade_price":101,"acc_trade_volume":250000,"acc_trade_price":25000000}
+    result=watch_partial("KRW-TEST",cached,tick,now,bd,False)
+    assert result and abs(result["live_pace"]-2)<1e-8 and result["confirmed_grade"]=="B"
+    assert watch_partial("KRW-TEST",cached,{**tick,"trade_timestamp":ms-700000},now,bd,False) is None
+    print("WATCH SELF-TEST PASS: 장중 분리/손익비 상승/대기 가격 도달/중복 방지/오래된 데이터")
+
+
+
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V9")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V9.1")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
+    parser.add_argument("--watch",action="store_true",help="장중 5분 감시와 신규 알림")
     parser.add_argument("--paper",action="store_true",help="가상 계좌 모니터링 전용(실주문 없음)")
     parser.add_argument("--verbose",action="store_true",help="전체 상세 로그 출력(텔레그램은 요약 유지)")
     args=parser.parse_args()
     if args.self_test:
         self_test()
+        watch_self_test()
+    elif args.watch:
+        watch_run(args.no_telegram)
     elif args.paper:
         paper_run(args.no_telegram)
     else:
