@@ -1,6 +1,6 @@
 {
   "version": "V9.4.1",
-  "generated_at": "2026-12-31T09:59:00.343044+09:00",
+  "generated_at": "2026-12-31T10:08:12.355445+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -115,9 +115,9 @@
     },
     "radar": {
       "strategy": "급등 레이더",
-      "equity": 9998001.998500999,
+      "equity": 10007883.206406951,
       "cash": 9000000,
-      "return_pct": -0.019980014990006456,
+      "return_pct": 0.07883206406951171,
       "realized_pnl": 0,
       "closed_trades": 0,
       "wins": 0,
@@ -153,12 +153,13 @@
         "cost": 1000000,
         "proceeds": 0.0,
         "entry_at": "2026-12-31T00:59:00+00:00",
-        "cursor": "2026-12-31T00:59:00+00:00",
-        "mark": 202.0,
-        "mark_at": "2026-12-31T00:59:00+00:00",
+        "cursor": "2026-12-31T01:08:00+00:00",
+        "mark": 204.0,
+        "mark_at": "2026-12-31T01:08:00+00:00",
         "target1_hit": false,
         "signal": "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
-        "fills": []
+        "fills": [],
+        "stale": false
       }
     }
   }
