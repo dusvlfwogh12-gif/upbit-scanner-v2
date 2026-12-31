@@ -1,50 +1,6 @@
 {
   "schema": 1,
-  "pending": [
-    {
-      "id": "short4h:KRW-T:2026-12-31T08:30:00+00:00",
-      "kind": "short4h",
-      "signal_at": "2026-12-31T17:43:36.911844+09:00",
-      "row": {
-        "market": "KRW-T",
-        "live_price": 4.74,
-        "liquid": true,
-        "warning": false,
-        "rr_strategy": {
-          "status": "current",
-          "pattern": {
-            "kind": "breakout",
-            "name": "1H 전고점 돌파/재돌파",
-            "level": 4.66,
-            "rank": 3,
-            "rvol": 6.445948582144861,
-            "vwap": 4.587619721776054,
-            "trend": "상승",
-            "ema20": 4.528366927635141,
-            "ema50": 4.523755449307176,
-            "slope_pct": 0.87088678045113,
-            "trend_score": 3,
-            "confirmed_at": "2026-12-31T08:30:00+00:00",
-            "type": "short4h",
-            "confirmed": true,
-            "floor": 4.66,
-            "max_price": 4.8049599999999995
-          },
-          "live_price": 4.74,
-          "support": 4.61,
-          "current": {
-            "entry": 4.74,
-            "stop": 4.605997624051362,
-            "target1": 5.12799881202568,
-            "target2": null,
-            "rr": 2.637845218747714,
-            "risk_pct": 3.0212060359891315,
-            "reward_pct": 7.96947389688567
-          }
-        }
-      }
-    }
-  ],
+  "pending": [],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
