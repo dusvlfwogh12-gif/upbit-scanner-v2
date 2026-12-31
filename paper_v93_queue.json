@@ -2,6 +2,7 @@
   "schema": 1,
   "pending": [],
   "seen": [
-    "radar:KRW-ONDO:2026-12-31T00:55:00+00:00"
+    "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
+    "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00"
   ]
 }

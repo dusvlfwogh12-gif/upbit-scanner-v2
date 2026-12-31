@@ -83,16 +83,49 @@
       ],
       "peak": 10007883.206406951,
       "max_drawdown_pct": 0.2115733817493859
+    },
+    "short4h": {
+      "cash": 9000000,
+      "positions": {
+        "KRW-ZKC": {
+          "market": "KRW-ZKC",
+          "entry": 25.2,
+          "stop": 24.364534740140105,
+          "target1": 29.382267370070053,
+          "target2": null,
+          "qty": 39642.88688493303,
+          "qty_initial": 39642.88688493303,
+          "cost": 1000000,
+          "proceeds": 0.0,
+          "entry_at": "2026-12-31T06:47:00+00:00",
+          "cursor": "2026-12-31T06:47:00+00:00",
+          "mark": 25.2,
+          "mark_at": "2026-12-31T06:47:00+00:00",
+          "target1_hit": false,
+          "signal": "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
+          "fills": []
+        }
+      },
+      "closed": [],
+      "day_key": "2026-12-31",
+      "entered_today": [
+        "KRW-ZKC"
+      ],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.019980014990006456,
+      "started_at": "2026-12-31T15:47:15.333893+09:00"
     }
   },
   "last_signal": null,
   "last_report_day": null,
   "pending_alerts": [
     "🟢 급등 레이더 ONDO 가상진입 202원 | 손절 199.7143 | 목표 207.7846 | 1:2.00",
-    "🔴 급등 레이더 ONDO 가상종료 손절 | -1.33% (-13,291원)"
+    "🔴 급등 레이더 ONDO 가상종료 손절 | -1.33% (-13,291원)",
+    "🟢 4H 단기 스윙 ZKC 가상진입 25.2원 | 손절 24.3645 | 목표 29.3823 | 1:4.66"
   ],
   "daily_equity": [],
   "processed": [
-    "radar:KRW-ONDO:2026-12-31T00:55:00+00:00"
+    "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
+    "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00"
   ]
 }
