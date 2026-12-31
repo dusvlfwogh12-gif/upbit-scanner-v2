@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V10 | 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V10.1 | S등급 우선 알림, 조회 전용, 주문 기능 없음
 import argparse
 import json
 import math
@@ -1461,7 +1461,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
     rr_pass=sum(pattern_pre(r) for r in order)
-    lines=[f'📡 UPBIT V10 | {now.strftime("%m/%d %H:%M")} KST',
+    lines=[f'📡 UPBIT V10.1 | {now.strftime("%m/%d %H:%M")} KST',
            f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
            f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
            f'A {len(a)} / B {len(b)} / C {c}']
@@ -1700,7 +1700,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V10")
+    print("UPBIT PRO SCANNER V10.1")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1912,7 +1912,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV10 스캔 완료!")
+    print("\nV10.1 스캔 완료!")
 
 
 # ============================================================
@@ -4009,7 +4009,7 @@ S10_PAPER_AGE_MIN=20
 S10_PAPER_HOLD_HOURS=24
 S10_STAGE_BUDGET=100  # 기존 감시와 같은 workflow에서 추가 조회를 제한
 S10_DETAIL_LIMIT=45
-S10_ALERT_LIMIT=5
+S10_ALERT_LIMIT=5  # A 일반 알림만 제한. 신규 S는 전부 개별 발송.
 S10_COOLDOWN=90*60
 S10_SLOTS={240:60,60:40,15:40}
 
@@ -4167,9 +4167,9 @@ def s10_line(r):
 
 
 def s10_summary(report,limit=3):
-    if not report: return "🎯 V10 4H 단기 스윙: 조회 보류"
+    if not report: return "🎯 V10.1 4H 단기 스윙: 조회 보류"
     counts=report["counts"]
-    lines=[f'🎯 V10 4H 단기 스윙 | 유동성·최신시세 {report["eligible"]}/{report["markets_total"]} | 4H 검사 {report["checked4"]}/{report["eligible"]} (유효 {report["valid4"]}) | 1H 검사 {report["checked1"]}/{report["trend_pass"]} | 패턴 {report["patterns"]} | 15m 평가 {report["detailed"]}',
+    lines=[f'🎯 V10.1 4H 단기 스윙 | 유동성·최신시세 {report["eligible"]}/{report["markets_total"]} | 4H 검사 {report["checked4"]}/{report["eligible"]} (유효 {report["valid4"]}) | 1H 검사 {report["checked1"]}/{report["trend_pass"]} | 패턴 {report["patterns"]} | 15m 평가 {report["detailed"]}',
            f'S {counts["S"]} / A {counts["A"]} / B {counts["B"]} / 대기 {counts["waiting"]} / 관찰 {counts["forming"]}']
     if report.get("rows"):
         lines.extend(s10_line(r) for r in report["rows"][:limit])
@@ -4180,11 +4180,64 @@ def s10_summary(report,limit=3):
 
 
 def s10_should_alert(previous,r,now):
-    stamp=r["pattern"]["confirmed_at"]; label=r.get("grade") or r["status"]
-    order={"forming":0,"대기":1,"B":2,"A":3,"S":4}
-    if r["status"]=="forming": return False
-    if previous.get("stamp")==stamp and previous.get("label")==label: return False
-    return order.get(label,0)>order.get(previous.get("label"),0) or int(now.timestamp())-previous.get("sent",0)>=S10_COOLDOWN
+    """S: 새 확정 15m 봉마다 한 번. A: 신규/상승 또는 새 봉 + 기존 90분 제한."""
+    stamp=r["pattern"]["confirmed_at"]
+    label=r.get("grade")
+    if r["status"]!="current" or not r["pattern"].get("confirmed") or label not in ("S","A"):
+        return False
+    # 기존 V10의 stamp/label 이력도 그대로 인식. A가 도중에 발송되어도 S 이력은 유지.
+    last_s=previous.get("s_stamp") or (previous.get("stamp") if previous.get("label")=="S" else None)
+    if label=="S":
+        return stamp!=last_s
+    if stamp==last_s or (previous.get("stamp")==stamp and previous.get("label")=="A"):
+        return False
+    return previous.get("label") not in ("A","S") or int(now.timestamp())-previous.get("sent",0)>=S10_COOLDOWN
+
+
+def s10_mark_alert(previous,r,now):
+    stamp=r["pattern"]["confirmed_at"]; label=r["grade"]
+    saved=dict(previous)
+    if previous.get("label")=="S" and not saved.get("s_stamp"):
+        saved["s_stamp"]=previous.get("stamp")
+    if label=="S":
+        saved["s_stamp"]=stamp
+    saved.update(stamp=stamp,label=label,sent=int(now.timestamp()))
+    return saved
+
+
+def s10_priority_alerts(rows,alerts,now,checkpoint,notify=True):
+    """S는 전체 보고/감시 모두 최우선 개별 발송, A는 감시에서만 일반 발송.
+    동일 봉 중복 차단. 실패한 전송은 발송 이력을 남기지 않아 다음 검사에서 재검증.
+    B/대기/관찰은 종합 보고와 가상검증에 남기되 별도 메시지 발송 생략.
+    """
+    s_rows=[r for r in rows if r.get("grade")=="S" and s10_should_alert(alerts.get(r["market"],{}),r,now)]
+    s_rows.sort(key=lambda r:r["plan"]["rr"],reverse=True)
+    sent_s=sent_a=failed=0
+    for r in s_rows:
+        msg=(f'💎 V10.1 S등급 포착 | 4H 단기 스윙 | {now.strftime("%m/%d %H:%M")} KST\n'
+             f'확정 15분봉: {pd.Timestamp(r["pattern"]["confirmed_at"]).tz_convert(TZ).strftime("%H:%M")} KST\n\n'
+             +s10_line(r)+"\n순손익비 3R 이상 · 순손절폭 1~5% · 조회 시점 기준")
+        if send_telegram(msg):
+            alerts[r["market"]]=s10_mark_alert(alerts.get(r["market"],{}),r,now)
+            sent_s+=1
+            checkpoint()
+        else:
+            failed+=1
+    if notify:
+        a_rows=[r for r in rows if r.get("grade")=="A" and s10_should_alert(alerts.get(r["market"],{}),r,now)][:S10_ALERT_LIMIT]
+        if a_rows:
+            msg=f'⚡ V10.1 4H 단기 스윙 | A등급 | {now.strftime("%m/%d %H:%M")} KST\n\n'+"\n\n".join(s10_line(r) for r in a_rows)
+            if send_telegram(msg):
+                for r in a_rows:
+                    alerts[r["market"]]=s10_mark_alert(alerts.get(r["market"],{}),r,now)
+                sent_a=len(a_rows)
+                checkpoint()
+            else:
+                failed+=len(a_rows)
+    print(f"V10.1 단기 스윙 알림 | 신규 S {sent_s} / A {sent_a} | 전송 실패 {failed} | 중복 및 B/대기 알림 생략",flush=True)
+    if failed:
+        print("실패 신호는 다음 검사에서 조건이 유지될 때 재시도",flush=True)
+    return sent_s,sent_a,failed
 
 
 def s10_run(no_telegram=False,shared=None,markets_info=None,daily_rows=None,notify=True):
@@ -4283,6 +4336,12 @@ def s10_run(no_telegram=False,shared=None,markets_info=None,daily_rows=None,noti
     report={"checked_at":finish.isoformat(),"markets_total":len(markets),"eligible":len(eligible),"checked4":examined,"valid4":valid4,"trend_pass":len(trend_candidates),"checked1":checked1,"patterns":len(patterns),"detailed":detailed,"counts":counts,"reasons":diag,"rows":rows}
     print(s10_summary(report),flush=True)
     if not no_telegram:
+        # 기존 이력/커서는 유지. S 성공 건마다 체크포인트를 먼저 저장한다.
+        def checkpoint():
+            state["swing10"]={**saved,"cursor":cursor,"cursor1":cursor1,"cursor15":cursor15,
+                              "alerts":{m:a for m,a in alerts.items() if m in markets},"last_scan":report}
+            atomic_json(WATCH_STATE,state)
+        s10_priority_alerts(rows,alerts,finish,checkpoint,notify)
         paper=[]
         for r in rows:
             if r["status"] not in ("current","watch") or not r["pattern"].get("confirmed"): continue
@@ -4290,14 +4349,7 @@ def s10_run(no_telegram=False,shared=None,markets_info=None,daily_rows=None,noti
             paper.append({"market":r["market"],"rr_strategy":{"strategy_plans":{"short4h":st}}})
         try: paper_v93_enqueue(paper,finish)
         except Exception as e: print("V10 단기 스윙 가상신호 저장 보류:",type(e).__name__)
-        pending=[r for r in rows if s10_should_alert(alerts.get(r["market"],{}),r,finish)][:S10_ALERT_LIMIT]
-        if pending and notify:
-            msg=f'⚡ V10 4H 단기 스윙 | {finish.strftime("%m/%d %H:%M")} KST\n\n'+"\n\n".join(s10_line(r) for r in pending)
-            if send_telegram(msg):
-                for r in pending: alerts[r["market"]]={"stamp":r["pattern"]["confirmed_at"],"label":r.get("grade") or r["status"],"sent":int(finish.timestamp())}
-        elif notify: print("V10 단기 스윙: 신규 알림 없음",flush=True)
-        state["swing10"]={"cursor":cursor,"cursor1":cursor1,"cursor15":cursor15,"alerts":{m:a for m,a in alerts.items() if m in markets},"last_scan":report}
-        atomic_json(WATCH_STATE,state)
+        checkpoint()
     return report
 
 
@@ -4339,9 +4391,39 @@ def s10_self_test():
     tick={"trade_price":101.,"timestamp":t,"trade_timestamp":t,"acc_trade_price_24h":300_000_000.}
     assert s10_ticker(tick,now)==101. and s10_ticker({**tick,"trade_timestamp":t-121000},now) is None
     assert s10_ticker({**tick,"acc_trade_price_24h":1000},now) is None
-    assert s10_should_alert({},r,now)
+    assert r["grade"] in ("S","A") and s10_should_alert({},r,now)
     assert not s10_should_alert({"stamp":r["pattern"]["confirmed_at"],"label":r["grade"],"sent":int(now.timestamp())},r,now)
-    # Workflow-like roundtrip without network; validate six-account migration and independent queue/duplicate control.
+    # V10.1: tests on simulated confirmed signals (not fabricated live market data).
+    s_sig={**r,"market":"KRW-S","status":"current","grade":"S"}
+    a_sig={**r,"market":"KRW-A","status":"current","grade":"A"}
+    b_sig={**b,"market":"KRW-B"}; w_sig={**wait,"market":"KRW-W"}
+    old_s={"stamp":s_sig["pattern"]["confirmed_at"],"label":"S","sent":int(now.timestamp())}
+    assert not s10_should_alert(old_s,s_sig,now)
+    next_s={**s_sig,"pattern":{**s_sig["pattern"],"confirmed_at":(pd.Timestamp(s_sig["pattern"]["confirmed_at"])+pd.Timedelta(minutes=15)).isoformat()}}
+    assert s10_should_alert(old_s,next_s,now+timedelta(minutes=15)) # no 90-minute S restriction
+    assert not s10_should_alert({},b_sig,now) and not s10_should_alert({},w_sig,now)
+    assert not s10_should_alert(old_s,{**s_sig,"grade":"A"},now)
+    assert not s10_should_alert({}, {**s_sig,"pattern":{**s_sig["pattern"],"confirmed":False}},now)
+    a_saved=s10_mark_alert({},a_sig,now)
+    assert not s10_should_alert(a_saved,a_sig,now+timedelta(minutes=90))
+    assert s10_should_alert(a_saved,{**a_sig,"grade":"S"},now)
+    assert not s10_should_alert(a_saved,{**a_sig,"pattern":next_s["pattern"]},now+timedelta(minutes=15))
+    sent_priority=[]; checkpoints=[]; history={}
+    many_s=[{**s_sig,"market":f"KRW-S{i}"} for i in range(7)]
+    with patch.dict(globals(),{"send_telegram":lambda msg:sent_priority.append(msg) or True}):
+        assert s10_priority_alerts([a_sig,b_sig,w_sig,*many_s],history,now,lambda:checkpoints.append(1))==(7,1,0)
+        assert len(sent_priority)==8 and all("S등급 포착" in x for x in sent_priority[:7]) and "A등급" in sent_priority[-1]
+        assert len(checkpoints)==8
+        assert s10_priority_alerts([a_sig,b_sig,w_sig,*many_s],history,now,lambda:None)==(0,0,0)
+        assert s10_priority_alerts([s_sig,a_sig],{},now,lambda:None,notify=False)==(1,0,0)
+    failed_history={}
+    with patch.dict(globals(),{"send_telegram":lambda msg:False}):
+        assert s10_priority_alerts([s_sig],failed_history,now,lambda:None)==(0,0,1)
+        assert failed_history=={}
+    with patch.dict(globals(),{"send_telegram":lambda msg:True}):
+        assert s10_priority_alerts([s_sig],failed_history,now,lambda:None)==(1,0,0)
+    print("V10.1 S PRIORITY ALERT SELF-TEST PASS: S 별도 최우선, 5개 제한 제외, 신규 15m, 중복 차단, 실패 재검증, B/대기 제외")
+    # Workflow-like roundtrip without network; validate account migration and independent queue/duplicate control.
     with tempfile.TemporaryDirectory() as tmp:
         w=Path(tmp)/"watch_state.json"; statefile=Path(tmp)/"paper_v93_state.json"; queue=Path(tmp)/"paper_v93_queue.json"
         initial=paper_v93_new_state(); initial["accounts"].pop("short4h"); initial["accounts"]["radar"]["cash"]=9_999_777.
@@ -4372,7 +4454,7 @@ def s10_self_test():
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.1")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
