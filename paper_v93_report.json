@@ -1,6 +1,6 @@
 {
   "version": "V10",
-  "generated_at": "2026-12-31T16:01:51.784640+09:00",
+  "generated_at": "2026-12-31T16:18:29.171283+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -143,9 +143,9 @@
     "short4h": {
       "strategy": "4H 단기 스윙",
       "started_at": "2026-12-31T15:47:15.333893+09:00",
-      "equity": 9990081.347719245,
+      "equity": 10013843.300064508,
       "cash": 9000000,
-      "return_pct": -0.09918652280754836,
+      "return_pct": 0.13843300064508846,
       "realized_pnl": 0,
       "closed_trades": 0,
       "wins": 0,
@@ -182,9 +182,9 @@
         "cost": 1000000,
         "proceeds": 0.0,
         "entry_at": "2026-12-31T06:47:00+00:00",
-        "cursor": "2026-12-31T07:01:00+00:00",
-        "mark": 25.0,
-        "mark_at": "2026-12-31T07:01:00+00:00",
+        "cursor": "2026-12-31T07:18:00+00:00",
+        "mark": 25.6,
+        "mark_at": "2026-12-31T07:18:00+00:00",
         "target1_hit": false,
         "signal": "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
         "fills": [],
