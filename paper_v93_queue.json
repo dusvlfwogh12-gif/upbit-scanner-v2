@@ -1,11 +1,56 @@
 {
   "schema": 1,
-  "pending": [],
+  "pending": [
+    {
+      "id": "short4h:KRW-CHIP:2026-12-31T21:45:00+00:00",
+      "kind": "short4h",
+      "signal_at": "2027-01-01T06:59:58.271895+09:00",
+      "row": {
+        "market": "KRW-CHIP",
+        "live_price": 29.8,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "kind": "breakout",
+            "name": "1H 전고점 돌파/재돌파",
+            "level": 29.5,
+            "rank": 2,
+            "rvol": 0.19462837039062802,
+            "vwap": 28.78733433971355,
+            "trend": "상승",
+            "ema20": 27.83930679323885,
+            "ema50": 26.54209157435289,
+            "slope_pct": 1.3703916398154936,
+            "trend_score": 3,
+            "confirmed_at": "2026-12-31T21:45:00+00:00",
+            "type": "short4h",
+            "confirmed": true,
+            "floor": 29.5,
+            "max_price": 30.164477153948702
+          },
+          "live_price": 29.8,
+          "support": 29.3,
+          "current": {
+            "entry": 29.8,
+            "stop": 29.256083103109756,
+            "target1": 31.678041551554877,
+            "target2": null,
+            "rr": 3.012678229581885,
+            "risk_pct": 2.021377834849453,
+            "reward_pct": 6.089760996810312
+          }
+        }
+      }
+    }
+  ],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
     "short4h:KRW-T:2026-12-31T08:30:00+00:00",
     "short4h:KRW-KMNO:2026-12-31T10:15:00+00:00",
-    "radar:KRW-ICNT:2026-12-31T15:55:00+00:00"
+    "radar:KRW-ICNT:2026-12-31T15:55:00+00:00",
+    "short4h:KRW-CHIP:2026-12-31T21:45:00+00:00"
   ]
 }
