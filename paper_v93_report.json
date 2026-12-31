@@ -1,6 +1,6 @@
 {
   "version": "V10",
-  "generated_at": "2027-01-01T01:02:37.702296+09:00",
+  "generated_at": "2027-01-01T01:44:25.166045+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -122,23 +122,23 @@
     "radar": {
       "strategy": "급등 레이더",
       "started_at": null,
-      "equity": 9984711.187966626,
-      "cash": 8986709.189465627,
-      "return_pct": -0.15288812033373844,
-      "realized_pnl": -13290.810534372344,
-      "closed_trades": 1,
-      "wins": 0,
+      "equity": 10053608.758826626,
+      "cash": 10053608.758826626,
+      "return_pct": 0.5360875882662652,
+      "realized_pnl": 53608.758826627745,
+      "closed_trades": 2,
+      "wins": 1,
       "losses": 1,
       "flat": 0,
-      "win_rate_pct": 0.0,
-      "profit_factor": 0.0,
+      "win_rate_pct": 50.0,
+      "profit_factor": 5.033520656094389,
       "max_drawdown_pct_sampled": 0.23153765848796803,
-      "open_positions": 1,
+      "open_positions": 0,
       "stale_positions": 0,
       "max_consecutive_losses": 1,
-      "mean_win_pct": null,
+      "mean_win_pct": 6.689956936100009,
       "mean_loss_pct": -1.3290810534372344,
-      "mean_r": -1.0
+      "mean_r": 0.39004763886103777
     },
     "short4h": {
       "strategy": "4H 단기 스윙",
@@ -323,26 +323,7 @@
     "vcp": {},
     "relative": {},
     "reversal": {},
-    "radar": {
-      "KRW-ICNT": {
-        "market": "KRW-ICNT",
-        "entry": 363.0,
-        "stop": 350.0571428571429,
-        "target1": 388.0598879158007,
-        "target2": null,
-        "qty": 2752.0681804416317,
-        "qty_initial": 2752.0681804416317,
-        "cost": 1000000,
-        "proceeds": 0.0,
-        "entry_at": "2026-12-31T16:02:00+00:00",
-        "cursor": "2026-12-31T16:02:00+00:00",
-        "mark": 363.0,
-        "mark_at": "2026-12-31T16:02:00+00:00",
-        "target1_hit": false,
-        "signal": "radar:KRW-ICNT:2026-12-31T15:55:00+00:00",
-        "fills": []
-      }
-    },
+    "radar": {},
     "short4h": {}
   }
 }
