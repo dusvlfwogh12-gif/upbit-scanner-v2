@@ -82,8 +82,8 @@
       },
       "KRW-MMT": {
         "flow": {
-          "candle": "2026-12-31T02:20:00+00:00",
-          "at": 1798683709
+          "candle": "2026-12-31T03:35:00+00:00",
+          "at": 1798688246
         }
       },
       "KRW-DRV": {
@@ -288,14 +288,14 @@
       },
       "KRW-DOS": {
         "flow": {
-          "candle": "2026-12-31T02:00:00+00:00",
-          "at": 1798682592
+          "candle": "2026-12-31T03:35:00+00:00",
+          "at": 1798688246
         }
       },
       "KRW-FF": {
         "flow": {
-          "candle": "2026-12-31T02:00:00+00:00",
-          "at": 1798682592
+          "candle": "2026-12-31T03:35:00+00:00",
+          "at": 1798688246
         }
       },
       "KRW-AAVE": {
@@ -315,177 +315,291 @@
           "candle": "2026-12-31T03:10:00+00:00",
           "at": 1798686810
         }
+      },
+      "KRW-KMNO": {
+        "flow": {
+          "candle": "2026-12-31T03:35:00+00:00",
+          "at": 1798688246
+        }
+      },
+      "KRW-O": {
+        "flow": {
+          "candle": "2026-12-31T03:35:00+00:00",
+          "at": 1798688246
+        }
       }
     },
     "last_examined": "KRW-ZRO",
     "last_scan": {
-      "checked_at": "2026-12-31T12:13:30.824069+09:00",
-      "candle_end": "2026-12-31T03:10:00+00:00",
+      "checked_at": "2026-12-31T12:37:26.961971+09:00",
+      "candle_end": "2026-12-31T03:35:00+00:00",
       "examined": 279,
       "target_count": 279,
-      "time_window_covered": 197,
-      "gap_filled_markets": 128,
-      "valid": 195,
-      "candidates": 3,
-      "detailed": 3,
+      "time_window_covered": 191,
+      "gap_filled_markets": 129,
+      "valid": 184,
+      "candidates": 5,
+      "detailed": 5,
       "results": {
-        "flow": 3,
+        "flow": 5,
         "early": 0,
         "hot": 0
       },
       "top": [
         {
-          "active_base_bars": 20,
-          "filled_base_bars": 0,
-          "prior15_active": 3,
-          "close": 1040.0,
-          "base": 6006464.849619205,
-          "amount": 50704883.38268782,
-          "amount_ratio": 8.441718157378777,
-          "volume_ratio": 8.48769684295368,
-          "ret5": -0.19193857965451588,
-          "ret15": -0.2876318312559967,
-          "ret60": -0.2876318312559967,
-          "break15": false,
-          "break60": false,
-          "level15": 1045.0,
-          "level60": 1046.0,
-          "low": 1040.0,
-          "close15ago": 1043.0,
-          "close60ago": 1043.0,
-          "atr5": 1.5714285714285714,
-          "wick": 0.0,
+          "active_base_bars": 19,
+          "filled_base_bars": 1,
+          "prior15_active": 2,
+          "close": 214.0,
+          "base": 17519062.789038118,
+          "amount": 66297959.50862007,
+          "amount_ratio": 3.784332547178464,
+          "volume_ratio": 3.7353605811320834,
+          "ret5": 0.9433962264151052,
+          "ret15": 1.4218009478673022,
+          "ret60": 0.9433962264151052,
+          "break15": true,
+          "break60": true,
+          "level15": 212.0,
+          "level60": 213.0,
+          "low": 211.0,
+          "close15ago": 211.0,
+          "close60ago": 212.0,
+          "atr5": 1.0769230769230769,
+          "wick": 0.25,
           "compressed": false,
-          "candle_end": "2026-12-31T03:10:00+00:00",
-          "bull": false,
-          "relative5": -0.2036619090800773,
-          "market": "KRW-TRUMP",
+          "candle_end": "2026-12-31T03:35:00+00:00",
+          "bull": true,
+          "relative5": 0.8833519987156757,
+          "market": "KRW-MMT",
           "stage": "flow",
-          "price": 1041.0,
-          "live15": -0.19175455417066445,
-          "live60": -0.19175455417066445,
+          "price": 214.0,
+          "live15": 1.4218009478673022,
+          "live60": 0.9433962264151052,
           "flow": {
-            "buy_share": 1.0,
+            "buy_share": 0.0,
             "count60": 1,
             "sample_full60": true,
-            "recent_krw": 682336.19198574,
-            "speed_ratio": 0.08695652173913043
+            "recent_krw": 100000.00000082,
+            "speed_ratio": 0.14814814814814814
           },
           "book": {
-            "spread_pct": 0.09610764055742431,
-            "ask_depth": 73208132.78098208,
-            "bid_depth": 78422958.43224487
+            "spread_pct": 0.4662004662004662,
+            "ask_depth": 141283170.1964448,
+            "bid_depth": 80535573.08894745
           },
           "minute": {
             "ret1": 0.0,
-            "amount1_ratio": 0.03541142412098618,
-            "close1": 1041.0,
-            "candle_end": "2026-12-31T03:13:00+00:00"
+            "amount1_ratio": 0.3078302051562316,
+            "close1": 214.0,
+            "candle_end": "2026-12-31T03:37:00+00:00"
+          },
+          "note": "돌파 유지·체결·호가 재확인 필요",
+          "checked_at": "2026-12-31T12:37:23.934119+09:00"
+        },
+        {
+          "active_base_bars": 19,
+          "filled_base_bars": 1,
+          "prior15_active": 3,
+          "close": 78.0,
+          "base": 17080861.011657007,
+          "amount": 56514249.54961823,
+          "amount_ratio": 3.308630022283391,
+          "volume_ratio": 3.3449938669816253,
+          "ret5": -0.2557544757033292,
+          "ret15": -0.7633587786259444,
+          "ret60": -1.8867924528301883,
+          "break15": false,
+          "break60": false,
+          "level15": 79.1,
+          "level60": 79.9,
+          "low": 77.8,
+          "close15ago": 78.6,
+          "close60ago": 79.5,
+          "atr5": 0.40769230769230747,
+          "wick": 0.3333333333333333,
+          "compressed": false,
+          "candle_end": "2026-12-31T03:35:00+00:00",
+          "bull": false,
+          "relative5": -0.31579870340275873,
+          "market": "KRW-DOS",
+          "stage": "flow",
+          "price": 77.5,
+          "live15": -1.3994910941475758,
+          "live60": -2.515723270440251,
+          "flow": {
+            "buy_share": 0.5281085554764923,
+            "count60": 17,
+            "sample_full60": true,
+            "recent_krw": 3218119.1525414297,
+            "speed_ratio": 1.0149253731343284
+          },
+          "book": {
+            "spread_pct": 0.12894906511927057,
+            "ask_depth": 19636559.223853726,
+            "bid_depth": 36022370.639254436
+          },
+          "minute": {
+            "ret1": -0.12853470437017567,
+            "amount1_ratio": 0.6120119616869681,
+            "close1": 77.7,
+            "candle_end": "2026-12-31T03:37:00+00:00"
           },
           "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2026-12-31T12:13:28.934839+09:00"
+          "checked_at": "2026-12-31T12:37:25.528430+09:00"
         },
         {
           "active_base_bars": 20,
           "filled_base_bars": 0,
           "prior15_active": 3,
-          "close": 442.0,
-          "base": 20516984.23129292,
-          "amount": 56134241.70293897,
-          "amount_ratio": 2.735988928495733,
-          "volume_ratio": 2.75726925817941,
-          "ret5": -0.45045045045044585,
+          "close": 26.3,
+          "base": 14723815.835305875,
+          "amount": 42456265.71574241,
+          "amount_ratio": 2.883509695491951,
+          "volume_ratio": 2.834874068703989,
+          "ret5": 1.1538461538461497,
+          "ret15": 1.5444015444015635,
+          "ret60": 1.1538461538461497,
+          "break15": true,
+          "break60": true,
+          "level15": 26.0,
+          "level60": 26.1,
+          "low": 26.0,
+          "close15ago": 25.9,
+          "close60ago": 26.0,
+          "atr5": 0.17142857142857185,
+          "wick": 0.0,
+          "compressed": false,
+          "candle_end": "2026-12-31T03:35:00+00:00",
+          "bull": true,
+          "relative5": 1.0938019261467202,
+          "market": "KRW-KMNO",
+          "stage": "flow",
+          "price": 26.1,
+          "live15": 0.7722007722007929,
+          "live60": 0.38461538461538325,
+          "flow": {
+            "buy_share": 0.3242652566046174,
+            "count60": 6,
+            "sample_full60": true,
+            "recent_krw": 1721007.296624585,
+            "speed_ratio": 0.7272727272727273
+          },
+          "book": {
+            "spread_pct": 0.38240917782025957,
+            "ask_depth": 27153313.678293087,
+            "bid_depth": 80205774.66567123
+          },
+          "minute": {
+            "ret1": 0.3831417624520883,
+            "amount1_ratio": 0.20521021004132858,
+            "close1": 26.2,
+            "candle_end": "2026-12-31T03:37:00+00:00"
+          },
+          "note": "돌파 유지·체결·호가 재확인 필요",
+          "checked_at": "2026-12-31T12:37:24.779647+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 202.0,
+          "base": 20746250.52934193,
+          "amount": 48421644.51886754,
+          "amount_ratio": 2.333994976604742,
+          "volume_ratio": 2.321720018341149,
+          "ret5": -0.49261083743842304,
           "ret15": 0.0,
           "ret60": 0.0,
           "break15": false,
           "break60": false,
-          "level15": 445.0,
-          "level60": 445.0,
-          "low": 439.0,
-          "close15ago": 442.0,
-          "close60ago": 442.0,
-          "atr5": 2.642857142857143,
+          "level15": 203.0,
+          "level60": 203.0,
+          "low": 202.0,
+          "close15ago": 202.0,
+          "close60ago": 202.0,
+          "atr5": 1.2857142857142858,
           "wick": 0.0,
           "compressed": false,
-          "candle_end": "2026-12-31T03:10:00+00:00",
+          "candle_end": "2026-12-31T03:35:00+00:00",
           "bull": false,
-          "relative5": -0.4621737798760073,
-          "market": "KRW-DRV",
+          "relative5": -0.5526550651378526,
+          "market": "KRW-O",
           "stage": "flow",
-          "price": 440.0,
-          "live15": -0.4524886877828038,
-          "live60": -0.4524886877828038,
+          "price": 203.0,
+          "live15": 0.4950495049504955,
+          "live60": 0.4950495049504955,
           "flow": {
             "buy_share": 1.0,
-            "count60": 2,
+            "count60": 7,
             "sample_full60": true,
-            "recent_krw": 171296.61448679998,
-            "speed_ratio": 0.18604651162790697
+            "recent_krw": 2730677.36855186,
+            "speed_ratio": 0.9655172413793104
           },
           "book": {
-            "spread_pct": 0.22701475595913734,
-            "ask_depth": 13569069.5274381,
-            "bid_depth": 14044680.41920012
+            "spread_pct": 0.49382716049382713,
+            "ask_depth": 147178334.80176857,
+            "bid_depth": 62380333.491974026
           },
           "minute": {
-            "ret1": -0.22675736961451642,
-            "amount1_ratio": 0.21591493050903568,
-            "close1": 440.0,
-            "candle_end": "2026-12-31T03:13:00+00:00"
+            "ret1": 0.0,
+            "amount1_ratio": 0.39327055424313206,
+            "close1": 202.0,
+            "candle_end": "2026-12-31T03:37:00+00:00"
           },
           "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2026-12-31T12:13:30.020391+09:00"
+          "checked_at": "2026-12-31T12:37:26.298461+09:00"
         },
         {
           "active_base_bars": 20,
           "filled_base_bars": 0,
           "prior15_active": 3,
-          "close": 91.0,
-          "base": 191274419.4471423,
-          "amount": 367888317.67559165,
-          "amount_ratio": 1.923353466391023,
-          "volume_ratio": 1.8259355525536691,
-          "ret5": 2.0179372197309364,
-          "ret15": 4.597701149425282,
-          "ret60": 9.243697478991608,
+          "close": 32.6,
+          "base": 48528737.997225255,
+          "amount": 97517755.58542883,
+          "amount_ratio": 2.009484680829834,
+          "volume_ratio": 1.9885895105832045,
+          "ret5": -0.3058103975535187,
+          "ret15": -0.3058103975535187,
+          "ret60": 2.8391167192429068,
           "break15": false,
           "break60": false,
-          "level15": 92.2,
-          "level60": 92.2,
-          "low": 89.0,
-          "close15ago": 87.0,
-          "close60ago": 83.3,
-          "atr5": 2.557142857142856,
-          "wick": 0.2,
+          "level15": 32.9,
+          "level60": 32.9,
+          "low": 32.5,
+          "close15ago": 32.7,
+          "close60ago": 31.7,
+          "atr5": 0.25714285714285773,
+          "wick": 0.0,
           "compressed": false,
-          "candle_end": "2026-12-31T03:10:00+00:00",
-          "bull": true,
-          "relative5": 2.006213890305375,
-          "market": "KRW-SAFE",
+          "candle_end": "2026-12-31T03:35:00+00:00",
+          "bull": false,
+          "relative5": -0.3658546252529482,
+          "market": "KRW-FF",
           "stage": "flow",
-          "price": 91.0,
-          "live15": 4.597701149425282,
-          "live60": 9.243697478991608,
+          "price": 32.6,
+          "live15": -0.3058103975535187,
+          "live60": 2.8391167192429068,
           "flow": {
-            "buy_share": 0.5211370983441839,
-            "count60": 117,
+            "buy_share": 0.37589526800546974,
+            "count60": 6,
             "sample_full60": true,
-            "recent_krw": 43078431.4828621,
-            "speed_ratio": null
+            "recent_krw": 4862603.826608179,
+            "speed_ratio": 0.3287671232876712
           },
           "book": {
-            "spread_pct": 0.10982976386600145,
-            "ask_depth": 15708540.81771559,
-            "bid_depth": 11929042.603850015
+            "spread_pct": 0.30721966205837614,
+            "ask_depth": 16691673.342326071,
+            "bid_depth": 90249704.62335259
           },
           "minute": {
-            "ret1": 0.22050716648291946,
-            "amount1_ratio": 1.0989733388110605,
-            "close1": 90.9,
-            "candle_end": "2026-12-31T03:13:00+00:00"
+            "ret1": -0.30674846625767804,
+            "amount1_ratio": 0.2750204465440459,
+            "close1": 32.5,
+            "candle_end": "2026-12-31T03:37:00+00:00"
           },
           "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2026-12-31T12:13:30.823668+09:00"
+          "checked_at": "2026-12-31T12:37:26.961357+09:00"
         }
       ]
     }
