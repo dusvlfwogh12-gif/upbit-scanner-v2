@@ -47,41 +47,49 @@
       "max_drawdown_pct": 0.0
     },
     "radar": {
-      "cash": 9000000,
-      "positions": {
-        "KRW-ONDO": {
+      "cash": 9986709.189465627,
+      "positions": {},
+      "closed": [
+        {
           "market": "KRW-ONDO",
+          "entry_at": "2026-12-31T00:59:00+00:00",
+          "exit_bar_at": "2026-12-31T01:32:00+00:00",
           "entry": 202.0,
           "stop": 199.71428571428572,
           "target1": 207.7846414810348,
           "target2": null,
-          "qty": 4945.5482648530315,
-          "qty_initial": 4945.5482648530315,
           "cost": 1000000,
-          "proceeds": 0.0,
-          "entry_at": "2026-12-31T00:59:00+00:00",
-          "cursor": "2026-12-31T01:31:00+00:00",
-          "mark": 200.0,
-          "mark_at": "2026-12-31T01:31:00+00:00",
+          "proceeds": 986709.1894656277,
+          "pnl": -13290.810534372344,
+          "return_pct": -1.3290810534372344,
+          "exit_reason": "손절",
           "target1_hit": false,
+          "fills": [
+            {
+              "reason": "손절",
+              "reference_price": 199.71428571428572,
+              "qty": 4945.5482648530315,
+              "net_proceeds": 986709.1894656277,
+              "bar_at": "2026-12-31T01:32:00+00:00"
+            }
+          ],
           "signal": "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
-          "fills": [],
-          "stale": false
+          "r_multiple": -1.0
         }
-      },
-      "closed": [],
+      ],
       "day_key": "2026-12-31",
       "entered_today": [
         "KRW-ONDO"
       ],
       "peak": 10007883.206406951,
-      "max_drawdown_pct": 0.1974684896327572
+      "max_drawdown_pct": 0.2115733817493859
     }
   },
   "last_signal": null,
   "last_report_day": null,
   "pending_alerts": [
-    "🟢 급등 레이더 ONDO 가상진입 202원 | 손절 199.7143 | 목표 207.7846 | 1:2.00"
+    "🟢 급등 레이더 ONDO 가상진입 202원 | 손절 199.7143 | 목표 207.7846 | 1:2.00",
+    "🔴 급등 레이더 ONDO 가상종료 손절 | -1.33% (-13,291원)"
   ],
   "daily_equity": [],
   "processed": [

@@ -1,6 +1,6 @@
 {
   "version": "V9.4.1",
-  "generated_at": "2026-12-31T10:31:03.187045+09:00",
+  "generated_at": "2026-12-31T11:05:13.428374+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -115,23 +115,23 @@
     },
     "radar": {
       "strategy": "급등 레이더",
-      "equity": 9988120.790595049,
-      "cash": 9000000,
-      "return_pct": -0.11879209404951352,
-      "realized_pnl": 0,
-      "closed_trades": 0,
+      "equity": 9986709.189465627,
+      "cash": 9986709.189465627,
+      "return_pct": -0.13290810534373199,
+      "realized_pnl": -13290.810534372344,
+      "closed_trades": 1,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "flat": 0,
-      "win_rate_pct": null,
-      "profit_factor": null,
-      "max_drawdown_pct_sampled": 0.1974684896327572,
-      "open_positions": 1,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "max_drawdown_pct_sampled": 0.2115733817493859,
+      "open_positions": 0,
       "stale_positions": 0,
-      "max_consecutive_losses": 0,
+      "max_consecutive_losses": 1,
       "mean_win_pct": null,
-      "mean_loss_pct": null,
-      "mean_r": null
+      "mean_loss_pct": -1.3290810534372344,
+      "mean_r": -1.0
     }
   },
   "daily_equity": [],
@@ -141,26 +141,6 @@
     "vcp": {},
     "relative": {},
     "reversal": {},
-    "radar": {
-      "KRW-ONDO": {
-        "market": "KRW-ONDO",
-        "entry": 202.0,
-        "stop": 199.71428571428572,
-        "target1": 207.7846414810348,
-        "target2": null,
-        "qty": 4945.5482648530315,
-        "qty_initial": 4945.5482648530315,
-        "cost": 1000000,
-        "proceeds": 0.0,
-        "entry_at": "2026-12-31T00:59:00+00:00",
-        "cursor": "2026-12-31T01:31:00+00:00",
-        "mark": 200.0,
-        "mark_at": "2026-12-31T01:31:00+00:00",
-        "target1_hit": false,
-        "signal": "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
-        "fills": [],
-        "stale": false
-      }
-    }
+    "radar": {}
   }
 }
