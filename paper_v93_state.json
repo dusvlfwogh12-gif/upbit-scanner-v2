@@ -135,6 +135,7 @@
   "daily_equity": [],
   "processed": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
+    "short4h:KRW-KMNO:2026-12-31T10:15:00+00:00",
     "short4h:KRW-T:2026-12-31T08:30:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00"
   ]
