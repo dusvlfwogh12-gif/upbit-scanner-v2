@@ -1,6 +1,6 @@
 {
   "version": "V10",
-  "generated_at": "2026-12-31T16:53:53.104981+09:00",
+  "generated_at": "2026-12-31T17:43:38.490171+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -143,23 +143,23 @@
     "short4h": {
       "strategy": "4H 단기 스윙",
       "started_at": "2026-12-31T15:47:15.333893+09:00",
-      "equity": 9970279.72076486,
-      "cash": 9000000,
-      "return_pct": -0.297202792351392,
-      "realized_pnl": 0,
-      "closed_trades": 0,
+      "equity": 9962359.069983106,
+      "cash": 9962359.069983106,
+      "return_pct": -0.3764093001689339,
+      "realized_pnl": -37640.930016893195,
+      "closed_trades": 1,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "flat": 0,
-      "win_rate_pct": null,
-      "profit_factor": null,
-      "max_drawdown_pct_sampled": 0.4350335629814239,
-      "open_positions": 1,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "max_drawdown_pct_sampled": 0.5141305744325919,
+      "open_positions": 0,
       "stale_positions": 0,
-      "max_consecutive_losses": 0,
+      "max_consecutive_losses": 1,
       "mean_win_pct": null,
-      "mean_loss_pct": null,
-      "mean_r": null
+      "mean_loss_pct": -3.7640930016893197,
+      "mean_r": -1.0728452383321945
     }
   },
   "daily_equity": [],
@@ -170,26 +170,6 @@
     "relative": {},
     "reversal": {},
     "radar": {},
-    "short4h": {
-      "KRW-ZKC": {
-        "market": "KRW-ZKC",
-        "entry": 25.2,
-        "stop": 24.364534740140105,
-        "target1": 29.382267370070053,
-        "target2": null,
-        "qty": 39642.88688493303,
-        "qty_initial": 39642.88688493303,
-        "cost": 1000000,
-        "proceeds": 0.0,
-        "entry_at": "2026-12-31T06:47:00+00:00",
-        "cursor": "2026-12-31T07:53:00+00:00",
-        "mark": 24.5,
-        "mark_at": "2026-12-31T07:53:00+00:00",
-        "target1_hit": false,
-        "signal": "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
-        "fills": [],
-        "stale": false
-      }
-    }
+    "short4h": {}
   }
 }
