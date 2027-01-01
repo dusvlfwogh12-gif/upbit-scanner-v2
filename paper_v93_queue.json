@@ -2,44 +2,44 @@
   "schema": 1,
   "pending": [
     {
-      "id": "short4h:KRW-BSB:2027-01-01T10:15:00+00:00",
+      "id": "short4h:KRW-PRL:2027-01-01T10:45:00+00:00",
       "kind": "short4h",
-      "signal_at": "2027-01-01T19:29:21.339828+09:00",
+      "signal_at": "2027-01-01T19:52:20.147105+09:00",
       "row": {
-        "market": "KRW-BSB",
-        "live_price": 80.5,
+        "market": "KRW-PRL",
+        "live_price": 85.9,
         "liquid": true,
         "warning": false,
         "rr_strategy": {
           "status": "current",
           "pattern": {
-            "kind": "breakout",
-            "name": "1H 전고점 돌파/재돌파",
-            "level": 79.7,
-            "rank": 3,
-            "rvol": 4.003759434882129,
-            "vwap": 77.54825422511016,
-            "trend": "초기 회복",
-            "ema20": 78.03243968564,
-            "ema50": 79.68316382339978,
-            "slope_pct": 0.040238535237158146,
-            "trend_score": 1,
-            "confirmed_at": "2027-01-01T10:15:00+00:00",
+            "kind": "pullback",
+            "name": "1H EMA10 눌림목",
+            "level": 84.2068628358257,
+            "rank": 2,
+            "rvol": 0.40146409635117786,
+            "vwap": 83.45549672109097,
+            "trend": "상승",
+            "ema20": 79.16824856060393,
+            "ema50": 75.90291594029043,
+            "slope_pct": 2.524964650059336,
+            "trend_score": 3,
+            "confirmed_at": "2027-01-01T10:45:00+00:00",
             "type": "short4h",
             "confirmed": true,
-            "floor": 79.7,
-            "max_price": 80.85276293728649
+            "floor": 84.4,
+            "max_price": 86.73360000000001
           },
-          "live_price": 80.5,
-          "support": 79.3,
+          "live_price": 85.9,
+          "support": 84.4,
           "current": {
-            "entry": 80.5,
-            "stop": 79.1932878625587,
-            "target1": 83.74664393127935,
+            "entry": 85.9,
+            "stop": 84.27743622121874,
+            "target1": 90.93871811060937,
             "target2": null,
-            "rr": 2.1020090072908992,
-            "risk_pct": 1.8198017954055332,
-            "reward_pct": 3.8252397654265913
+            "rr": 2.7119806871184147,
+            "risk_pct": 2.084924589852355,
+            "reward_pct": 5.65427522177786
           }
         }
       }
@@ -58,6 +58,7 @@
     "short4h:KRW-POWR:2027-01-01T03:00:00+00:00",
     "short4h:KRW-CHIP:2027-01-01T05:45:00+00:00",
     "radar:KRW-NEAR:2027-01-01T06:35:00+00:00",
-    "short4h:KRW-BSB:2027-01-01T10:15:00+00:00"
+    "short4h:KRW-BSB:2027-01-01T10:15:00+00:00",
+    "short4h:KRW-PRL:2027-01-01T10:45:00+00:00"
   ]
 }
