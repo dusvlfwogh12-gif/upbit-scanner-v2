@@ -2,8 +2,8 @@
   "schema": 1,
   "markets": {
     "KRW-ALGO": {
-      "last_a": 1798672395,
-      "a": false
+      "last_a": 1798843625,
+      "a": true
     },
     "KRW-EDGE": {
       "last_a": 1798618975,
@@ -31,7 +31,7 @@
       "last_near": 1798800710
     },
     "KRW-XEC": {
-      "last_near": 1798699106
+      "last_near": 1798843625
     },
     "KRW-ETC": {
       "last_near": 1798810572
@@ -309,6 +309,12 @@
     },
     "KRW-AAVE": {
       "last_near": 1798841657
+    },
+    "KRW-CELO": {
+      "last_near": 1798843625
+    },
+    "KRW-HYPER": {
+      "last_near": 1798843625
     }
   },
   "radar": {
@@ -581,6 +587,10 @@
         "flow": {
           "candle": "2026-12-31T02:00:00+00:00",
           "at": 1798682592
+        },
+        "prep": {
+          "candle": "2027-01-01T22:40:00+00:00",
+          "at": 1798843535
         }
       },
       "KRW-MEME2": {
@@ -840,358 +850,264 @@
     },
     "last_examined": "KRW-ZRO",
     "last_scan": {
-      "checked_at": "2027-01-02T07:12:49.855042+09:00",
-      "candle_end": "2027-01-01T22:10:00+00:00",
+      "checked_at": "2027-01-02T07:45:35.825693+09:00",
+      "candle_end": "2027-01-01T22:40:00+00:00",
       "examined": 269,
       "target_count": 269,
-      "time_window_covered": 153,
-      "gap_filled_markets": 128,
-      "valid": 147,
-      "candidates": 7,
-      "detailed": 7,
+      "time_window_covered": 202,
+      "gap_filled_markets": 164,
+      "valid": 198,
+      "candidates": 4,
+      "detailed": 4,
       "results": {
-        "flow": 6,
-        "prep": 0,
+        "flow": 3,
+        "prep": 1,
         "early": 0,
         "strong": 0,
         "hot": 0
       },
       "top": [
         {
-          "active_base_bars": 16,
-          "filled_base_bars": 4,
+          "active_base_bars": 10,
+          "filled_base_bars": 10,
           "prior15_active": 2,
-          "close": 6.76,
-          "base": 2664943.59427687,
-          "amount": 52331749.20072833,
-          "amount_ratio": 19.63709450102958,
-          "volume_ratio": 19.137837729697004,
-          "ret5": 2.7355623100303816,
-          "ret15": 3.840245775729656,
-          "ret60": 2.8919330289193246,
+          "close": 290.0,
+          "base": 2023701.8418866948,
+          "amount": 37170756.722833,
+          "amount_ratio": 18.367704151605036,
+          "volume_ratio": 17.86500239157811,
+          "ret5": 0.694444444444442,
+          "ret15": 4.316546762589923,
+          "ret60": 3.942652329749108,
           "break15": true,
           "break60": true,
-          "level15": 6.58,
-          "level60": 6.58,
-          "low": 6.62,
-          "close15ago": 6.51,
-          "close60ago": 6.57,
-          "atr5": 0.027692307692307717,
+          "level15": 288.0,
+          "level60": 288.0,
+          "low": 287.0,
+          "close15ago": 278.0,
+          "close60ago": 279.0,
+          "atr5": 2.5,
           "wick": 0.0,
           "compressed": false,
-          "candle_end": "2027-01-01T22:10:00+00:00",
+          "candle_end": "2027-01-01T22:40:00+00:00",
           "bull": true,
-          "vwap60": 6.6215508233170794,
-          "relative5": 2.6182620677127844,
-          "market": "KRW-BABY",
-          "stage": "flow",
-          "price": 6.69,
-          "live15": 2.764976958525356,
-          "live60": 1.82648401826484,
-          "flow": null,
-          "book": {
-            "spread_pct": 0.2989536621823687,
-            "ask_depth": 9321249.713765541,
-            "bid_depth": 9541546.913090324
-          },
-          "minute": {
-            "ret1": -1.0355029585798703,
-            "amount1_ratio": 0.010686426075678428,
-            "close1": 6.69,
-            "candle_end": "2027-01-01T22:12:00+00:00"
-          },
-          "note": "체결 표본/매수세/호가 또는 돌파 유지 재확인 필요",
-          "checked_at": "2027-01-02T07:12:44.503394+09:00"
-        },
-        {
-          "active_base_bars": 20,
-          "filled_base_bars": 0,
-          "prior15_active": 3,
-          "close": 60.3,
-          "base": 74371800.30327357,
-          "amount": 291521193.16848004,
-          "amount_ratio": 3.919781314688013,
-          "volume_ratio": 3.9134128437561086,
-          "ret5": -0.16556291390729116,
-          "ret15": 0.0,
-          "ret60": -0.6589785831960571,
-          "break15": false,
-          "break60": false,
-          "level15": 60.4,
-          "level60": 61.8,
-          "low": 60.2,
-          "close15ago": 60.3,
-          "close60ago": 60.7,
-          "atr5": 0.4071428571428563,
-          "wick": 0.5000000000000178,
-          "compressed": true,
-          "candle_end": "2027-01-01T22:10:00+00:00",
-          "bull": false,
-          "vwap60": 60.22260781644002,
-          "relative5": -0.28286315622488845,
-          "market": "KRW-DOGE",
-          "stage": "flow",
-          "price": 60.1,
-          "live15": -0.3316749585406287,
-          "live60": -0.9884678747940745,
+          "vwap60": 286.1542094009277,
+          "relative5": 0.6065655631271927,
+          "market": "KRW-ARX",
+          "stage": "prep",
+          "price": 287.0,
+          "live15": 3.237410071942448,
+          "live60": 2.8673835125448077,
           "flow": {
-            "buy_share": 0.003920830713116463,
-            "count60": 25,
+            "buy_share": 0.8979151564379695,
+            "count60": 56,
             "sample_full60": true,
-            "recent_krw": 5109433.19339657,
-            "speed_ratio": null,
+            "recent_krw": 14483699.6815198,
+            "speed_ratio": 4.571428571428571,
             "raw_count": 200,
             "valid_count": 200,
-            "coverage_sec": 299.6503098144531,
-            "latest_age_sec": 4.329309814453125,
+            "coverage_sec": 680.1647160644532,
+            "latest_age_sec": 12.687716064453125,
             "sample_reliable": true
           },
           "book": {
-            "spread_pct": 0.16625103906899652,
-            "ask_depth": 578405436.1358166,
-            "bid_depth": 1031071813.3988632
+            "spread_pct": 0.34904013961605584,
+            "ask_depth": 16199064.673440121,
+            "bid_depth": 25290007.69570408
           },
           "minute": {
-            "ret1": -0.16583747927030323,
-            "amount1_ratio": 0.9663354411823597,
-            "close1": 60.2,
-            "candle_end": "2027-01-01T22:12:00+00:00"
+            "ret1": -0.347222222222221,
+            "amount1_ratio": 19.649759635876183,
+            "close1": 287.0,
+            "candle_end": "2027-01-01T22:45:00+00:00"
           },
-          "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2027-01-02T07:12:48.190821+09:00"
+          "note": "고점 근접·VWAP/매수 주도 확인, 돌파 추가 확인",
+          "checked_at": "2027-01-02T07:45:33.138015+09:00"
         },
         {
-          "active_base_bars": 20,
-          "filled_base_bars": 0,
+          "active_base_bars": 19,
+          "filled_base_bars": 1,
           "prior15_active": 3,
-          "close": 5760.0,
-          "base": 15992544.654160675,
-          "amount": 59882248.65078205,
-          "amount_ratio": 3.7443852711208705,
-          "volume_ratio": 3.742756785952606,
-          "ret5": 0.34843205574912606,
-          "ret15": 1.497797356828201,
-          "ret60": -1.1158798283261828,
-          "break15": true,
+          "close": 36.2,
+          "base": 9514142.884885335,
+          "amount": 35135511.0232252,
+          "amount_ratio": 3.692977018354781,
+          "volume_ratio": 3.7179012383400196,
+          "ret5": 0.27700831024930483,
+          "ret15": -0.5494505494505364,
+          "ret60": 0.0,
+          "break15": false,
           "break60": false,
-          "level15": 5740.0,
-          "level60": 5855.0,
-          "low": 5735.0,
-          "close15ago": 5675.0,
-          "close60ago": 5825.0,
-          "atr5": 45.357142857142854,
-          "wick": 0.5,
+          "level15": 36.5,
+          "level60": 36.6,
+          "low": 36.1,
+          "close15ago": 36.4,
+          "close60ago": 36.2,
+          "atr5": 0.22142857142857,
+          "wick": 0.49999999999998224,
           "compressed": false,
-          "candle_end": "2027-01-01T22:10:00+00:00",
+          "candle_end": "2027-01-01T22:40:00+00:00",
           "bull": true,
-          "vwap60": 5750.836730168595,
-          "relative5": 0.23113181343152878,
-          "market": "KRW-PIEVERSE",
+          "vwap60": 36.20725533963517,
+          "relative5": 0.18912942893205553,
+          "market": "KRW-SAND",
           "stage": "flow",
-          "price": 5745.0,
-          "live15": 1.2334801762114544,
-          "live60": -1.373390557939913,
+          "price": 35.8,
+          "live15": -1.6483516483516536,
+          "live60": -1.1049723756906271,
           "flow": {
-            "buy_share": 0.0,
-            "count60": 3,
+            "buy_share": 0.33823625188676404,
+            "count60": 7,
             "sample_full60": true,
-            "recent_krw": 331508.61627,
-            "speed_ratio": 0.8571428571428571,
+            "recent_krw": 3517705.833258789,
+            "speed_ratio": 0.19718309859154928,
             "raw_count": 200,
             "valid_count": 200,
-            "coverage_sec": 1965.8430639648439,
-            "latest_age_sec": 22.71506396484375,
+            "coverage_sec": 458.7745048828125,
+            "latest_age_sec": 4.6585048828125,
             "sample_reliable": false
           },
           "book": {
-            "spread_pct": 0.17406440382941687,
-            "ask_depth": 60246016.946601205,
-            "bid_depth": 71486072.00317486
-          },
-          "minute": null,
-          "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2027-01-02T07:12:49.033852+09:00"
-        },
-        {
-          "active_base_bars": 20,
-          "filled_base_bars": 0,
-          "prior15_active": 3,
-          "close": 106.0,
-          "base": 77347816.13565233,
-          "amount": 233962319.62270775,
-          "amount_ratio": 3.024808343811355,
-          "volume_ratio": 2.9310077278191913,
-          "ret5": 2.9126213592232997,
-          "ret15": 4.950495049504955,
-          "ret60": 6.000000000000005,
-          "break15": true,
-          "break60": true,
-          "level15": 105.0,
-          "level60": 105.0,
-          "low": 104.0,
-          "close15ago": 101.0,
-          "close60ago": 100.0,
-          "atr5": 1.9142857142857141,
-          "wick": 0.0,
-          "compressed": false,
-          "candle_end": "2027-01-01T22:10:00+00:00",
-          "bull": true,
-          "vwap60": 101.56577123015997,
-          "relative5": 2.7953211169057024,
-          "market": "KRW-PRL",
-          "stage": "flow",
-          "price": 105.0,
-          "live15": 3.960396039603964,
-          "live60": 5.000000000000004,
-          "flow": {
-            "buy_share": 0.23926710760683548,
-            "count60": 24,
-            "sample_full60": true,
-            "recent_krw": 9329185.73381062,
-            "speed_ratio": null,
-            "raw_count": 200,
-            "valid_count": 200,
-            "coverage_sec": 258.9833459472656,
-            "latest_age_sec": 20.172345947265626,
-            "sample_reliable": true
-          },
-          "book": {
-            "spread_pct": 0.9478672985781991,
-            "ask_depth": 23851143.77537962,
-            "bid_depth": 22495456.6744614
+            "spread_pct": 0.2789400278940068,
+            "ask_depth": 20654700.31803122,
+            "bid_depth": 41054490.42184885
           },
           "minute": {
             "ret1": 0.0,
-            "amount1_ratio": 0.29027976497177627,
-            "close1": 105.0,
-            "candle_end": "2027-01-01T22:12:00+00:00"
+            "amount1_ratio": 1.1123208434387293,
+            "close1": 35.9,
+            "candle_end": "2027-01-01T22:45:00+00:00"
           },
-          "note": "체결 표본/매수세/호가 또는 돌파 유지 재확인 필요",
-          "checked_at": "2027-01-02T07:12:45.315746+09:00"
+          "note": "거래대금/거래량 증가 관찰",
+          "checked_at": "2027-01-02T07:45:34.027595+09:00"
         },
         {
           "active_base_bars": 20,
           "filled_base_bars": 0,
           "prior15_active": 3,
-          "close": 3289.0,
-          "base": 10579564.86072582,
-          "amount": 30126218.65149665,
-          "amount_ratio": 2.8475857984796,
-          "volume_ratio": 2.912145014150496,
-          "ret5": 0.48884815154293104,
-          "ret15": 0.48884815154293104,
-          "ret60": -2.0839535576064327,
-          "break15": false,
-          "break60": false,
-          "level15": 3290.0,
-          "level60": 3371.0,
-          "low": 3265.0,
-          "close15ago": 3273.0,
-          "close60ago": 3359.0,
-          "atr5": 22.214285714285715,
-          "wick": 0.0,
+          "close": 3.8,
+          "base": 13035620.5206409,
+          "amount": 45071587.92079956,
+          "amount_ratio": 3.4575713407299773,
+          "volume_ratio": 3.3891050843369195,
+          "ret5": 0.26385224274405594,
+          "ret15": 0.7957559681697646,
+          "ret60": 1.3333333333333197,
+          "break15": true,
+          "break60": true,
+          "level15": 3.79,
+          "level60": 3.79,
+          "low": 3.79,
+          "close15ago": 3.77,
+          "close60ago": 3.75,
+          "atr5": 0.028571428571428407,
+          "wick": 0.6666666666666716,
           "compressed": false,
-          "candle_end": "2027-01-01T22:10:00+00:00",
+          "candle_end": "2027-01-01T22:40:00+00:00",
           "bull": true,
-          "vwap60": 3298.7865884843563,
-          "relative5": 0.37154790922533376,
-          "market": "KRW-META2",
+          "vwap60": 3.7708698910489367,
+          "relative5": 0.17597336142680664,
+          "market": "KRW-ATH",
           "stage": "flow",
-          "price": 3285.0,
-          "live15": 0.36663611365719273,
-          "live60": -2.2030366180410876,
+          "price": 3.78,
+          "live15": 0.2652519893899141,
+          "live60": 0.8000000000000007,
           "flow": {
-            "buy_share": 0.35320451185425344,
-            "count60": 7,
+            "buy_share": 0.4681444336981274,
+            "count60": 19,
             "sample_full60": true,
-            "recent_krw": 1725984.00886803,
-            "speed_ratio": 1.0,
+            "recent_krw": 5925973.483505923,
+            "speed_ratio": 1.2063492063492063,
             "raw_count": 200,
             "valid_count": 200,
-            "coverage_sec": 925.9806350097656,
-            "latest_age_sec": 8.469635009765625,
-            "sample_reliable": false
-          },
-          "book": {
-            "spread_pct": 0.09128251939753537,
-            "ask_depth": 13737073.44673331,
-            "bid_depth": 31783316.34608948
-          },
-          "minute": null,
-          "note": "체결 표본/매수세/호가 또는 돌파 유지 재확인 필요",
-          "checked_at": "2027-01-02T07:12:46.050145+09:00"
-        },
-        {
-          "active_base_bars": 18,
-          "filled_base_bars": 2,
-          "prior15_active": 3,
-          "close": 4.91,
-          "base": 12055138.378073473,
-          "amount": 25494393.9372249,
-          "amount_ratio": 2.11481553655124,
-          "volume_ratio": 2.1285670780749473,
-          "ret5": 0.0,
-          "ret15": 0.20408163265306367,
-          "ret60": -1.2072434607645843,
-          "break15": false,
-          "break60": false,
-          "level15": 4.93,
-          "level60": 4.99,
-          "low": 4.9,
-          "close15ago": 4.9,
-          "close60ago": 4.97,
-          "atr5": 0.03285714285714279,
-          "wick": 0.5,
-          "compressed": true,
-          "candle_end": "2027-01-01T22:10:00+00:00",
-          "bull": false,
-          "vwap60": 4.915738827698075,
-          "relative5": -0.11730024231759728,
-          "market": "KRW-PUMP",
-          "stage": "flow",
-          "price": 4.85,
-          "live15": -1.0204081632653184,
-          "live60": -2.4144869215291798,
-          "flow": {
-            "buy_share": 0.19950092911036788,
-            "count60": 55,
-            "sample_full60": true,
-            "recent_krw": 16893883.28634901,
-            "speed_ratio": 8.148148148148149,
-            "raw_count": 200,
-            "valid_count": 200,
-            "coverage_sec": 1753.4995209960937,
-            "latest_age_sec": 5.22652099609375,
+            "coverage_sec": 670.0418132324219,
+            "latest_age_sec": 8.008813232421875,
             "sample_reliable": true
           },
           "book": {
-            "spread_pct": 0.4123711340206281,
-            "ask_depth": 122166117.15204617,
-            "bid_depth": 87646101.24828023
+            "spread_pct": 0.2642007926023839,
+            "ask_depth": 15515019.763760623,
+            "bid_depth": 1804912.0174325018
           },
           "minute": {
-            "ret1": -1.0183299389001976,
-            "amount1_ratio": 3.4979769557336877,
-            "close1": 4.86,
-            "candle_end": "2027-01-01T22:12:00+00:00"
+            "ret1": 0.0,
+            "amount1_ratio": 2.374289274298176,
+            "close1": 3.77,
+            "candle_end": "2027-01-01T22:45:00+00:00"
           },
           "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2027-01-02T07:12:49.854872+09:00"
+          "checked_at": "2027-01-02T07:45:34.895314+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 2130000.0,
+          "base": 247380325.61317497,
+          "amount": 463049787.96669,
+          "amount_ratio": 1.871813317485701,
+          "volume_ratio": 1.8693008385133805,
+          "ret5": 0.0,
+          "ret15": -0.4672897196261627,
+          "ret60": 0.18814675446847673,
+          "break15": false,
+          "break60": false,
+          "level15": 2142000.0,
+          "level60": 2142000.0,
+          "low": 2128000.0,
+          "close15ago": 2140000.0,
+          "close60ago": 2126000.0,
+          "atr5": 8428.57142857143,
+          "wick": 0.625,
+          "compressed": false,
+          "candle_end": "2027-01-01T22:40:00+00:00",
+          "bull": false,
+          "vwap60": 2128080.9018266504,
+          "relative5": -0.0878788813172493,
+          "market": "KRW-ETH",
+          "stage": "flow",
+          "price": 2122000.0,
+          "live15": -0.8411214953271018,
+          "live60": -0.18814675446848783,
+          "flow": {
+            "buy_share": 0.42280993661230076,
+            "count60": 37,
+            "sample_full60": true,
+            "recent_krw": 18961576.62844,
+            "speed_ratio": null,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 150.64073193359374,
+            "latest_age_sec": 3.85173193359375,
+            "sample_reliable": true
+          },
+          "book": {
+            "spread_pct": 0.14127619496114904,
+            "ask_depth": 255267750.61648,
+            "bid_depth": 773468333.38137
+          },
+          "minute": {
+            "ret1": 0.2358490566037652,
+            "amount1_ratio": 1.5943117865625942,
+            "close1": 2125000.0,
+            "candle_end": "2027-01-01T22:45:00+00:00"
+          },
+          "note": "거래대금/거래량 증가 관찰",
+          "checked_at": "2027-01-02T07:45:35.825539+09:00"
         }
       ],
       "flow_diagnostics": {
-        "sample_short": 2,
-        "missing": 2,
+        "sample_short": 1,
+        "missing": 0,
         "reliable": 3,
         "recent_counts": {
-          "24": 1,
+          "56": 1,
           "7": 1,
-          "25": 1,
-          "3": 1,
-          "55": 1
+          "19": 1,
+          "37": 1
         },
         "raw_counts": {
-          "200": 7
+          "200": 4
         }
       }
     },
@@ -2503,18 +2419,33 @@
             "30": "2027-01-01T18:52:00+00:00",
             "60": "2027-01-01T19:22:00+00:00"
           }
+        },
+        {
+          "id": "KRW-ARX:prep:2027-01-01T22:40:00+00:00",
+          "market": "KRW-ARX",
+          "stage": "prep",
+          "at": "2027-01-01T22:45:33.138015+00:00",
+          "price": 287.0,
+          "delivered": true,
+          "measurements": {},
+          "targets": {
+            "5": "2027-01-01T22:51:00+00:00",
+            "15": "2027-01-01T23:01:00+00:00",
+            "30": "2027-01-01T23:16:00+00:00",
+            "60": "2027-01-01T23:46:00+00:00"
+          }
         }
       ],
       "archived": 0,
       "summary": {
         "prep": {
-          "signals": 5,
-          "delivered": 5,
+          "signals": 6,
+          "delivered": 6,
           "horizons": {
             "5": {
               "measured": 5,
               "missing": 0,
-              "pending": 0,
+              "pending": 1,
               "positive": 2,
               "positive_pct": 40.0,
               "mean_net_pct": -0.11113045400113153
@@ -2522,7 +2453,7 @@
             "15": {
               "measured": 4,
               "missing": 1,
-              "pending": 0,
+              "pending": 1,
               "positive": 2,
               "positive_pct": 50.0,
               "mean_net_pct": 0.03597839882184539
@@ -2530,7 +2461,7 @@
             "30": {
               "measured": 5,
               "missing": 0,
-              "pending": 0,
+              "pending": 1,
               "positive": 2,
               "positive_pct": 40.0,
               "mean_net_pct": -0.26043913846862443
@@ -2538,7 +2469,7 @@
             "60": {
               "measured": 5,
               "missing": 0,
-              "pending": 0,
+              "pending": 1,
               "positive": 1,
               "positive_pct": 20.0,
               "mean_net_pct": -0.3459664197943879
@@ -2660,7 +2591,7 @@
           }
         }
       },
-      "updated_at": "2027-01-01T22:12:00+00:00"
+      "updated_at": "2027-01-01T22:45:00+00:00"
     }
   },
   "swing10": {
@@ -2712,13 +2643,13 @@
       }
     },
     "last_scan": {
-      "checked_at": "2027-01-02T07:14:41.601180+09:00",
+      "checked_at": "2027-01-02T07:47:40.572278+09:00",
       "markets_total": 310,
-      "eligible": 111,
-      "checked4": 111,
-      "valid4": 110,
-      "trend_pass": 79,
-      "checked1": 79,
+      "eligible": 182,
+      "checked4": 182,
+      "valid4": 179,
+      "trend_pass": 118,
+      "checked1": 118,
       "patterns": 5,
       "detailed": 4,
       "counts": {
@@ -2729,15 +2660,15 @@
         "forming": 4
       },
       "reasons": {
-        "4H 급락/EMA20 이격 과다": 16,
-        "4H 상승/회복 전": 15,
-        "4H 기초 시간창 부족": 1,
-        "1H 눌림목/돌파/회복 패턴 전": 64,
-        "1H 최근 무체결 비율/연속 최근 실체결 부족": 10,
+        "4H 급락/EMA20 이격 과다": 39,
+        "4H 상승/회복 전": 22,
+        "4H 기초 시간창 부족": 3,
+        "1H 최근 무체결 비율/연속 최근 실체결 부족": 16,
+        "1H 눌림목/돌파/회복 패턴 전": 97,
         "15m 최근 무체결 비율/연속 최근 실체결 부족": 1,
         "가장 가까운 실제 저항/목표 미확인": 1,
-        "1.5R 이상과 1~5% 손절폭 동시 충족 실패": 1,
-        "15m 반등/돌파 또는 거래량 확인 대기": 2
+        "15m 반등/돌파 또는 거래량 확인 대기": 2,
+        "기준선 이탈/급등 추격 또는 최신가 불일치": 1
       },
       "rows": [
         {
@@ -2745,25 +2676,50 @@
           "pattern": {
             "kind": "pullback",
             "name": "1H EMA20 눌림목",
-            "level": 119.3747647793259,
+            "level": 49825.09088690081,
             "rank": 2,
-            "rvol": 1.0346071872366605,
-            "vwap": 120.36183209309077,
-            "trend": "초기 회복",
-            "ema20": 116.73341836862775,
-            "ema50": 118.50579006801016,
-            "slope_pct": 1.6249246110573434,
-            "trend_score": 1,
-            "confirmed_at": "2027-01-01T22:00:00+00:00"
+            "rvol": 1.4426374205789807,
+            "vwap": 50581.852636182986,
+            "trend": "상승",
+            "ema20": 48355.519193570704,
+            "ema50": 46618.85733899141,
+            "slope_pct": 1.3492668997804103,
+            "trend_score": 3,
+            "confirmed_at": "2027-01-01T22:45:00+00:00"
           },
-          "price": 119.0,
+          "price": 49890.0,
           "reason": "15m 반등/돌파 또는 거래량 확인 대기",
-          "support": 117.0,
-          "rvol15": 2.7102230297092187,
-          "raw_rr": 0.23647280445606908,
-          "raw_risk": 2.141849907696137,
-          "market": "KRW-BIRB",
-          "daily_context": "V7 C · RSI 54.2"
+          "support": 49700.0,
+          "rvol15": 1.314742970944919,
+          "raw_rr": 4.231553265522666,
+          "raw_risk": 0.8688377754784202,
+          "market": "KRW-VVV",
+          "daily_context": "V7 C · RSI 63.7"
+        },
+        {
+          "status": "forming",
+          "pattern": {
+            "kind": "pullback",
+            "name": "1H EMA20 눌림목",
+            "level": 136.4431167812305,
+            "rank": 2,
+            "rvol": 0.43376570556762334,
+            "vwap": 137.2459140768481,
+            "trend": "상승",
+            "ema20": 134.43168412267275,
+            "ema50": 124.19766737864943,
+            "slope_pct": 0.7087431071819861,
+            "trend_score": 3,
+            "confirmed_at": "2027-01-01T22:45:00+00:00"
+          },
+          "price": 136.0,
+          "reason": "15m 반등/돌파 또는 거래량 확인 대기",
+          "support": 135.0,
+          "rvol15": 1.082166481479458,
+          "raw_rr": 0.37274564709364605,
+          "raw_risk": 1.1467687369505455,
+          "market": "KRW-RED",
+          "daily_context": "V7 C · RSI 58.3"
         },
         {
           "status": "forming",
@@ -2779,12 +2735,12 @@
             "ema50": 1348.0332640021877,
             "slope_pct": 0.04011948993127845,
             "trend_score": 3,
-            "confirmed_at": "2027-01-01T22:00:00+00:00"
+            "confirmed_at": "2027-01-01T22:45:00+00:00"
           },
-          "price": 1356.0,
+          "price": 1358.0,
           "reason": "가장 가까운 실제 저항/목표 미확인",
-          "support": 1348.0,
-          "rvol15": 4.184624119192383,
+          "support": 1350.0,
+          "rvol15": 4.815330268029278,
           "raw_rr": null,
           "raw_risk": null,
           "market": "KRW-USDT",
@@ -2795,49 +2751,21 @@
           "pattern": {
             "kind": "pullback",
             "name": "1H EMA20 눌림목",
-            "level": 49825.09088690081,
+            "level": 119.3747647793259,
             "rank": 2,
-            "rvol": 1.4426374205789807,
-            "vwap": 50581.852636182986,
-            "trend": "상승",
-            "ema20": 48355.519193570704,
-            "ema50": 46618.85733899141,
-            "slope_pct": 1.3492668997804103,
-            "trend_score": 3,
-            "confirmed_at": "2027-01-01T22:00:00+00:00"
+            "rvol": 1.0346071872366605,
+            "vwap": 120.36183209309077,
+            "trend": "초기 회복",
+            "ema20": 116.73341836862775,
+            "ema50": 118.50579006801016,
+            "slope_pct": 1.6249246110573434,
+            "trend_score": 1,
+            "confirmed_at": "2027-01-01T22:45:00+00:00"
           },
-          "price": 50150.0,
-          "reason": "1.5R 이상과 1~5% 손절폭 동시 충족 실패",
-          "support": 49920.0,
-          "rvol15": 1.7145721398198475,
-          "raw_rr": 1.539988771902164,
-          "raw_risk": 0.9411739688182238,
-          "market": "KRW-VVV",
-          "daily_context": "V7 C · RSI 63.7"
-        },
-        {
-          "status": "forming",
-          "pattern": {
-            "kind": "pullback",
-            "name": "1H EMA10 눌림목",
-            "level": 0.5339210664853637,
-            "rank": 2,
-            "rvol": 1.10160255910136,
-            "vwap": 0.5243945774515288,
-            "trend": "상승",
-            "ema20": 0.5269678737715198,
-            "ema50": 0.5211886341655032,
-            "slope_pct": 0.2246348510681173,
-            "trend_score": 3,
-            "confirmed_at": "2027-01-01T22:00:00+00:00"
-          },
-          "price": 0.538,
-          "reason": "15m 반등/돌파 또는 거래량 확인 대기",
-          "support": 0.536,
-          "rvol15": 0.3372697643063388,
-          "raw_rr": 0.4204799321489604,
-          "raw_risk": 0.6975804940901876,
-          "market": "KRW-MEME2"
+          "price": 117.0,
+          "reason": "기준선 이탈/급등 추격 또는 최신가 불일치",
+          "market": "KRW-BIRB",
+          "daily_context": "V7 C · RSI 54.2"
         }
       ]
     }
