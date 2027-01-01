@@ -1,6 +1,47 @@
 {
   "schema": 1,
-  "pending": [],
+  "pending": [
+    {
+      "id": "reversal:KRW-KITE:2027-01-01T02:00:00+00:00",
+      "kind": "reversal",
+      "signal_at": "2027-01-01T11:20:19.049863+09:00",
+      "row": {
+        "market": "KRW-KITE",
+        "live_price": 90.8,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "name": "과매도 추세 전환",
+            "type": "reversal",
+            "level": 87.34006179305365,
+            "floor": 89.321,
+            "max_price": 92.455,
+            "rvol_1h": 2.097049866724927,
+            "confirmed_at": "2027-01-01T02:00:00+00:00",
+            "trend": "상승",
+            "confirmed": true
+          },
+          "live_price": 90.8,
+          "support": 87.2,
+          "current": {
+            "entry": 90.8,
+            "stop": 86.95840599718775,
+            "target1": 99.37330866704151,
+            "target2": 129.7733086670415,
+            "rr": 2.085693078375374,
+            "rr_quality": "좋음",
+            "rr2": 9.641537218047254,
+            "risk_pct": 4.422177343992625,
+            "reward_pct": 9.223304677713816,
+            "max_entry_2r": 90.91469553022449,
+            "max_entry_3r": 89.88218739058205
+          }
+        }
+      }
+    }
+  ],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
@@ -8,6 +49,7 @@
     "short4h:KRW-KMNO:2026-12-31T10:15:00+00:00",
     "radar:KRW-ICNT:2026-12-31T15:55:00+00:00",
     "short4h:KRW-CHIP:2026-12-31T21:45:00+00:00",
-    "radar:KRW-KMNO:2027-01-01T01:00:00+00:00"
+    "radar:KRW-KMNO:2027-01-01T01:00:00+00:00",
+    "reversal:KRW-KITE:2027-01-01T02:00:00+00:00"
   ]
 }
