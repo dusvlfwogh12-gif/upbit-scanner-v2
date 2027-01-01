@@ -1,50 +1,6 @@
 {
   "schema": 1,
-  "pending": [
-    {
-      "id": "short4h:KRW-PRL:2027-01-01T11:00:00+00:00",
-      "kind": "short4h",
-      "signal_at": "2027-01-01T20:09:30.511596+09:00",
-      "row": {
-        "market": "KRW-PRL",
-        "live_price": 85.9,
-        "liquid": true,
-        "warning": false,
-        "rr_strategy": {
-          "status": "current",
-          "pattern": {
-            "kind": "pullback",
-            "name": "1H EMA10 눌림목",
-            "level": 84.49730793651473,
-            "rank": 2,
-            "rvol": 0.5400222524626265,
-            "vwap": 83.58785387461562,
-            "trend": "상승",
-            "ema20": 79.16824856060393,
-            "ema50": 75.90291594029043,
-            "slope_pct": 2.524964650059336,
-            "trend_score": 3,
-            "confirmed_at": "2027-01-01T11:00:00+00:00",
-            "type": "short4h",
-            "confirmed": true,
-            "floor": 84.49730793651473,
-            "max_price": 86.76071771906493
-          },
-          "live_price": 85.9,
-          "support": 84.4,
-          "current": {
-            "entry": 85.9,
-            "stop": 84.26801600770797,
-            "target1": 90.93400800385398,
-            "target2": null,
-            "rr": 2.6952078028649376,
-            "risk_pct": 2.0958691671632472,
-            "reward_pct": 5.648802933122421
-          }
-        }
-      }
-    }
-  ],
+  "pending": [],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
