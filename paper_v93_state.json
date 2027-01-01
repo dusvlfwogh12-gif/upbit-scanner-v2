@@ -317,6 +317,7 @@
   ],
   "processed": [
     "radar:KRW-ICNT:2026-12-31T15:55:00+00:00",
+    "radar:KRW-KMNO:2027-01-01T01:00:00+00:00",
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-CHIP:2026-12-31T21:45:00+00:00",
     "short4h:KRW-KMNO:2026-12-31T10:15:00+00:00",
