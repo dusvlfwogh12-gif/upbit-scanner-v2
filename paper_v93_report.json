@@ -1,6 +1,6 @@
 {
   "version": "V10",
-  "generated_at": "2027-01-02T01:35:22.741161+09:00",
+  "generated_at": "2027-01-02T02:19:30.641326+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -143,23 +143,23 @@
     "short4h": {
       "strategy": "4H 단기 스윙",
       "started_at": "2026-12-31T15:47:15.333893+09:00",
-      "equity": 9975447.145205632,
-      "cash": 8962359.069983106,
-      "return_pct": -0.24552854794368528,
-      "realized_pnl": -37640.930016893195,
-      "closed_trades": 1,
-      "wins": 0,
+      "equity": 10017673.28411691,
+      "cash": 10017673.28411691,
+      "return_pct": 0.1767328411691027,
+      "realized_pnl": 17673.28411691147,
+      "closed_trades": 2,
+      "wins": 1,
       "losses": 1,
       "flat": 0,
-      "win_rate_pct": 0.0,
-      "profit_factor": 0.0,
+      "win_rate_pct": 50.0,
+      "profit_factor": 1.469523046029408,
       "max_drawdown_pct_sampled": 0.661557919737632,
-      "open_positions": 1,
+      "open_positions": 0,
       "stale_positions": 0,
       "max_consecutive_losses": 1,
-      "mean_win_pct": null,
+      "mean_win_pct": 5.531421413380467,
       "mean_loss_pct": -3.7640930016893197,
-      "mean_r": -1.0728452383321945
+      "mean_r": 0.7214165239386912
     }
   },
   "daily_equity": [
@@ -477,26 +477,6 @@
     "relative": {},
     "reversal": {},
     "radar": {},
-    "short4h": {
-      "KRW-PRL": {
-        "market": "KRW-PRL",
-        "entry": 86.0,
-        "stop": 84.27743622121874,
-        "target1": 90.93871811060937,
-        "target2": null,
-        "qty": 11616.287784887354,
-        "qty_initial": 11616.287784887354,
-        "cost": 1000000,
-        "proceeds": 0.0,
-        "entry_at": "2027-01-01T11:09:00+00:00",
-        "cursor": "2027-01-01T16:35:00+00:00",
-        "mark": 87.3,
-        "mark_at": "2027-01-01T16:35:00+00:00",
-        "target1_hit": false,
-        "signal": "short4h:KRW-PRL:2027-01-01T10:45:00+00:00",
-        "fills": [],
-        "stale": false
-      }
-    }
+    "short4h": {}
   }
 }
