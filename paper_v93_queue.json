@@ -2,12 +2,12 @@
   "schema": 1,
   "pending": [
     {
-      "id": "reversal:KRW-KITE:2027-01-01T02:00:00+00:00",
+      "id": "reversal:KRW-KITE:2027-01-01T03:00:00+00:00",
       "kind": "reversal",
-      "signal_at": "2027-01-01T11:20:19.049863+09:00",
+      "signal_at": "2027-01-01T12:10:59.444736+09:00",
       "row": {
         "market": "KRW-KITE",
-        "live_price": 90.8,
+        "live_price": 91.3,
         "liquid": true,
         "warning": false,
         "rr_strategy": {
@@ -16,27 +16,70 @@
             "name": "과매도 추세 전환",
             "type": "reversal",
             "level": 87.34006179305365,
-            "floor": 89.321,
-            "max_price": 92.455,
-            "rvol_1h": 2.097049866724927,
-            "confirmed_at": "2027-01-01T02:00:00+00:00",
+            "floor": 90.0196,
+            "max_price": 93.4538661185674,
+            "rvol_1h": 2.950050261317352,
+            "confirmed_at": "2027-01-01T03:00:00+00:00",
             "trend": "상승",
             "confirmed": true
           },
-          "live_price": 90.8,
+          "live_price": 91.3,
           "support": 87.2,
           "current": {
-            "entry": 90.8,
-            "stop": 86.95840599718775,
+            "entry": 91.3,
+            "stop": 86.95244840767765,
             "target1": 99.37330866704151,
             "target2": 129.7733086670415,
-            "rr": 2.085693078375374,
-            "rr_quality": "좋음",
-            "rr2": 9.641537218047254,
-            "risk_pct": 4.422177343992625,
-            "reward_pct": 9.223304677713816,
-            "max_entry_2r": 90.91469553022449,
-            "max_entry_3r": 89.88218739058205
+            "rr": 1.7417094095809185,
+            "rr_quality": "보통",
+            "rr2": 8.452030942135423,
+            "risk_pct": 4.952116883442102,
+            "reward_pct": 8.625148573235641,
+            "max_entry_2r": 90.9107317393996,
+            "max_entry_3r": 89.87772812590406
+          }
+        }
+      }
+    },
+    {
+      "id": "short4h:KRW-POWR:2027-01-01T03:00:00+00:00",
+      "kind": "short4h",
+      "signal_at": "2027-01-01T12:11:28.179093+09:00",
+      "row": {
+        "market": "KRW-POWR",
+        "live_price": 56.4,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "kind": "breakout",
+            "name": "1H 전고점 돌파/재돌파",
+            "level": 56.0,
+            "rank": 3,
+            "rvol": 0.19854258335125652,
+            "vwap": 54.83337658756271,
+            "trend": "초기 회복",
+            "ema20": 54.5964891765762,
+            "ema50": 54.96600488769993,
+            "slope_pct": 0.4467759620290668,
+            "trend_score": 1,
+            "confirmed_at": "2027-01-01T03:00:00+00:00",
+            "type": "short4h",
+            "confirmed": true,
+            "floor": 56.0,
+            "max_price": 57.3134
+          },
+          "live_price": 56.4,
+          "support": 55.8,
+          "current": {
+            "entry": 56.4,
+            "stop": 55.757126216015465,
+            "target1": 60.37856310800773,
+            "target2": null,
+            "rr": 5.114737244972088,
+            "risk_pct": 1.3373698683405908,
+            "reward_pct": 6.840295475905034
           }
         }
       }
@@ -50,6 +93,8 @@
     "radar:KRW-ICNT:2026-12-31T15:55:00+00:00",
     "short4h:KRW-CHIP:2026-12-31T21:45:00+00:00",
     "radar:KRW-KMNO:2027-01-01T01:00:00+00:00",
-    "reversal:KRW-KITE:2027-01-01T02:00:00+00:00"
+    "reversal:KRW-KITE:2027-01-01T02:00:00+00:00",
+    "reversal:KRW-KITE:2027-01-01T03:00:00+00:00",
+    "short4h:KRW-POWR:2027-01-01T03:00:00+00:00"
   ]
 }
