@@ -1,6 +1,50 @@
 {
   "schema": 1,
-  "pending": [],
+  "pending": [
+    {
+      "id": "short4h:KRW-BSB:2027-01-01T10:15:00+00:00",
+      "kind": "short4h",
+      "signal_at": "2027-01-01T19:29:21.339828+09:00",
+      "row": {
+        "market": "KRW-BSB",
+        "live_price": 80.5,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "kind": "breakout",
+            "name": "1H 전고점 돌파/재돌파",
+            "level": 79.7,
+            "rank": 3,
+            "rvol": 4.003759434882129,
+            "vwap": 77.54825422511016,
+            "trend": "초기 회복",
+            "ema20": 78.03243968564,
+            "ema50": 79.68316382339978,
+            "slope_pct": 0.040238535237158146,
+            "trend_score": 1,
+            "confirmed_at": "2027-01-01T10:15:00+00:00",
+            "type": "short4h",
+            "confirmed": true,
+            "floor": 79.7,
+            "max_price": 80.85276293728649
+          },
+          "live_price": 80.5,
+          "support": 79.3,
+          "current": {
+            "entry": 80.5,
+            "stop": 79.1932878625587,
+            "target1": 83.74664393127935,
+            "target2": null,
+            "rr": 2.1020090072908992,
+            "risk_pct": 1.8198017954055332,
+            "reward_pct": 3.8252397654265913
+          }
+        }
+      }
+    }
+  ],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
@@ -13,6 +57,7 @@
     "reversal:KRW-KITE:2027-01-01T03:00:00+00:00",
     "short4h:KRW-POWR:2027-01-01T03:00:00+00:00",
     "short4h:KRW-CHIP:2027-01-01T05:45:00+00:00",
-    "radar:KRW-NEAR:2027-01-01T06:35:00+00:00"
+    "radar:KRW-NEAR:2027-01-01T06:35:00+00:00",
+    "short4h:KRW-BSB:2027-01-01T10:15:00+00:00"
   ]
 }
