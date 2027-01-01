@@ -1,6 +1,6 @@
 {
   "version": "V10",
-  "generated_at": "2027-01-01T15:42:01.946853+09:00",
+  "generated_at": "2027-01-01T16:55:26.595627+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -101,9 +101,9 @@
     "reversal": {
       "strategy": "추세 전환",
       "started_at": null,
-      "equity": 9981605.470595725,
+      "equity": 9988164.081757836,
       "cash": 9000000,
-      "return_pct": -0.18394529404275328,
+      "return_pct": -0.11835918242163457,
       "realized_pnl": 0,
       "closed_trades": 0,
       "wins": 0,
@@ -122,23 +122,23 @@
     "radar": {
       "strategy": "급등 레이더",
       "started_at": null,
-      "equity": 10051610.757327626,
-      "cash": 9053608.758826626,
-      "return_pct": 0.5161075732762477,
-      "realized_pnl": 53608.758826627745,
-      "closed_trades": 2,
+      "equity": 10033644.304884879,
+      "cash": 10033644.304884879,
+      "return_pct": 0.33644304884878906,
+      "realized_pnl": 33644.304884879384,
+      "closed_trades": 3,
       "wins": 1,
-      "losses": 1,
+      "losses": 2,
       "flat": 0,
-      "win_rate_pct": 50.0,
-      "profit_factor": 5.033520656094389,
+      "win_rate_pct": 33.333333333333336,
+      "profit_factor": 2.011698611178932,
       "max_drawdown_pct_sampled": 0.23153765848796803,
-      "open_positions": 1,
+      "open_positions": 0,
       "stale_positions": 0,
       "max_consecutive_losses": 1,
       "mean_win_pct": 6.689956936100009,
-      "mean_loss_pct": -1.3290810534372344,
-      "mean_r": 0.39004763886103777
+      "mean_loss_pct": -1.6627632238060353,
+      "mean_r": -0.07330157409264149
     },
     "short4h": {
       "strategy": "4H 단기 스윙",
@@ -334,35 +334,16 @@
         "cost": 1000000,
         "proceeds": 0.0,
         "entry_at": "2027-01-01T03:11:00+00:00",
-        "cursor": "2027-01-01T06:42:00+00:00",
-        "mark": 89.8,
-        "mark_at": "2027-01-01T06:41:00+00:00",
+        "cursor": "2027-01-01T07:55:00+00:00",
+        "mark": 90.4,
+        "mark_at": "2027-01-01T07:55:00+00:00",
         "target1_hit": false,
         "signal": "reversal:KRW-KITE:2027-01-01T02:00:00+00:00",
         "fills": [],
         "stale": false
       }
     },
-    "radar": {
-      "KRW-NEAR": {
-        "market": "KRW-NEAR",
-        "entry": 3540.0,
-        "stop": 3476.2714285714287,
-        "target1": 3694.730410806773,
-        "target2": null,
-        "qty": 282.20360155376056,
-        "qty_initial": 282.20360155376056,
-        "cost": 1000000,
-        "proceeds": 0.0,
-        "entry_at": "2027-01-01T06:42:00+00:00",
-        "cursor": "2027-01-01T06:42:00+00:00",
-        "mark": 3540.0,
-        "mark_at": "2027-01-01T06:42:00+00:00",
-        "target1_hit": false,
-        "signal": "radar:KRW-NEAR:2027-01-01T06:35:00+00:00",
-        "fills": []
-      }
-    },
+    "radar": {},
     "short4h": {}
   }
 }
