@@ -2,2071 +2,2071 @@
   "latest": {
     "KRW-0G": {
       "grade": "-",
-      "score": 42,
-      "price": 112.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 107.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-1INCH": {
       "grade": "-",
-      "score": 47,
-      "price": 68.7,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 40,
+      "price": 68.0,
+      "daily_score": 14,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-2Z": {
       "grade": "-",
-      "score": 29,
-      "price": 17.0,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 35,
+      "price": 17.7,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-A": {
       "grade": "-",
-      "score": 25,
-      "price": 73.9,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 20,
+      "price": 73.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AAVE": {
       "grade": "-",
-      "score": 47,
-      "price": 130100.0,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 127800.0,
+      "daily_score": 28,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ADA": {
       "grade": "-",
-      "score": 36,
-      "price": 170.0,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 30,
+      "price": 168.0,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AERO": {
       "grade": "-",
-      "score": 39,
-      "price": 544.0,
-      "daily_score": 42,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 535.0,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AGLD": {
       "grade": "-",
-      "score": 36,
+      "score": 43,
       "price": 141.0,
       "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AHT": {
       "grade": "-",
-      "score": 27,
-      "price": 0.67,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 0.675,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AI": {
       "grade": "-",
       "score": 52,
-      "price": 16.2,
-      "daily_score": 26,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 15.5,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AKT": {
       "grade": "-",
       "score": 33,
       "price": 476.0,
       "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ALGO": {
-      "grade": "B",
-      "score": 72,
-      "price": 158.0,
-      "daily_score": 57,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 68,
+      "price": 152.0,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ALT": {
       "grade": "-",
-      "score": 33,
-      "price": 5.15,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 5.22,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ANIME": {
       "grade": "-",
       "score": 42,
-      "price": 2.74,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 2.76,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ANKR": {
       "grade": "-",
-      "score": 24,
-      "price": 3.34,
+      "score": 29,
+      "price": 3.35,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-API3": {
       "grade": "-",
       "score": 38,
-      "price": 204.0,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 203.0,
+      "daily_score": 29,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-APT": {
       "grade": "-",
-      "score": 26,
-      "price": 445.0,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 19,
+      "price": 432.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ARB": {
       "grade": "-",
-      "score": 7,
-      "price": 131.0,
+      "score": 10,
+      "price": 128.0,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ARDR": {
       "grade": "-",
-      "score": 40,
-      "price": 23.8,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 54,
+      "price": 24.5,
+      "daily_score": 39,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ARK": {
-      "grade": "C",
-      "score": 63,
-      "price": 183.0,
-      "daily_score": 37,
-      "asof": "2026-12-30T00:00:00+00:00"
-    },
-    "KRW-ARKM": {
-      "grade": "C",
-      "score": 62,
-      "price": 85.5,
-      "daily_score": 38,
-      "asof": "2026-12-30T00:00:00+00:00"
-    },
-    "KRW-ARX": {
       "grade": "-",
       "score": 56,
-      "price": 264.0,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 177.0,
+      "daily_score": 38,
+      "asof": "2026-12-31T00:00:00+00:00"
+    },
+    "KRW-ARKM": {
+      "grade": "-",
+      "score": 59,
+      "price": 81.6,
+      "daily_score": 19,
+      "asof": "2026-12-31T00:00:00+00:00"
+    },
+    "KRW-ARX": {
+      "grade": "B",
+      "score": 73,
+      "price": 282.0,
+      "daily_score": 50,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ASTR": {
       "grade": "-",
-      "score": 39,
-      "price": 4.82,
+      "score": 28,
+      "price": 4.73,
       "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ATH": {
       "grade": "-",
-      "score": 43,
-      "price": 3.64,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 15,
+      "price": 3.52,
+      "daily_score": 18,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ATOM": {
       "grade": "-",
-      "score": 19,
-      "price": 1236.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 47,
+      "price": 1287.0,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AUCTION": {
       "grade": "-",
-      "score": 37,
-      "price": 2735.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 29,
+      "price": 2667.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AVAX": {
       "grade": "-",
-      "score": 29,
-      "price": 7570.0,
+      "score": 22,
+      "price": 7440.0,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AVNT": {
       "grade": "-",
-      "score": 39,
-      "price": 65.6,
+      "score": 25,
+      "price": 57.2,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AWE": {
       "grade": "-",
-      "score": 35,
-      "price": 56.5,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 57.6,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AXIS": {
       "grade": "-",
-      "score": 45,
-      "price": 102.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 43,
+      "price": 94.1,
+      "daily_score": 28,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AXL": {
       "grade": "-",
-      "score": 34,
-      "price": 33.3,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 42,
+      "price": 33.8,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AXS": {
       "grade": "-",
-      "score": 42,
-      "price": 721.0,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 53,
+      "price": 732.0,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-AZTEC": {
       "grade": "-",
-      "score": 47,
+      "score": 45,
       "price": 11.5,
-      "daily_score": 35,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-B3": {
       "grade": "-",
-      "score": 46,
-      "price": 0.483,
-      "daily_score": 23,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 44,
+      "price": 0.48,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BABY": {
       "grade": "-",
-      "score": 43,
-      "price": 6.66,
-      "daily_score": 27,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 36,
+      "price": 6.64,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BARD": {
-      "grade": "C",
-      "score": 66,
+      "grade": "-",
+      "score": 59,
       "price": 135.0,
-      "daily_score": 41,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BAT": {
       "grade": "-",
-      "score": 48,
-      "price": 92.1,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 49,
+      "price": 87.3,
+      "daily_score": 31,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BCH": {
       "grade": "-",
-      "score": 39,
-      "price": 249900.0,
-      "daily_score": 23,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 37,
+      "price": 247900.0,
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BEAM": {
       "grade": "-",
-      "score": 25,
-      "price": 4.51,
+      "score": 20,
+      "price": 4.33,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BERA": {
       "grade": "-",
-      "score": 53,
-      "price": 93.3,
-      "daily_score": 45,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 92.2,
+      "daily_score": 23,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BFC": {
       "grade": "-",
-      "score": 50,
-      "price": 18.8,
-      "daily_score": 45,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 18.5,
+      "daily_score": 41,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BIGTIME": {
       "grade": "-",
-      "score": 51,
-      "price": 5.59,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 47,
+      "price": 5.51,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BIO": {
       "grade": "-",
-      "score": 56,
-      "price": 18.4,
+      "score": 54,
+      "price": 18.1,
       "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BIRB": {
       "grade": "C",
-      "score": 67,
-      "price": 112.0,
-      "daily_score": 41,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 69,
+      "price": 113.0,
+      "daily_score": 46,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BLEND": {
       "grade": "-",
-      "score": 33,
-      "price": 48.8,
-      "daily_score": 13,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 49,
+      "price": 49.0,
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BMT": {
       "grade": "-",
-      "score": 47,
-      "price": 20.1,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 44,
+      "price": 19.5,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BORA": {
       "grade": "-",
-      "score": 27,
+      "score": 38,
       "price": 23.5,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BOUNTY": {
       "grade": "-",
-      "score": 51,
-      "price": 12.8,
-      "daily_score": 30,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 56,
+      "price": 13.1,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BREV": {
-      "grade": "-",
-      "score": 56,
-      "price": 87.2,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 62,
+      "price": 90.0,
+      "daily_score": 40,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BSB": {
       "grade": "-",
       "score": 28,
-      "price": 78.8,
+      "price": 75.8,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BSV": {
       "grade": "-",
-      "score": 44,
-      "price": 19060.0,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 36,
+      "price": 18900.0,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BTC": {
       "grade": "-",
-      "score": 48,
-      "price": 67248000.0,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 45,
+      "price": 66748000.0,
+      "daily_score": 23,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-BTT": {
       "grade": "-",
       "score": 55,
-      "price": 0.000532,
+      "price": 0.000531,
       "daily_score": 47,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CAP": {
       "grade": "-",
-      "score": 36,
-      "price": 132.0,
-      "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 29,
+      "price": 129.0,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CARV": {
       "grade": "-",
-      "score": 33,
-      "price": 27.8,
-      "daily_score": 23,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 50,
+      "price": 28.4,
+      "daily_score": 30,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CASHCAT": {
       "grade": "-",
-      "score": 33,
-      "price": 61.5,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 36,
+      "price": 61.6,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CBK": {
       "grade": "-",
-      "score": 36,
-      "price": 187.0,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 50,
+      "price": 188.0,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CC": {
       "grade": "B",
-      "score": 75,
-      "price": 130.0,
-      "daily_score": 49,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 76,
+      "price": 146.0,
+      "daily_score": 55,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CELO": {
       "grade": "-",
-      "score": 48,
-      "price": 67.6,
-      "daily_score": 20,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 66.5,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CFG": {
       "grade": "-",
-      "score": 54,
-      "price": 82.1,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 56,
+      "price": 79.4,
+      "daily_score": 23,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CFX": {
       "grade": "-",
       "score": 34,
-      "price": 38.5,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 38.9,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CHIP": {
       "grade": "-",
-      "score": 58,
-      "price": 28.4,
-      "daily_score": 40,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 56,
+      "price": 29.7,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CHZ": {
       "grade": "-",
       "score": 31,
-      "price": 8.61,
+      "price": 8.56,
       "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CKB": {
-      "grade": "-",
-      "score": 42,
-      "price": 1.57,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 62,
+      "price": 1.67,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CLEAR": {
       "grade": "-",
-      "score": 25,
-      "price": 16.3,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 28,
+      "price": 15.9,
+      "daily_score": 13,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-COMP": {
       "grade": "-",
       "score": 23,
-      "price": 13870.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 13810.0,
+      "daily_score": 11,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-COW": {
-      "grade": "C",
-      "score": 69,
-      "price": 169.0,
-      "daily_score": 46,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "B",
+      "score": 74,
+      "price": 182.0,
+      "daily_score": 51,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CP": {
       "grade": "-",
-      "score": 49,
-      "price": 5.98,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 53,
+      "price": 6.15,
+      "daily_score": 34,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CRO": {
       "grade": "-",
-      "score": 18,
-      "price": 42.3,
+      "score": 16,
+      "price": 42.0,
       "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CRV": {
       "grade": "-",
-      "score": 44,
-      "price": 180.0,
-      "daily_score": 9,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 29,
+      "price": 170.0,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CT": {
       "grade": "-",
-      "score": 58,
-      "price": 209.0,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 56,
+      "price": 200.0,
+      "daily_score": 29,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CTC": {
       "grade": "-",
-      "score": 56,
-      "price": 85.3,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 53,
+      "price": 82.4,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CVC": {
       "grade": "-",
-      "score": 24,
-      "price": 13.6,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 15,
+      "price": 13.4,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-CYBER": {
       "grade": "-",
-      "score": 30,
-      "price": 212.0,
+      "score": 29,
+      "price": 210.0,
       "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DATA": {
       "grade": "-",
-      "score": 35,
-      "price": 80.2,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 27,
+      "price": 78.2,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DEEP": {
       "grade": "-",
-      "score": 37,
-      "price": 13.7,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 13.2,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DKA": {
       "grade": "-",
-      "score": 25,
-      "price": 2.84,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 27,
+      "price": 2.85,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DOGE": {
       "grade": "-",
-      "score": 28,
-      "price": 63.3,
+      "score": 22,
+      "price": 62.4,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DOOD": {
       "grade": "-",
-      "score": 28,
+      "score": 32,
       "price": 1.41,
       "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DOS": {
       "grade": "-",
-      "score": 45,
-      "price": 77.9,
-      "daily_score": 29,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 37,
+      "price": 74.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DOT": {
       "grade": "-",
-      "score": 25,
-      "price": 727.0,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 22,
+      "price": 705.0,
+      "daily_score": 13,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-DRV": {
       "grade": "-",
-      "score": 30,
-      "price": 419.0,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 59,
+      "price": 442.0,
+      "daily_score": 40,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-EDGE": {
-      "grade": "C",
-      "score": 67,
-      "price": 96.5,
-      "daily_score": 37,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "-",
+      "score": 57,
+      "price": 92.4,
+      "daily_score": 34,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-EGLD": {
       "grade": "-",
-      "score": 47,
-      "price": 3443.0,
-      "daily_score": 29,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 44,
+      "price": 3328.0,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ELF": {
       "grade": "-",
-      "score": 35,
-      "price": 54.2,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 54.8,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ELSA": {
       "grade": "-",
       "score": 52,
-      "price": 123.0,
+      "price": 121.0,
       "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ENA": {
       "grade": "-",
-      "score": 51,
-      "price": 174.0,
-      "daily_score": 41,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 47,
+      "price": 166.0,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ENS": {
       "grade": "-",
-      "score": 33,
-      "price": 3870.0,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 29,
+      "price": 3828.0,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ENSO": {
       "grade": "-",
-      "score": 38,
-      "price": 438.0,
+      "score": 32,
+      "price": 437.0,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ERA": {
       "grade": "-",
-      "score": 34,
-      "price": 62.6,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 63.5,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ESP": {
       "grade": "-",
-      "score": 38,
-      "price": 101.0,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 28,
+      "price": 99.6,
+      "daily_score": 14,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ETC": {
       "grade": "-",
-      "score": 29,
-      "price": 6385.0,
+      "score": 21,
+      "price": 6270.0,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ETH": {
       "grade": "-",
-      "score": 41,
-      "price": 2145000.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 45,
+      "price": 2163000.0,
+      "daily_score": 38,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ETHFI": {
       "grade": "-",
-      "score": 28,
-      "price": 452.0,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 21,
+      "price": 436.0,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-EUL": {
       "grade": "-",
       "score": 43,
-      "price": 914.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 915.0,
+      "daily_score": 19,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-EURC": {
       "grade": "-",
-      "score": 21,
-      "price": 1443.0,
-      "daily_score": 9,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 11,
+      "price": 1411.0,
+      "daily_score": 5,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-F": {
       "grade": "-",
-      "score": 37,
-      "price": 2.49,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 2.53,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-FCT2": {
       "grade": "-",
       "score": 36,
-      "price": 6.46,
+      "price": 6.53,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-FF": {
       "grade": "-",
-      "score": 21,
+      "score": 17,
       "price": 31.2,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-FIL": {
       "grade": "-",
       "score": 51,
-      "price": 609.0,
-      "daily_score": 36,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 610.0,
+      "daily_score": 45,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-FLOCK": {
       "grade": "-",
-      "score": 38,
-      "price": 35.7,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 30,
+      "price": 35.2,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-FLUID": {
-      "grade": "-",
-      "score": 49,
-      "price": 1535.0,
-      "daily_score": 26,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "B",
+      "score": 70,
+      "price": 1888.0,
+      "daily_score": 52,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-FOLD": {
       "grade": "-",
-      "score": 36,
-      "price": 30.9,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 40,
+      "price": 31.6,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-G": {
       "grade": "-",
-      "score": 44,
-      "price": 3.42,
-      "daily_score": 40,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 40,
+      "price": 3.36,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GAME2": {
       "grade": "-",
-      "score": 50,
-      "price": 1.0,
+      "score": 53,
+      "price": 1.01,
       "daily_score": 23,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GAS": {
       "grade": "-",
-      "score": 21,
-      "price": 1150.0,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 16,
+      "price": 1141.0,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GEOD": {
       "grade": "-",
-      "score": 46,
-      "price": 260.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 48,
+      "price": 262.0,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GLM": {
       "grade": "-",
-      "score": 23,
-      "price": 98.0,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 54,
+      "price": 103.0,
+      "daily_score": 39,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GMT": {
       "grade": "-",
-      "score": 29,
-      "price": 5.79,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 25,
+      "price": 5.78,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GRT": {
       "grade": "-",
-      "score": 18,
-      "price": 18.0,
+      "score": 21,
+      "price": 17.7,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GRVT": {
       "grade": "-",
-      "score": 19,
-      "price": 167.0,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 182.0,
+      "daily_score": 35,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-GTC": {
       "grade": "-",
       "score": 28,
-      "price": 125.0,
+      "price": 124.0,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HBAR": {
       "grade": "-",
-      "score": 21,
-      "price": 60.7,
-      "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 58.4,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HIVE": {
       "grade": "-",
-      "score": 35,
-      "price": 38.4,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 49,
+      "price": 39.0,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HOLO": {
       "grade": "-",
       "score": 52,
-      "price": 48.5,
-      "daily_score": 29,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 46.6,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HOME": {
-      "grade": "-",
-      "score": 59,
-      "price": 18.1,
-      "daily_score": 44,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 65,
+      "price": 13.7,
+      "daily_score": 49,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HP": {
       "grade": "-",
       "score": 43,
-      "price": 7.2,
-      "daily_score": 18,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 7.17,
+      "daily_score": 23,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HUNT": {
       "grade": "-",
       "score": 52,
-      "price": 87.7,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 86.9,
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-HYPER": {
       "grade": "-",
-      "score": 55,
-      "price": 45.0,
+      "score": 50,
+      "price": 44.4,
       "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ICP": {
       "grade": "-",
-      "score": 33,
-      "price": 1928.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 1877.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ID": {
       "grade": "-",
-      "score": 45,
-      "price": 23.4,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 23.8,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IMX": {
       "grade": "-",
-      "score": 38,
-      "price": 94.4,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 43,
+      "price": 94.7,
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IN": {
       "grade": "-",
       "score": 26,
-      "price": 20.8,
+      "price": 20.7,
       "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-INJ": {
       "grade": "-",
-      "score": 42,
-      "price": 6905.0,
-      "daily_score": 23,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 30,
+      "price": 6750.0,
+      "daily_score": 14,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IO": {
       "grade": "-",
-      "score": 21,
-      "price": 91.2,
+      "score": 18,
+      "price": 89.8,
       "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IOST": {
       "grade": "-",
-      "score": 23,
-      "price": 0.686,
+      "score": 33,
+      "price": 0.694,
       "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IOTA": {
       "grade": "-",
-      "score": 16,
-      "price": 31.1,
+      "score": 21,
+      "price": 30.4,
       "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IQ": {
       "grade": "-",
       "score": 39,
-      "price": 0.706,
+      "price": 0.708,
       "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-IRYS": {
       "grade": "-",
-      "score": 42,
-      "price": 17.3,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 35,
+      "price": 16.6,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-JPYC": {
       "grade": "-",
-      "score": 13,
-      "price": 8.32,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 11,
+      "price": 8.31,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-JST": {
-      "grade": "A",
-      "score": 83,
-      "price": 252.0,
-      "daily_score": 58,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "B",
+      "score": 70,
+      "price": 237.0,
+      "daily_score": 57,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-JTO": {
       "grade": "-",
-      "score": 59,
-      "price": 241.0,
-      "daily_score": 40,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 52,
+      "price": 232.0,
+      "daily_score": 33,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-JUP": {
       "grade": "-",
-      "score": 37,
-      "price": 266.0,
-      "daily_score": 36,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 23,
+      "price": 257.0,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KAIA": {
       "grade": "-",
-      "score": 20,
-      "price": 33.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 26,
+      "price": 33.1,
+      "daily_score": 18,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KAITO": {
       "grade": "-",
-      "score": 33,
-      "price": 148.0,
+      "score": 24,
+      "price": 143.0,
       "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KAT": {
       "grade": "-",
-      "score": 41,
-      "price": 3.1,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 3.07,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KAVA": {
       "grade": "-",
-      "score": 49,
-      "price": 39.3,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 37,
+      "price": 36.9,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KERNEL": {
       "grade": "-",
-      "score": 35,
-      "price": 56.5,
+      "score": 31,
+      "price": 56.1,
       "daily_score": 34,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KITE": {
       "grade": "-",
-      "score": 26,
-      "price": 86.8,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 89.0,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KMNO": {
-      "grade": "-",
-      "score": 53,
-      "price": 24.2,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 66,
+      "price": 26.8,
+      "daily_score": 44,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-KNC": {
       "grade": "-",
-      "score": 49,
+      "score": 56,
       "price": 114.0,
       "daily_score": 30,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LA": {
       "grade": "-",
-      "score": 37,
-      "price": 42.7,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 46,
+      "price": 42.8,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LAYER": {
       "grade": "-",
       "score": 34,
       "price": 45.5,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LINEA": {
       "grade": "-",
-      "score": 43,
+      "score": 47,
       "price": 2.4,
-      "daily_score": 40,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 35,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LINK": {
       "grade": "-",
-      "score": 40,
-      "price": 10270.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 30,
+      "price": 10010.0,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LIT": {
       "grade": "-",
-      "score": 36,
-      "price": 3237.0,
+      "score": 41,
+      "price": 3276.0,
       "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LPT": {
       "grade": "-",
-      "score": 17,
-      "price": 900.0,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 19,
+      "price": 891.0,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-LSK": {
       "grade": "-",
-      "score": 30,
-      "price": 154.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 152.0,
+      "daily_score": 13,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MANA": {
       "grade": "-",
-      "score": 40,
-      "price": 61.3,
-      "daily_score": 27,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 27,
+      "price": 58.6,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MASK": {
       "grade": "-",
-      "score": 20,
-      "price": 293.0,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 295.0,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MBL": {
       "grade": "-",
-      "score": 27,
+      "score": 25,
       "price": 0.681,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ME": {
       "grade": "-",
-      "score": 42,
-      "price": 37.2,
+      "score": 31,
+      "price": 37.8,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MED": {
       "grade": "-",
-      "score": 21,
-      "price": 1.61,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 33,
+      "price": 1.62,
+      "daily_score": 29,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MEGA": {
       "grade": "-",
-      "score": 39,
-      "price": 50.0,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 36,
+      "price": 49.4,
+      "daily_score": 19,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MET2": {
       "grade": "-",
-      "score": 50,
+      "score": 52,
       "price": 228.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-META": {
       "grade": "-",
       "score": 38,
-      "price": 7.26,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 7.35,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-META2": {
       "grade": "-",
-      "score": 46,
-      "price": 3129.0,
-      "daily_score": 30,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 51,
+      "price": 2902.0,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MEW": {
       "grade": "-",
       "score": 41,
-      "price": 0.363,
+      "price": 0.361,
       "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MINA": {
-      "grade": "-",
-      "score": 19,
-      "price": 47.6,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "B",
+      "score": 70,
+      "price": 57.0,
+      "daily_score": 50,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MIRA": {
       "grade": "-",
       "score": 49,
-      "price": 34.7,
+      "price": 34.9,
       "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MLK": {
-      "grade": "-",
-      "score": 27,
-      "price": 35.9,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 60,
+      "price": 38.3,
+      "daily_score": 38,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MMT": {
       "grade": "C",
-      "score": 65,
-      "price": 204.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 61,
+      "price": 194.0,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MNT": {
       "grade": "-",
-      "score": 30,
-      "price": 249.0,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 21,
+      "price": 242.0,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MOC": {
       "grade": "-",
-      "score": 23,
-      "price": 19.8,
-      "daily_score": 5,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 46,
+      "price": 20.2,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MOCA": {
       "grade": "-",
-      "score": 33,
-      "price": 5.98,
+      "score": 25,
+      "price": 5.88,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MON": {
       "grade": "-",
-      "score": 50,
-      "price": 12.4,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 42,
+      "price": 11.7,
+      "daily_score": 28,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MOODENG": {
       "grade": "-",
-      "score": 32,
-      "price": 32.4,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 25,
+      "price": 31.8,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MORPHO": {
       "grade": "-",
-      "score": 30,
-      "price": 2027.0,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 23,
+      "price": 1990.0,
+      "daily_score": 34,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MOVE": {
       "grade": "-",
-      "score": 48,
-      "price": 5.04,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 36,
+      "price": 4.87,
+      "daily_score": 16,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MPLX": {
       "grade": "-",
-      "score": 21,
-      "price": 50.8,
+      "score": 20,
+      "price": 50.0,
       "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MTL": {
       "grade": "-",
-      "score": 24,
-      "price": 236.0,
+      "score": 16,
+      "price": 235.0,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-MVL": {
       "grade": "-",
-      "score": 32,
-      "price": 0.908,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 37,
+      "price": 0.927,
+      "daily_score": 11,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NCT": {
       "grade": "-",
       "score": 46,
       "price": 9.02,
-      "daily_score": 26,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 28,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NEAR": {
       "grade": "-",
-      "score": 52,
-      "price": 3430.0,
-      "daily_score": 44,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 58,
+      "price": 3380.0,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NEO": {
       "grade": "-",
-      "score": 16,
-      "price": 1767.0,
+      "score": 18,
+      "price": 1765.0,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NEWT": {
       "grade": "-",
-      "score": 40,
-      "price": 39.4,
+      "score": 38,
+      "price": 39.1,
       "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NIL": {
       "grade": "-",
-      "score": 28,
-      "price": 46.2,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 47,
+      "price": 47.2,
+      "daily_score": 19,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NMR": {
       "grade": "-",
-      "score": 22,
-      "price": 9540.0,
+      "score": 21,
+      "price": 9495.0,
       "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-NXPC": {
       "grade": "-",
-      "score": 22,
+      "score": 24,
       "price": 136.0,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-O": {
       "grade": "-",
       "score": 20,
-      "price": 204.0,
+      "price": 203.0,
       "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ONDO": {
       "grade": "-",
-      "score": 25,
-      "price": 199.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 23,
+      "price": 182.0,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ONG": {
       "grade": "-",
       "score": 43,
-      "price": 68.5,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 68.4,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ONT": {
       "grade": "-",
-      "score": 43,
-      "price": 41.8,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 41.2,
+      "daily_score": 18,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-OP": {
       "grade": "-",
-      "score": 45,
-      "price": 89.4,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 25,
+      "price": 83.8,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-OPEN": {
       "grade": "-",
-      "score": 49,
-      "price": 101.0,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 44,
+      "price": 97.9,
+      "daily_score": 23,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-OPG": {
       "grade": "-",
-      "score": 36,
-      "price": 192.0,
-      "daily_score": 27,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 187.0,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ORBS": {
       "grade": "-",
-      "score": 39,
-      "price": 7.26,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 46,
+      "price": 7.39,
+      "daily_score": 16,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ORCA": {
       "grade": "-",
-      "score": 50,
-      "price": 1415.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 1386.0,
+      "daily_score": 29,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ORDER": {
       "grade": "-",
-      "score": 13,
-      "price": 21.5,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 9,
+      "price": 20.9,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PENDLE": {
       "grade": "-",
-      "score": 49,
-      "price": 1338.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 44,
+      "price": 1327.0,
+      "daily_score": 28,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PENGU": {
       "grade": "C",
-      "score": 66,
-      "price": 4.76,
-      "daily_score": 38,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 63,
+      "price": 4.77,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PEPE": {
       "grade": "-",
-      "score": 53,
-      "price": 0.00535,
-      "daily_score": 39,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 31,
+      "price": 0.00503,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PIEVERSE": {
-      "grade": "C",
-      "score": 63,
-      "price": 5770.0,
-      "daily_score": 37,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "-",
+      "score": 58,
+      "price": 5590.0,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PLUME": {
       "grade": "-",
-      "score": 35,
+      "score": 37,
       "price": 11.2,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-POD": {
-      "grade": "C",
-      "score": 66,
-      "price": 517.0,
-      "daily_score": 36,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "-",
+      "score": 56,
+      "price": 516.0,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-POKT": {
       "grade": "-",
       "score": 45,
-      "price": 5.71,
+      "price": 5.67,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-POL": {
       "grade": "-",
-      "score": 32,
-      "price": 77.4,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 21,
+      "price": 74.3,
+      "daily_score": 13,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-POLYX": {
       "grade": "-",
-      "score": 36,
-      "price": 29.4,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 47,
+      "price": 30.4,
+      "daily_score": 23,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PONS": {
       "grade": "-",
-      "score": 29,
-      "price": 165.0,
-      "daily_score": 38,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 16,
+      "price": 151.0,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-POWR": {
       "grade": "-",
-      "score": 49,
-      "price": 53.7,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 53,
+      "price": 55.6,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PRL": {
       "grade": "-",
-      "score": 57,
-      "price": 78.4,
-      "daily_score": 41,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 58,
+      "price": 83.9,
+      "daily_score": 35,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PROM": {
       "grade": "-",
-      "score": 34,
-      "price": 5560.0,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 5520.0,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PROS": {
       "grade": "-",
       "score": 44,
-      "price": 769.0,
-      "daily_score": 23,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 749.0,
+      "daily_score": 20,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PROVE": {
       "grade": "-",
-      "score": 28,
-      "price": 130.0,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 56,
+      "price": 144.0,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PUFFER": {
       "grade": "-",
-      "score": 44,
-      "price": 20.2,
-      "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 42,
+      "price": 19.5,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PUMP": {
-      "grade": "-",
-      "score": 51,
-      "price": 4.69,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "B",
+      "score": 70,
+      "price": 4.97,
+      "daily_score": 55,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PUNDIX": {
       "grade": "-",
-      "score": 52,
-      "price": 87.7,
-      "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 87.0,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PYTH": {
       "grade": "-",
       "score": 25,
-      "price": 54.2,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 52.8,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-PYUSD": {
       "grade": "-",
-      "score": 27,
-      "price": 1346.0,
-      "daily_score": 18,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 32,
+      "price": 1347.0,
+      "daily_score": 10,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-QKC": {
       "grade": "-",
-      "score": 29,
-      "price": 2.25,
+      "score": 25,
+      "price": 2.23,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-QTUM": {
       "grade": "-",
-      "score": 22,
-      "price": 755.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 759.0,
+      "daily_score": 34,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-QUID": {
       "grade": "-",
-      "score": 38,
-      "price": 47.8,
+      "score": 46,
+      "price": 48.5,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-RAY": {
       "grade": "-",
       "score": 41,
-      "price": 1723.0,
-      "daily_score": 37,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 1696.0,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-RE": {
       "grade": "-",
-      "score": 38,
-      "price": 194.0,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 186.0,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-RED": {
-      "grade": "B",
-      "score": 73,
-      "price": 163.0,
-      "daily_score": 47,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 65,
+      "price": 136.0,
+      "daily_score": 39,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-RENDER": {
       "grade": "-",
-      "score": 23,
-      "price": 1350.0,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 1343.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-RLUSD": {
       "grade": "-",
-      "score": 34,
-      "price": 1343.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 43,
+      "price": 1347.0,
+      "daily_score": 31,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-RSR": {
       "grade": "-",
       "score": 23,
       "price": 1.27,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SAFE": {
       "grade": "-",
-      "score": 38,
-      "price": 75.4,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 54,
+      "price": 80.0,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SAHARA": {
       "grade": "-",
-      "score": 53,
-      "price": 5.33,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 44,
+      "price": 5.13,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SAND": {
       "grade": "-",
-      "score": 44,
-      "price": 39.6,
-      "daily_score": 26,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 27,
+      "price": 37.3,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SC": {
       "grade": "-",
-      "score": 36,
-      "price": 0.661,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 33,
+      "price": 0.646,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SEI": {
       "grade": "-",
-      "score": 27,
-      "price": 40.2,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 25,
+      "price": 40.1,
+      "daily_score": 18,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SENT": {
       "grade": "-",
-      "score": 58,
-      "price": 38.8,
-      "daily_score": 58,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 43,
+      "price": 35.0,
+      "daily_score": 31,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SHIB": {
       "grade": "-",
-      "score": 22,
-      "price": 0.00408,
+      "score": 27,
+      "price": 0.004,
       "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SIGN": {
       "grade": "-",
-      "score": 11,
-      "price": 10.7,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 37,
+      "price": 11.1,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SKR": {
       "grade": "-",
-      "score": 50,
-      "price": 11.9,
-      "daily_score": 29,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 43,
+      "price": 12.0,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SKY": {
       "grade": "-",
-      "score": 31,
-      "price": 59.0,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 56.9,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SLX": {
       "grade": "-",
-      "score": 23,
-      "price": 29.5,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 26,
+      "price": 29.0,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SNT": {
       "grade": "-",
-      "score": 37,
-      "price": 6.79,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 49,
+      "price": 6.81,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SOL": {
       "grade": "-",
-      "score": 41,
-      "price": 81150.0,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 36,
+      "price": 80850.0,
+      "daily_score": 14,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SOMI": {
       "grade": "B",
-      "score": 76,
-      "price": 236.0,
+      "score": 79,
+      "price": 253.0,
       "daily_score": 49,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SONIC": {
       "grade": "-",
-      "score": 21,
-      "price": 22.2,
-      "daily_score": 26,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 22.4,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SOON": {
       "grade": "-",
       "score": 11,
-      "price": 241.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 233.0,
+      "daily_score": 11,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SPK": {
       "grade": "-",
       "score": 56,
-      "price": 20.4,
-      "daily_score": 40,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 20.1,
+      "daily_score": 38,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SPX": {
       "grade": "-",
-      "score": 45,
-      "price": 367.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 50,
+      "price": 366.0,
+      "daily_score": 28,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-STEEM": {
       "grade": "-",
-      "score": 48,
-      "price": 54.9,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 56,
+      "price": 57.0,
+      "daily_score": 40,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-STRAX": {
       "grade": "-",
-      "score": 38,
-      "price": 7.6,
+      "score": 36,
+      "price": 7.55,
       "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-STX": {
       "grade": "-",
-      "score": 31,
+      "score": 34,
       "price": 238.0,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 19,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SUI": {
       "grade": "-",
-      "score": 27,
-      "price": 748.0,
-      "daily_score": 7,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 25,
+      "price": 743.0,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SUN": {
       "grade": "-",
-      "score": 27,
+      "score": 40,
       "price": 17.6,
-      "daily_score": 13,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SUPER": {
-      "grade": "C",
-      "score": 63,
-      "price": 135.0,
-      "daily_score": 29,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "-",
+      "score": 58,
+      "price": 136.0,
+      "daily_score": 31,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-SYRUP": {
       "grade": "-",
-      "score": 39,
-      "price": 92.9,
-      "daily_score": 26,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 88.0,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-T": {
       "grade": "-",
-      "score": 49,
-      "price": 4.59,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 48,
+      "price": 4.62,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TAIKO": {
       "grade": "-",
       "score": 41,
-      "price": 59.7,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 58.9,
+      "daily_score": 14,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TAO": {
       "grade": "-",
-      "score": 33,
-      "price": 208000.0,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 28,
+      "price": 206700.0,
+      "daily_score": 11,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TFUEL": {
       "grade": "-",
-      "score": 41,
-      "price": 7.76,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 7.55,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-THETA": {
       "grade": "-",
-      "score": 10,
-      "price": 138.0,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 17,
+      "price": 129.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TIA": {
       "grade": "-",
-      "score": 40,
-      "price": 331.0,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 33,
+      "price": 328.0,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TOKAMAK": {
       "grade": "-",
-      "score": 13,
-      "price": 259.0,
-      "daily_score": 15,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 261.0,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TOSHI": {
       "grade": "-",
-      "score": 51,
-      "price": 0.095,
-      "daily_score": 36,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 47,
+      "price": 0.0941,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TRAC": {
       "grade": "-",
-      "score": 56,
-      "price": 313.0,
-      "daily_score": 33,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 52,
+      "price": 301.0,
+      "daily_score": 29,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TREE": {
       "grade": "-",
-      "score": 28,
-      "price": 29.4,
-      "daily_score": 22,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 29.1,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TRUMP": {
       "grade": "-",
-      "score": 41,
-      "price": 1040.0,
-      "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 24,
+      "price": 993.0,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TRUST": {
-      "grade": "-",
-      "score": 45,
-      "price": 81.8,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 61,
+      "price": 94.4,
+      "daily_score": 32,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-TRX": {
       "grade": "-",
-      "score": 40,
-      "price": 386.0,
-      "daily_score": 39,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 45,
+      "price": 387.0,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-UNI": {
-      "grade": "C",
-      "score": 66,
-      "price": 6620.0,
-      "daily_score": 51,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "-",
+      "score": 45,
+      "price": 6480.0,
+      "daily_score": 42,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-UP2": {
       "grade": "-",
-      "score": 49,
-      "price": 55.3,
+      "score": 54,
+      "price": 54.6,
       "daily_score": 30,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-USD1": {
       "grade": "-",
-      "score": 16,
-      "price": 1347.0,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 29,
+      "price": 1356.0,
+      "daily_score": 31,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-USDC": {
       "grade": "-",
-      "score": 23,
-      "price": 1345.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 32,
+      "price": 1352.0,
+      "daily_score": 34,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-USDE": {
       "grade": "-",
-      "score": 24,
-      "price": 1349.0,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 1352.0,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-USDG": {
       "grade": "-",
-      "score": 43,
-      "price": 1347.0,
+      "score": 49,
+      "price": 1354.0,
       "daily_score": 24,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-USDS": {
       "grade": "-",
       "score": 31,
-      "price": 1347.0,
-      "daily_score": 11,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 1350.0,
+      "daily_score": 14,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-USDT": {
       "grade": "-",
-      "score": 15,
-      "price": 1345.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 29,
+      "price": 1351.0,
+      "daily_score": 31,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-VANA": {
       "grade": "-",
-      "score": 28,
-      "price": 790.0,
+      "score": 20,
+      "price": 770.0,
       "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-VET": {
       "grade": "-",
-      "score": 15,
-      "price": 5.33,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 9,
+      "price": 5.24,
+      "daily_score": 12,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-VIRTUAL": {
       "grade": "-",
-      "score": 45,
-      "price": 419.0,
-      "daily_score": 37,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 38,
+      "price": 385.0,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-VTHO": {
       "grade": "-",
       "score": 52,
-      "price": 0.522,
-      "daily_score": 35,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 0.524,
+      "daily_score": 30,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-VVV": {
       "grade": "C",
-      "score": 65,
-      "price": 48980.0,
-      "daily_score": 44,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 68,
+      "price": 47050.0,
+      "daily_score": 54,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-W": {
       "grade": "-",
-      "score": 20,
-      "price": 8.14,
-      "daily_score": 14,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 34,
+      "price": 8.45,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WAL": {
       "grade": "-",
-      "score": 24,
-      "price": 24.8,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 25.4,
+      "daily_score": 21,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WAVES": {
       "grade": "-",
-      "score": 34,
-      "price": 128.0,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 25,
+      "price": 124.0,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WAXP": {
       "grade": "-",
-      "score": 23,
-      "price": 4.0,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 51,
+      "price": 4.13,
+      "daily_score": 33,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WCT": {
       "grade": "-",
-      "score": 40,
-      "price": 31.4,
-      "daily_score": 44,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 31.5,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WET": {
-      "grade": "-",
-      "score": 53,
-      "price": 50.4,
-      "daily_score": 30,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 60,
+      "price": 52.2,
+      "daily_score": 39,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WIF": {
       "grade": "-",
-      "score": 55,
-      "price": 159.0,
-      "daily_score": 13,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 39,
+      "price": 154.0,
+      "daily_score": 11,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WLD": {
       "grade": "-",
-      "score": 56,
-      "price": 349.0,
-      "daily_score": 41,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 45,
+      "price": 306.0,
+      "daily_score": 25,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-WLFI": {
       "grade": "-",
-      "score": 32,
-      "price": 9.08,
-      "daily_score": 17,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 28,
+      "price": 8.59,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XAUT": {
       "grade": "-",
-      "score": 10,
-      "price": 4737000.0,
-      "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 19,
+      "price": 4818000.0,
+      "daily_score": 17,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XCN": {
       "grade": "-",
-      "score": 28,
-      "price": 3.5,
+      "score": 24,
+      "price": 3.43,
       "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XEC": {
       "grade": "-",
       "score": 47,
-      "price": 0.00625,
-      "daily_score": 31,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 0.00632,
+      "daily_score": 36,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XLM": {
       "grade": "-",
       "score": 16,
-      "price": 146.0,
+      "price": 144.0,
       "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XPL": {
       "grade": "-",
-      "score": 37,
-      "price": 33.9,
-      "daily_score": 29,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 22,
+      "price": 32.6,
+      "daily_score": 15,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XRP": {
       "grade": "-",
-      "score": 25,
-      "price": 1018.0,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 23,
+      "price": 1001.0,
+      "daily_score": 7,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-XTZ": {
       "grade": "-",
-      "score": 33,
-      "price": 258.0,
-      "daily_score": 21,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 41,
+      "price": 260.0,
+      "daily_score": 26,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-YGG": {
       "grade": "-",
-      "score": 29,
-      "price": 24.9,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 51,
+      "price": 26.1,
+      "daily_score": 40,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZAMA": {
-      "grade": "-",
-      "score": 52,
-      "price": 48.7,
-      "daily_score": 39,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "grade": "C",
+      "score": 62,
+      "price": 52.3,
+      "daily_score": 44,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZBT": {
       "grade": "-",
-      "score": 42,
-      "price": 73.3,
-      "daily_score": 32,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 50,
+      "price": 73.0,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZETA": {
       "grade": "-",
       "score": 30,
-      "price": 29.8,
-      "daily_score": 19,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 30.2,
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZK": {
       "grade": "-",
-      "score": 45,
-      "price": 8.45,
-      "daily_score": 28,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 55,
+      "price": 8.84,
+      "daily_score": 37,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZKC": {
       "grade": "-",
-      "score": 41,
-      "price": 24.0,
-      "daily_score": 10,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 53,
+      "price": 24.5,
+      "daily_score": 27,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZKP": {
       "grade": "-",
-      "score": 28,
-      "price": 30.3,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 57,
+      "price": 32.0,
+      "daily_score": 34,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZORA": {
       "grade": "-",
-      "score": 33,
-      "price": 4.83,
-      "daily_score": 12,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 46,
+      "price": 4.9,
+      "daily_score": 22,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZRO": {
       "grade": "-",
       "score": 31,
-      "price": 763.0,
-      "daily_score": 16,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "price": 765.0,
+      "daily_score": 24,
+      "asof": "2026-12-31T00:00:00+00:00"
     },
     "KRW-ZRX": {
       "grade": "-",
-      "score": 59,
-      "price": 89.5,
-      "daily_score": 34,
-      "asof": "2026-12-30T00:00:00+00:00"
+      "score": 43,
+      "price": 86.4,
+      "daily_score": 19,
+      "asof": "2026-12-31T00:00:00+00:00"
     }
   },
-  "updated_at": "2026-12-31T09:26:02.259838+09:00",
+  "updated_at": "2027-01-01T09:11:13.090137+09:00",
   "v7_snapshot": {
     "KRW-GEOD": {
       "grade": "-",
@@ -7101,8 +7101,1974 @@
         }
       ],
       "removed": []
+    },
+    {
+      "time": "2027-01-01T09:11:13.090137+09:00",
+      "boundary": "2027-01-01T00:00:00+00:00",
+      "new_a": [],
+      "dropped_a": [
+        "KRW-JST"
+      ],
+      "grade_changes": [
+        {
+          "market": "KRW-ALGO",
+          "from": "B",
+          "to": "C",
+          "old_score": 72,
+          "new_score": 68
+        },
+        {
+          "market": "KRW-ARK",
+          "from": "C",
+          "to": "-",
+          "old_score": 63,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-ARKM",
+          "from": "C",
+          "to": "-",
+          "old_score": 62,
+          "new_score": 59
+        },
+        {
+          "market": "KRW-ARX",
+          "from": "-",
+          "to": "B",
+          "old_score": 56,
+          "new_score": 73
+        },
+        {
+          "market": "KRW-BARD",
+          "from": "C",
+          "to": "-",
+          "old_score": 66,
+          "new_score": 59
+        },
+        {
+          "market": "KRW-BREV",
+          "from": "-",
+          "to": "C",
+          "old_score": 56,
+          "new_score": 62
+        },
+        {
+          "market": "KRW-CKB",
+          "from": "-",
+          "to": "C",
+          "old_score": 42,
+          "new_score": 62
+        },
+        {
+          "market": "KRW-COW",
+          "from": "C",
+          "to": "B",
+          "old_score": 69,
+          "new_score": 74
+        },
+        {
+          "market": "KRW-EDGE",
+          "from": "C",
+          "to": "-",
+          "old_score": 67,
+          "new_score": 57
+        },
+        {
+          "market": "KRW-FLUID",
+          "from": "-",
+          "to": "B",
+          "old_score": 49,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-HOME",
+          "from": "-",
+          "to": "C",
+          "old_score": 59,
+          "new_score": 65
+        },
+        {
+          "market": "KRW-JST",
+          "from": "A",
+          "to": "B",
+          "old_score": 83,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-KMNO",
+          "from": "-",
+          "to": "C",
+          "old_score": 53,
+          "new_score": 66
+        },
+        {
+          "market": "KRW-MINA",
+          "from": "-",
+          "to": "B",
+          "old_score": 19,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-MLK",
+          "from": "-",
+          "to": "C",
+          "old_score": 27,
+          "new_score": 60
+        },
+        {
+          "market": "KRW-PIEVERSE",
+          "from": "C",
+          "to": "-",
+          "old_score": 63,
+          "new_score": 58
+        },
+        {
+          "market": "KRW-POD",
+          "from": "C",
+          "to": "-",
+          "old_score": 66,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-PUMP",
+          "from": "-",
+          "to": "B",
+          "old_score": 51,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-RED",
+          "from": "B",
+          "to": "C",
+          "old_score": 73,
+          "new_score": 65
+        },
+        {
+          "market": "KRW-SUPER",
+          "from": "C",
+          "to": "-",
+          "old_score": 63,
+          "new_score": 58
+        },
+        {
+          "market": "KRW-TRUST",
+          "from": "-",
+          "to": "C",
+          "old_score": 45,
+          "new_score": 61
+        },
+        {
+          "market": "KRW-UNI",
+          "from": "C",
+          "to": "-",
+          "old_score": 66,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-WET",
+          "from": "-",
+          "to": "C",
+          "old_score": 53,
+          "new_score": 60
+        },
+        {
+          "market": "KRW-ZAMA",
+          "from": "-",
+          "to": "C",
+          "old_score": 52,
+          "new_score": 62
+        }
+      ],
+      "score_changes": [
+        {
+          "market": "KRW-0G",
+          "from": "-",
+          "to": "-",
+          "old_score": 42,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-1INCH",
+          "from": "-",
+          "to": "-",
+          "old_score": 47,
+          "new_score": 40
+        },
+        {
+          "market": "KRW-2Z",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 35
+        },
+        {
+          "market": "KRW-A",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 20
+        },
+        {
+          "market": "KRW-AAVE",
+          "from": "-",
+          "to": "-",
+          "old_score": 47,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-ADA",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 30
+        },
+        {
+          "market": "KRW-AERO",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-AGLD",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 43
+        },
+        {
+          "market": "KRW-AHT",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-ALGO",
+          "from": "B",
+          "to": "C",
+          "old_score": 72,
+          "new_score": 68
+        },
+        {
+          "market": "KRW-ALT",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-ANKR",
+          "from": "-",
+          "to": "-",
+          "old_score": 24,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-APT",
+          "from": "-",
+          "to": "-",
+          "old_score": 26,
+          "new_score": 19
+        },
+        {
+          "market": "KRW-ARB",
+          "from": "-",
+          "to": "-",
+          "old_score": 7,
+          "new_score": 10
+        },
+        {
+          "market": "KRW-ARDR",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 54
+        },
+        {
+          "market": "KRW-ARK",
+          "from": "C",
+          "to": "-",
+          "old_score": 63,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-ARKM",
+          "from": "C",
+          "to": "-",
+          "old_score": 62,
+          "new_score": 59
+        },
+        {
+          "market": "KRW-ARX",
+          "from": "-",
+          "to": "B",
+          "old_score": 56,
+          "new_score": 73
+        },
+        {
+          "market": "KRW-ASTR",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 28
+        },
+        {
+          "market": "KRW-ATH",
+          "from": "-",
+          "to": "-",
+          "old_score": 43,
+          "new_score": 15
+        },
+        {
+          "market": "KRW-ATOM",
+          "from": "-",
+          "to": "-",
+          "old_score": 19,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-AUCTION",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-AVAX",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 22
+        },
+        {
+          "market": "KRW-AVNT",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-AWE",
+          "from": "-",
+          "to": "-",
+          "old_score": 35,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-AXIS",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 43
+        },
+        {
+          "market": "KRW-AXL",
+          "from": "-",
+          "to": "-",
+          "old_score": 34,
+          "new_score": 42
+        },
+        {
+          "market": "KRW-AXS",
+          "from": "-",
+          "to": "-",
+          "old_score": 42,
+          "new_score": 53
+        },
+        {
+          "market": "KRW-AZTEC",
+          "from": "-",
+          "to": "-",
+          "old_score": 47,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-B3",
+          "from": "-",
+          "to": "-",
+          "old_score": 46,
+          "new_score": 44
+        },
+        {
+          "market": "KRW-BABY",
+          "from": "-",
+          "to": "-",
+          "old_score": 43,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-BARD",
+          "from": "C",
+          "to": "-",
+          "old_score": 66,
+          "new_score": 59
+        },
+        {
+          "market": "KRW-BAT",
+          "from": "-",
+          "to": "-",
+          "old_score": 48,
+          "new_score": 49
+        },
+        {
+          "market": "KRW-BCH",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 37
+        },
+        {
+          "market": "KRW-BEAM",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 20
+        },
+        {
+          "market": "KRW-BERA",
+          "from": "-",
+          "to": "-",
+          "old_score": 53,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-BFC",
+          "from": "-",
+          "to": "-",
+          "old_score": 50,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-BIGTIME",
+          "from": "-",
+          "to": "-",
+          "old_score": 51,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-BIO",
+          "from": "-",
+          "to": "-",
+          "old_score": 56,
+          "new_score": 54
+        },
+        {
+          "market": "KRW-BIRB",
+          "from": "C",
+          "to": "C",
+          "old_score": 67,
+          "new_score": 69
+        },
+        {
+          "market": "KRW-BLEND",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 49
+        },
+        {
+          "market": "KRW-BMT",
+          "from": "-",
+          "to": "-",
+          "old_score": 47,
+          "new_score": 44
+        },
+        {
+          "market": "KRW-BORA",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-BOUNTY",
+          "from": "-",
+          "to": "-",
+          "old_score": 51,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-BREV",
+          "from": "-",
+          "to": "C",
+          "old_score": 56,
+          "new_score": 62
+        },
+        {
+          "market": "KRW-BSV",
+          "from": "-",
+          "to": "-",
+          "old_score": 44,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-BTC",
+          "from": "-",
+          "to": "-",
+          "old_score": 48,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-CAP",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-CARV",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 50
+        },
+        {
+          "market": "KRW-CASHCAT",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-CBK",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 50
+        },
+        {
+          "market": "KRW-CC",
+          "from": "B",
+          "to": "B",
+          "old_score": 75,
+          "new_score": 76
+        },
+        {
+          "market": "KRW-CELO",
+          "from": "-",
+          "to": "-",
+          "old_score": 48,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-CFG",
+          "from": "-",
+          "to": "-",
+          "old_score": 54,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-CHIP",
+          "from": "-",
+          "to": "-",
+          "old_score": 58,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-CKB",
+          "from": "-",
+          "to": "C",
+          "old_score": 42,
+          "new_score": 62
+        },
+        {
+          "market": "KRW-CLEAR",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 28
+        },
+        {
+          "market": "KRW-COW",
+          "from": "C",
+          "to": "B",
+          "old_score": 69,
+          "new_score": 74
+        },
+        {
+          "market": "KRW-CP",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 53
+        },
+        {
+          "market": "KRW-CRO",
+          "from": "-",
+          "to": "-",
+          "old_score": 18,
+          "new_score": 16
+        },
+        {
+          "market": "KRW-CRV",
+          "from": "-",
+          "to": "-",
+          "old_score": 44,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-CT",
+          "from": "-",
+          "to": "-",
+          "old_score": 58,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-CTC",
+          "from": "-",
+          "to": "-",
+          "old_score": 56,
+          "new_score": 53
+        },
+        {
+          "market": "KRW-CVC",
+          "from": "-",
+          "to": "-",
+          "old_score": 24,
+          "new_score": 15
+        },
+        {
+          "market": "KRW-CYBER",
+          "from": "-",
+          "to": "-",
+          "old_score": 30,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-DATA",
+          "from": "-",
+          "to": "-",
+          "old_score": 35,
+          "new_score": 27
+        },
+        {
+          "market": "KRW-DEEP",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-DKA",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 27
+        },
+        {
+          "market": "KRW-DOGE",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 22
+        },
+        {
+          "market": "KRW-DOOD",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 32
+        },
+        {
+          "market": "KRW-DOS",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 37
+        },
+        {
+          "market": "KRW-DOT",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 22
+        },
+        {
+          "market": "KRW-DRV",
+          "from": "-",
+          "to": "-",
+          "old_score": 30,
+          "new_score": 59
+        },
+        {
+          "market": "KRW-EDGE",
+          "from": "C",
+          "to": "-",
+          "old_score": 67,
+          "new_score": 57
+        },
+        {
+          "market": "KRW-EGLD",
+          "from": "-",
+          "to": "-",
+          "old_score": 47,
+          "new_score": 44
+        },
+        {
+          "market": "KRW-ELF",
+          "from": "-",
+          "to": "-",
+          "old_score": 35,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-ENA",
+          "from": "-",
+          "to": "-",
+          "old_score": 51,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-ENS",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-ENSO",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 32
+        },
+        {
+          "market": "KRW-ERA",
+          "from": "-",
+          "to": "-",
+          "old_score": 34,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-ESP",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 28
+        },
+        {
+          "market": "KRW-ETC",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-ETH",
+          "from": "-",
+          "to": "-",
+          "old_score": 41,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-ETHFI",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-EURC",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 11
+        },
+        {
+          "market": "KRW-F",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-FF",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 17
+        },
+        {
+          "market": "KRW-FLOCK",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 30
+        },
+        {
+          "market": "KRW-FLUID",
+          "from": "-",
+          "to": "B",
+          "old_score": 49,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-FOLD",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 40
+        },
+        {
+          "market": "KRW-G",
+          "from": "-",
+          "to": "-",
+          "old_score": 44,
+          "new_score": 40
+        },
+        {
+          "market": "KRW-GAME2",
+          "from": "-",
+          "to": "-",
+          "old_score": 50,
+          "new_score": 53
+        },
+        {
+          "market": "KRW-GAS",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 16
+        },
+        {
+          "market": "KRW-GEOD",
+          "from": "-",
+          "to": "-",
+          "old_score": 46,
+          "new_score": 48
+        },
+        {
+          "market": "KRW-GLM",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 54
+        },
+        {
+          "market": "KRW-GMT",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-GRT",
+          "from": "-",
+          "to": "-",
+          "old_score": 18,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-GRVT",
+          "from": "-",
+          "to": "-",
+          "old_score": 19,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-HBAR",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-HIVE",
+          "from": "-",
+          "to": "-",
+          "old_score": 35,
+          "new_score": 49
+        },
+        {
+          "market": "KRW-HOME",
+          "from": "-",
+          "to": "C",
+          "old_score": 59,
+          "new_score": 65
+        },
+        {
+          "market": "KRW-HYPER",
+          "from": "-",
+          "to": "-",
+          "old_score": 55,
+          "new_score": 50
+        },
+        {
+          "market": "KRW-ICP",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-ID",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-IMX",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 43
+        },
+        {
+          "market": "KRW-INJ",
+          "from": "-",
+          "to": "-",
+          "old_score": 42,
+          "new_score": 30
+        },
+        {
+          "market": "KRW-IO",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 18
+        },
+        {
+          "market": "KRW-IOST",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 33
+        },
+        {
+          "market": "KRW-IOTA",
+          "from": "-",
+          "to": "-",
+          "old_score": 16,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-IRYS",
+          "from": "-",
+          "to": "-",
+          "old_score": 42,
+          "new_score": 35
+        },
+        {
+          "market": "KRW-JPYC",
+          "from": "-",
+          "to": "-",
+          "old_score": 13,
+          "new_score": 11
+        },
+        {
+          "market": "KRW-JST",
+          "from": "A",
+          "to": "B",
+          "old_score": 83,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-JTO",
+          "from": "-",
+          "to": "-",
+          "old_score": 59,
+          "new_score": 52
+        },
+        {
+          "market": "KRW-JUP",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 23
+        },
+        {
+          "market": "KRW-KAIA",
+          "from": "-",
+          "to": "-",
+          "old_score": 20,
+          "new_score": 26
+        },
+        {
+          "market": "KRW-KAITO",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-KAT",
+          "from": "-",
+          "to": "-",
+          "old_score": 41,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-KAVA",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 37
+        },
+        {
+          "market": "KRW-KERNEL",
+          "from": "-",
+          "to": "-",
+          "old_score": 35,
+          "new_score": 31
+        },
+        {
+          "market": "KRW-KITE",
+          "from": "-",
+          "to": "-",
+          "old_score": 26,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-KMNO",
+          "from": "-",
+          "to": "C",
+          "old_score": 53,
+          "new_score": 66
+        },
+        {
+          "market": "KRW-KNC",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-LA",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 46
+        },
+        {
+          "market": "KRW-LINEA",
+          "from": "-",
+          "to": "-",
+          "old_score": 43,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-LINK",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 30
+        },
+        {
+          "market": "KRW-LIT",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-LPT",
+          "from": "-",
+          "to": "-",
+          "old_score": 17,
+          "new_score": 19
+        },
+        {
+          "market": "KRW-LSK",
+          "from": "-",
+          "to": "-",
+          "old_score": 30,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-MANA",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 27
+        },
+        {
+          "market": "KRW-MASK",
+          "from": "-",
+          "to": "-",
+          "old_score": 20,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-MBL",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-ME",
+          "from": "-",
+          "to": "-",
+          "old_score": 42,
+          "new_score": 31
+        },
+        {
+          "market": "KRW-MED",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 33
+        },
+        {
+          "market": "KRW-MEGA",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-MET2",
+          "from": "-",
+          "to": "-",
+          "old_score": 50,
+          "new_score": 52
+        },
+        {
+          "market": "KRW-META2",
+          "from": "-",
+          "to": "-",
+          "old_score": 46,
+          "new_score": 51
+        },
+        {
+          "market": "KRW-MINA",
+          "from": "-",
+          "to": "B",
+          "old_score": 19,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-MLK",
+          "from": "-",
+          "to": "C",
+          "old_score": 27,
+          "new_score": 60
+        },
+        {
+          "market": "KRW-MMT",
+          "from": "C",
+          "to": "C",
+          "old_score": 65,
+          "new_score": 61
+        },
+        {
+          "market": "KRW-MNT",
+          "from": "-",
+          "to": "-",
+          "old_score": 30,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-MOC",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 46
+        },
+        {
+          "market": "KRW-MOCA",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-MON",
+          "from": "-",
+          "to": "-",
+          "old_score": 50,
+          "new_score": 42
+        },
+        {
+          "market": "KRW-MOODENG",
+          "from": "-",
+          "to": "-",
+          "old_score": 32,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-MORPHO",
+          "from": "-",
+          "to": "-",
+          "old_score": 30,
+          "new_score": 23
+        },
+        {
+          "market": "KRW-MOVE",
+          "from": "-",
+          "to": "-",
+          "old_score": 48,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-MPLX",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 20
+        },
+        {
+          "market": "KRW-MTL",
+          "from": "-",
+          "to": "-",
+          "old_score": 24,
+          "new_score": 16
+        },
+        {
+          "market": "KRW-MVL",
+          "from": "-",
+          "to": "-",
+          "old_score": 32,
+          "new_score": 37
+        },
+        {
+          "market": "KRW-NEAR",
+          "from": "-",
+          "to": "-",
+          "old_score": 52,
+          "new_score": 58
+        },
+        {
+          "market": "KRW-NEO",
+          "from": "-",
+          "to": "-",
+          "old_score": 16,
+          "new_score": 18
+        },
+        {
+          "market": "KRW-NEWT",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-NIL",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-NMR",
+          "from": "-",
+          "to": "-",
+          "old_score": 22,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-NXPC",
+          "from": "-",
+          "to": "-",
+          "old_score": 22,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-ONDO",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 23
+        },
+        {
+          "market": "KRW-ONT",
+          "from": "-",
+          "to": "-",
+          "old_score": 43,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-OP",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-OPEN",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 44
+        },
+        {
+          "market": "KRW-OPG",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-ORBS",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 46
+        },
+        {
+          "market": "KRW-ORCA",
+          "from": "-",
+          "to": "-",
+          "old_score": 50,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-ORDER",
+          "from": "-",
+          "to": "-",
+          "old_score": 13,
+          "new_score": 9
+        },
+        {
+          "market": "KRW-PENDLE",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 44
+        },
+        {
+          "market": "KRW-PENGU",
+          "from": "C",
+          "to": "C",
+          "old_score": 66,
+          "new_score": 63
+        },
+        {
+          "market": "KRW-PEPE",
+          "from": "-",
+          "to": "-",
+          "old_score": 53,
+          "new_score": 31
+        },
+        {
+          "market": "KRW-PIEVERSE",
+          "from": "C",
+          "to": "-",
+          "old_score": 63,
+          "new_score": 58
+        },
+        {
+          "market": "KRW-PLUME",
+          "from": "-",
+          "to": "-",
+          "old_score": 35,
+          "new_score": 37
+        },
+        {
+          "market": "KRW-POD",
+          "from": "C",
+          "to": "-",
+          "old_score": 66,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-POL",
+          "from": "-",
+          "to": "-",
+          "old_score": 32,
+          "new_score": 21
+        },
+        {
+          "market": "KRW-POLYX",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-PONS",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 16
+        },
+        {
+          "market": "KRW-POWR",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 53
+        },
+        {
+          "market": "KRW-PRL",
+          "from": "-",
+          "to": "-",
+          "old_score": 57,
+          "new_score": 58
+        },
+        {
+          "market": "KRW-PROM",
+          "from": "-",
+          "to": "-",
+          "old_score": 34,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-PROVE",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-PUFFER",
+          "from": "-",
+          "to": "-",
+          "old_score": 44,
+          "new_score": 42
+        },
+        {
+          "market": "KRW-PUMP",
+          "from": "-",
+          "to": "B",
+          "old_score": 51,
+          "new_score": 70
+        },
+        {
+          "market": "KRW-PUNDIX",
+          "from": "-",
+          "to": "-",
+          "old_score": 52,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-PYUSD",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 32
+        },
+        {
+          "market": "KRW-QKC",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-QTUM",
+          "from": "-",
+          "to": "-",
+          "old_score": 22,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-QUID",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 46
+        },
+        {
+          "market": "KRW-RE",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-RED",
+          "from": "B",
+          "to": "C",
+          "old_score": 73,
+          "new_score": 65
+        },
+        {
+          "market": "KRW-RENDER",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-RLUSD",
+          "from": "-",
+          "to": "-",
+          "old_score": 34,
+          "new_score": 43
+        },
+        {
+          "market": "KRW-SAFE",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 54
+        },
+        {
+          "market": "KRW-SAHARA",
+          "from": "-",
+          "to": "-",
+          "old_score": 53,
+          "new_score": 44
+        },
+        {
+          "market": "KRW-SAND",
+          "from": "-",
+          "to": "-",
+          "old_score": 44,
+          "new_score": 27
+        },
+        {
+          "market": "KRW-SC",
+          "from": "-",
+          "to": "-",
+          "old_score": 36,
+          "new_score": 33
+        },
+        {
+          "market": "KRW-SEI",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-SENT",
+          "from": "-",
+          "to": "-",
+          "old_score": 58,
+          "new_score": 43
+        },
+        {
+          "market": "KRW-SHIB",
+          "from": "-",
+          "to": "-",
+          "old_score": 22,
+          "new_score": 27
+        },
+        {
+          "market": "KRW-SIGN",
+          "from": "-",
+          "to": "-",
+          "old_score": 11,
+          "new_score": 37
+        },
+        {
+          "market": "KRW-SKR",
+          "from": "-",
+          "to": "-",
+          "old_score": 50,
+          "new_score": 43
+        },
+        {
+          "market": "KRW-SKY",
+          "from": "-",
+          "to": "-",
+          "old_score": 31,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-SLX",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 26
+        },
+        {
+          "market": "KRW-SNT",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 49
+        },
+        {
+          "market": "KRW-SOL",
+          "from": "-",
+          "to": "-",
+          "old_score": 41,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-SOMI",
+          "from": "B",
+          "to": "B",
+          "old_score": 76,
+          "new_score": 79
+        },
+        {
+          "market": "KRW-SONIC",
+          "from": "-",
+          "to": "-",
+          "old_score": 21,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-SPX",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 50
+        },
+        {
+          "market": "KRW-STEEM",
+          "from": "-",
+          "to": "-",
+          "old_score": 48,
+          "new_score": 56
+        },
+        {
+          "market": "KRW-STRAX",
+          "from": "-",
+          "to": "-",
+          "old_score": 38,
+          "new_score": 36
+        },
+        {
+          "market": "KRW-STX",
+          "from": "-",
+          "to": "-",
+          "old_score": 31,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-SUI",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-SUN",
+          "from": "-",
+          "to": "-",
+          "old_score": 27,
+          "new_score": 40
+        },
+        {
+          "market": "KRW-SUPER",
+          "from": "C",
+          "to": "-",
+          "old_score": 63,
+          "new_score": 58
+        },
+        {
+          "market": "KRW-SYRUP",
+          "from": "-",
+          "to": "-",
+          "old_score": 39,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-T",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 48
+        },
+        {
+          "market": "KRW-TAO",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 28
+        },
+        {
+          "market": "KRW-TFUEL",
+          "from": "-",
+          "to": "-",
+          "old_score": 41,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-THETA",
+          "from": "-",
+          "to": "-",
+          "old_score": 10,
+          "new_score": 17
+        },
+        {
+          "market": "KRW-TIA",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 33
+        },
+        {
+          "market": "KRW-TOKAMAK",
+          "from": "-",
+          "to": "-",
+          "old_score": 13,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-TOSHI",
+          "from": "-",
+          "to": "-",
+          "old_score": 51,
+          "new_score": 47
+        },
+        {
+          "market": "KRW-TRAC",
+          "from": "-",
+          "to": "-",
+          "old_score": 56,
+          "new_score": 52
+        },
+        {
+          "market": "KRW-TREE",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-TRUMP",
+          "from": "-",
+          "to": "-",
+          "old_score": 41,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-TRUST",
+          "from": "-",
+          "to": "C",
+          "old_score": 45,
+          "new_score": 61
+        },
+        {
+          "market": "KRW-TRX",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-UNI",
+          "from": "C",
+          "to": "-",
+          "old_score": 66,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-UP2",
+          "from": "-",
+          "to": "-",
+          "old_score": 49,
+          "new_score": 54
+        },
+        {
+          "market": "KRW-USD1",
+          "from": "-",
+          "to": "-",
+          "old_score": 16,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-USDC",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 32
+        },
+        {
+          "market": "KRW-USDE",
+          "from": "-",
+          "to": "-",
+          "old_score": 24,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-USDG",
+          "from": "-",
+          "to": "-",
+          "old_score": 43,
+          "new_score": 49
+        },
+        {
+          "market": "KRW-USDT",
+          "from": "-",
+          "to": "-",
+          "old_score": 15,
+          "new_score": 29
+        },
+        {
+          "market": "KRW-VANA",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 20
+        },
+        {
+          "market": "KRW-VET",
+          "from": "-",
+          "to": "-",
+          "old_score": 15,
+          "new_score": 9
+        },
+        {
+          "market": "KRW-VIRTUAL",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 38
+        },
+        {
+          "market": "KRW-VVV",
+          "from": "C",
+          "to": "C",
+          "old_score": 65,
+          "new_score": 68
+        },
+        {
+          "market": "KRW-W",
+          "from": "-",
+          "to": "-",
+          "old_score": 20,
+          "new_score": 34
+        },
+        {
+          "market": "KRW-WAL",
+          "from": "-",
+          "to": "-",
+          "old_score": 24,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-WAVES",
+          "from": "-",
+          "to": "-",
+          "old_score": 34,
+          "new_score": 25
+        },
+        {
+          "market": "KRW-WAXP",
+          "from": "-",
+          "to": "-",
+          "old_score": 23,
+          "new_score": 51
+        },
+        {
+          "market": "KRW-WCT",
+          "from": "-",
+          "to": "-",
+          "old_score": 40,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-WET",
+          "from": "-",
+          "to": "C",
+          "old_score": 53,
+          "new_score": 60
+        },
+        {
+          "market": "KRW-WIF",
+          "from": "-",
+          "to": "-",
+          "old_score": 55,
+          "new_score": 39
+        },
+        {
+          "market": "KRW-WLD",
+          "from": "-",
+          "to": "-",
+          "old_score": 56,
+          "new_score": 45
+        },
+        {
+          "market": "KRW-WLFI",
+          "from": "-",
+          "to": "-",
+          "old_score": 32,
+          "new_score": 28
+        },
+        {
+          "market": "KRW-XAUT",
+          "from": "-",
+          "to": "-",
+          "old_score": 10,
+          "new_score": 19
+        },
+        {
+          "market": "KRW-XCN",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 24
+        },
+        {
+          "market": "KRW-XPL",
+          "from": "-",
+          "to": "-",
+          "old_score": 37,
+          "new_score": 22
+        },
+        {
+          "market": "KRW-XRP",
+          "from": "-",
+          "to": "-",
+          "old_score": 25,
+          "new_score": 23
+        },
+        {
+          "market": "KRW-XTZ",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 41
+        },
+        {
+          "market": "KRW-YGG",
+          "from": "-",
+          "to": "-",
+          "old_score": 29,
+          "new_score": 51
+        },
+        {
+          "market": "KRW-ZAMA",
+          "from": "-",
+          "to": "C",
+          "old_score": 52,
+          "new_score": 62
+        },
+        {
+          "market": "KRW-ZBT",
+          "from": "-",
+          "to": "-",
+          "old_score": 42,
+          "new_score": 50
+        },
+        {
+          "market": "KRW-ZK",
+          "from": "-",
+          "to": "-",
+          "old_score": 45,
+          "new_score": 55
+        },
+        {
+          "market": "KRW-ZKC",
+          "from": "-",
+          "to": "-",
+          "old_score": 41,
+          "new_score": 53
+        },
+        {
+          "market": "KRW-ZKP",
+          "from": "-",
+          "to": "-",
+          "old_score": 28,
+          "new_score": 57
+        },
+        {
+          "market": "KRW-ZORA",
+          "from": "-",
+          "to": "-",
+          "old_score": 33,
+          "new_score": 46
+        },
+        {
+          "market": "KRW-ZRX",
+          "from": "-",
+          "to": "-",
+          "old_score": 59,
+          "new_score": 43
+        }
+      ],
+      "removed": []
     }
   ],
-  "v8_boundary": "2026-12-31T00:00:00+00:00",
-  "telegram_slot": "2026-12-31-22"
+  "v8_boundary": "2027-01-01T00:00:00+00:00",
+  "telegram_slot": "2027-01-01-9"
 }
