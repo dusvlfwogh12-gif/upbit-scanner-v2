@@ -230,6 +230,66 @@
       "peak": 10017673.28411691,
       "max_drawdown_pct": 0.661557919737632,
       "started_at": "2026-12-31T15:47:15.333893+09:00"
+    },
+    "flow3": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T11:37:49.472109+09:00"
+    },
+    "early15": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T11:37:49.472106+09:00"
+    },
+    "early1": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T11:37:49.472103+09:00"
+    },
+    "early5": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T11:37:49.472105+09:00"
+    },
+    "flow15": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T11:37:49.472107+09:00"
+    },
+    "flow2": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T11:37:49.472108+09:00"
     }
   },
   "last_signal": null,
