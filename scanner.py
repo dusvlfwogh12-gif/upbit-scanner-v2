@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V10.8 | 기존 S 유지 / 가상 완화 4계좌 추가
+# UPBIT PRO SCANNER V10.8.1 | V10.8 전략 유지 / 가상 알림 가격·순손익률 표시 개선
 import argparse
 import hashlib
 import json
@@ -7,6 +7,7 @@ import math
 import os
 import time
 from datetime import datetime, timezone, timedelta
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
@@ -2076,7 +2077,7 @@ def paper_bracket(row,strategy,entry):
 PAPER_ALERT_DELAY_MIN=10
 PAPER_ALERT_MAX_BATCH=10
 PAPER_ALERT_BATCH_LIMIT=3200
-PAPER_NOTICE_VERSION="V10.8"
+PAPER_NOTICE_VERSION="V10.8.1"
 
 
 def paper_alert_id(*parts):
@@ -2202,6 +2203,41 @@ def paper_flush_alerts(state,path):
     return not state["pending_alerts"]
 
 
+def paper_display_price(value):
+    """Display only, never change the exact stored entry, stop, target or fill.
+    >=1 KRW: two decimals; sub-won assets: at least four decimals and four
+    significant figures, preserving tiny nonzero prices instead of showing zero."""
+    v=finite(value)
+    if not positive(v): return "미확인"
+    d=Decimal(str(v))
+    if d.adjusted()<-12: return f"{v:.4g}"
+    places=2 if v>=1 else max(4,3-d.adjusted())
+    with localcontext() as ctx:
+        ctx.prec=max(28,d.adjusted()+places+5)
+        rounded=d.quantize(Decimal(1).scaleb(-places),rounding=ROUND_HALF_UP)
+    return f"{rounded:,.{places}f}".rstrip("0").rstrip(".")
+
+
+def paper_reference_return(entry,level):
+    """Net return relative to the original reference entry, after both modeled costs."""
+    entry=finite(entry); level=finite(level)
+    if not positive(entry) or not positive(level): return None
+    return 100*(level*RR_SELL/(entry*RR_BUY)-1)
+
+
+def paper_plan_level(label,entry,level):
+    ret=paper_reference_return(entry,level)
+    p=paper_display_price(level)
+    return f'{label} {p}'+("원" if p!="미확인" else "")+(f" ({ret:+.2f}%)" if ret is not None else "")
+
+
+def paper_plan_text(entry,stop,target1,target2=None):
+    label="1차 익절 목표" if positive(finite(target2)) else "익절 목표"
+    lines=[paper_plan_level("손절",entry,stop),paper_plan_level(label,entry,target1)]
+    if positive(finite(target2)): lines.append(paper_plan_level("2차 익절 목표",entry,target2))
+    return " | ".join(lines)
+
+
 def paper_open(state,strategy,row,entry,cutoff,signal_id,day):
     a=state["accounts"][strategy]
     market=row["market"]
@@ -2225,8 +2261,8 @@ def paper_open(state,strategy,row,entry,cutoff,signal_id,day):
                                       signal_grade=pat.get("grade"),signal_score=pat.get("score"),comparison_id=pat.get("comparison_id"))
     rr,_=rr_net(entry,stop,t1)
     paper_event(state,f'🟢 가상매수 | {market[4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}'+(f' · {pat.get("name")} {pat.get("grade")}' if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES else "")+'\n'
-                      f'진입 {rr_price_text(entry)}원 | 투입 {PAPER_NOTIONAL:,.0f}원\n'
-                      f'손절 {rr_price_text(stop)}원 | 목표 {rr_price_text(t1)}원 | 순 {rr:.2f}R',
+                      f'진입 {paper_display_price(entry)}원 | 투입 {PAPER_NOTIONAL:,.0f}원\n'
+                      f'{paper_plan_text(entry,stop,t1,t2)}\n순손익비 1:{rr:.2f} (비용 포함 · 표시가 반올림)',
                       key=("entry",strategy,market,signal_id,paper_alert_stamp(cutoff)),kind="entry",occurred_at=cutoff)
     return True
 
@@ -2243,7 +2279,7 @@ def paper_sell(state,strategy,pos,quantity,price,reason,ts):
     pos["fills"].append({"reason":reason,"reference_price":price,"qty":quantity,"net_proceeds":amount,"bar_at":ts.isoformat()})
     if pos["qty"]>pos["qty_initial"]*1e-10:
         paper_event(state,f'🟡 가상 부분청산 | {pos["market"][4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}\n'
-                          f'{reason} | 청산 {rr_price_text(price)}원 | 수량 {quantity:,.8g} | 순수령 {amount:,.0f}원',
+                          f'{reason} | 청산 {paper_display_price(price)}원 | 수량 {quantity:,.8g} | 순수령 {amount:,.0f}원',
                           key=("fill",strategy,pos["market"],pos["signal"],paper_alert_stamp(pos["entry_at"]),len(pos["fills"])),
                           kind="partial",occurred_at=ts)
         return
@@ -2264,7 +2300,7 @@ def paper_sell(state,strategy,pos,quantity,price,reason,ts):
     del a["positions"][pos["market"]]
     label="🔴 가상손절" if "손절" in reason else "🟢 가상익절" if pnl>0 else "⚪ 가상청산"
     paper_event(state,f'{label} | {pos["market"][4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}'+(f' · {pos.get("pattern_name")}' if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES else "")+'\n'
-                      f'진입 {rr_price_text(pos["entry"])}원 → 최종 청산 {rr_price_text(price)}원 ({reason})\n'
+                      f'진입 {paper_display_price(pos["entry"])}원 → 최종 청산 {paper_display_price(price)}원 ({reason})\n'
                       f'순손익 {pnl:+,.0f}원 ({record["return_pct"]:+.2f}%)',
                       key=("fill",strategy,pos["market"],pos["signal"],paper_alert_stamp(pos["entry_at"]),len(pos["fills"])),
                       kind="exit",occurred_at=ts)
@@ -2367,7 +2403,7 @@ def paper_report_time(value):
 
 def paper_report_price(value):
     v=finite(value)
-    return rr_price_text(v)+"원" if v is not None and v>0 else "미확인"
+    return paper_display_price(v)+"원" if v is not None and v>0 else "미확인"
 
 
 def paper_report_closed(key,z):
@@ -2399,8 +2435,7 @@ def paper_report_open(key,pos):
     result=f'평가손익 {pnl:+,.0f}원 ({100*pnl/cost:+.2f}%)' if pnl is not None and cost>0 else "평가손익 미확인"
     return "\n".join([f'🔵 {pos["market"].removeprefix("KRW-")} · {name}',
                        f'진입 {paper_report_price(pos.get("entry"))} → 평가가 {paper_report_price(mark)}',
-                       f'손절 {paper_report_price(pos.get("stop"))} | 목표 {paper_report_price(pos.get("target1"))}'
-                       +(f' / {paper_report_price(pos["target2"])}' if positive(pos.get("target2")) else ""),
+                       paper_plan_text(pos.get("entry"),pos.get("stop"),pos.get("target1"),pos.get("target2")),
                        result+(" · 시세 지연" if stale else "")+f' | 투입 {cost:,.0f}원',
                        f'진입 {paper_report_time(pos.get("entry_at"))} | 시세 {paper_report_time(pos.get("mark_at"))}']
                        +([f'빠른 확인 {paper_report_time(pos.get("entry_observed_at"))} KST | 신호 후 {pos["fast_delay_sec"]:.0f}초'] if key in V107_MODES and finite(pos.get("fast_delay_sec")) is not None else []))
@@ -2458,7 +2493,7 @@ def paper_detailed_summary(now,state,stats,limit=12,audit=None):
         lines.extend(["━━━━━━━━━━━━━━",paper_audit_summary(audit)])
     if state.get("archived_legacy_alerts"):
         lines.append(f'이전 형식 알림 {len(state["archived_legacy_alerts"])}건 보관 · 중복 방지로 재전송하지 않음')
-    lines.append("※ 체결 참고가 · 수수료/슬리피지 포함 순손익 · KST · 실제 돈/주문 없음")
+    lines.append("※ 표시가 반올림 · 손절/목표 및 순손익률은 비용 포함 원본 가격 계산 · KST · 실제 돈/주문 없음")
     head=6+len(ranked)
     return "\n".join(lines[:head])+"\n\n"+"\n\n".join(lines[head:])
 
@@ -6906,6 +6941,40 @@ def v107_self_test(row,signal_time):
     print("V10.7 FAST SELF-TEST PASS: 첫 완전 1m, 20초 기한, 가격 재검증, 실패·지연 무체결, 기존 13계좌 보존, 5분 비교, 중복 방지, 공통 종료 비교")
 
 
+def paper_display_self_test():
+    import unittest.mock as mock
+    assert paper_display_price(8.3449)=="8.34"
+    assert paper_display_price(9.0525)=="9.05"
+    assert paper_display_price(92.5343)=="92.53"
+    assert paper_display_price(98.0972)=="98.1"
+    assert paper_display_price(8.345)=="8.35"
+    assert paper_display_price(0.00053823)=="0.0005382"
+    assert paper_display_price(0.00000000001)=="0.00000000001"
+    assert paper_display_price(10_000)=="10,000"
+    assert paper_display_price(None)=="미확인"
+    assert paper_plan_text(8.53,8.3449,9.0525)=="손절 8.34원 (-2.37%) | 익절 목표 9.05원 (+5.91%)"
+    assert paper_plan_text(94.,92.5343,98.0972)=="손절 92.53원 (-1.76%) | 익절 목표 98.1원 (+4.15%)"
+    assert "2차 익절 목표" in paper_plan_text(8.53,8.3449,9.0525,9.5)
+    state=paper_v93_new_state()
+    cutoff=pd.Timestamp("2027-01-02T15:28:00+09:00")
+    row={"market":"KRW-WLFI"}
+    bracket=(8.3449,9.0525,None)
+    with mock.patch.dict(globals(),{"paper_bracket":lambda *args:bracket}):
+        assert paper_open(state,"radar",row,8.53,cutoff,"format-test","2027-01-02")
+    pos=state["accounts"]["radar"]["positions"]["KRW-WLFI"]
+    assert (pos["entry"],pos["stop"],pos["target1"])==(8.53,8.3449,9.0525)
+    assert "손절 8.34원 (-2.37%)" in state["pending_alerts"][-1]["body"]
+    assert "익절 목표 9.05원 (+5.91%)" in state["pending_alerts"][-1]["body"]
+    assert "손절 8.34원 (-2.37%)" in paper_report_open("radar",pos)
+    paper_sell(state,"radar",pos,pos["qty"],pos["target1"],"1차 목표",cutoff)
+    record=state["accounts"]["radar"]["closed"][-1]
+    assert record["fills"][0]["reference_price"]==9.0525
+    assert abs(record["return_pct"]-paper_reference_return(8.53,9.0525))<1e-8
+    assert "최종 청산 9.05원" in state["pending_alerts"][-1]["body"]
+    assert "청산 9.05원" in paper_report_closed("radar",record)
+    print("V10.8.1 DISPLAY SELF-TEST PASS: 순손절/익절률, 반올림, 저가 코인, 정확한 가상 체결가·장부 유지")
+
+
 def paper_notification_self_test():
     """Migration, timestamp semantics, late replay, failed sends and duplicate suppression."""
     import tempfile
@@ -6965,7 +7034,7 @@ def paper_notification_self_test():
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.8 (기존 S 유지 / 완화 가상전략 비교)")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.8.1 (V10.8 전략 유지 / 가상 알림 표시 개선)")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
@@ -6991,6 +7060,7 @@ if __name__=="__main__":
         v105_self_test()
         v106_self_test()
         paper_notification_self_test()
+        paper_display_self_test()
     elif args.watch:
         try:
             radar104_run(args.no_telegram,fast_entry=True,relaxed=True)
