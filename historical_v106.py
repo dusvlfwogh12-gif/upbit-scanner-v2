@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only V10.6 historical replay. Requires existing V10.6 scanner.py and pandas.
+"""Read-only V10.6 replay matrix. Requires existing V10.6/V10.6.1 scanner.py and pandas.
 Historical orderbook is unavailable: NEVER labels a replay candidate as actual S.
 Writes only replay_out/; does not mutate scanner history, paper accounts, or alerts.
 """
@@ -20,13 +20,25 @@ import pandas as pd
 S = None
 COLS = ["opening_price","high_price","low_price","trade_price",
         "candle_acc_trade_volume","candle_acc_trade_price"]
-FOCUS = ["KRW-CTC","KRW-META2","KRW-ZKC","KRW-POWR","KRW-PRL","KRW-ICNT"]
+FOCUS = ["KRW-CTC","KRW-META2","KRW-ZKC","KRW-POWR","KRW-PRL","KRW-ICNT","KRW-CAP"]
 CAPITAL=10_000_000
 NOTIONAL=1_000_000
 MAX_POS=5
 HOLD_MIN=90
 COOLDOWN_MIN=20
 KST="Asia/Seoul"
+SCENARIOS=tuple((f"{delay}m_{int(tol*1000):02d}",delay,tol)
+                for delay in (1,3,5) for tol in (.005,.01))
+BASELINE="5m_05"
+VERSION="V10.6 Replay Matrix 2"
+
+
+def scenario_name(delay,tol):
+    return f"{delay}분 / ±{100*tol:g}%"
+
+
+def tally(counts,key):
+    if counts is not None: counts[key]+=1
 
 
 def load_scanner(path):
@@ -38,7 +50,7 @@ def load_scanner(path):
     sys.modules[spec.name]=S
     spec.loader.exec_module(S)
     needed=("v106_flow_sample","v106_regime","v106_patterns","v106_pre","v106_setup",
-            "v106_bracket_check","v104_features","v104_context","api","v104_market_list")
+            "v106_bracket_check","v106_resistance","rr_max_entry","v104_features","v104_context","api","v104_market_list")
     if not all(hasattr(S,x) for x in needed) or S.V106_RATIOS!={"flow15":1.5,"flow2":2.,"flow3":3.}:
         raise SystemExit("V10.6 scanner.py가 필요합니다. 기존 파일과 호환되지 않습니다.")
 
@@ -163,37 +175,68 @@ def regimes(fast,markets,scans):
     return out
 
 
-def chart_context(d1,d5,t,reg):
-    """Exact V10.6 feature/structure conditions except unknown historical
-    current tick/book and CVD. Latest completed 1m close is signal proxy."""
+def chart_context(d1,d5,t,reg,counts=None):
+    """V10.6 feature/structure conditions; counters are first failing gate."""
     f1=exact_frame(d1,t,1,72); f5=exact_frame(d5,t.floor("5min"),5,120)
-    if not f1 or not f5 or not S.v106_pre(f5):
+    def fail(reason):
+        tally(counts,"정밀 탈락: "+reason)
         return None
+    if not f1 or not f5: return fail("1m/5m 정밀 지표·봉 부족")
+    if not S.v106_pre(f5): return fail("5m 패턴/VWAP 사전조건 부족")
     f15,ctx=S.v104_context(f5["df"],t.floor("5min"))
-    if not f15 or not ctx or reg.get("name") not in ("상승 우세","혼조"):
-        return None
-    p=f1["close"] # historical signal price proxy, never synthesized from future tick
-    if (f5["ret"]>=3 or f5["ret3"]>=5 or f5["ret12"]>=10 or f1["ret"]>=1.8
-            or p/f5["ema20"]>1.035 or p/f1["ema20"]>1.028
-            or f1["upper_wick"]>.55 or (ctx["ret3h"]<-4 and not ctx["rising"])):
-        return None
+    if not f15 or not ctx: return fail("15m/상위봉 구조 부족")
+    if reg.get("name") not in ("상승 우세","혼조"): return fail("시장 국면")
+    p=f1["close"]
+    if f5["ret"]>=3 or f5["ret3"]>=5 or f5["ret12"]>=10 or f1["ret"]>=1.8:
+        return fail("직전 가격 급등/추격")
+    if p/f5["ema20"]>1.035 or p/f1["ema20"]>1.028:
+        return fail("EMA20 이격 과다")
+    if f1["upper_wick"]>.55: return fail("1m 윗꼬리 과다")
+    if ctx["ret3h"]<-4 and not ctx["rising"]: return fail("상위봉 급락 미회복")
     if f5["amount"]<12_000_000 or f5["ratio_a"]<1.2 or f1["ratio_a"]<1.1:
-        return None
-    if f5["ret3"]-reg["btc15"]<0:
-        return None
+        return fail("거래대금/증가 부족")
+    if f5["ret3"]-reg["btc15"]<0: return fail("BTC 상대강도")
+    tally(counts,"정밀 통과")
     return f1,f5,reg
 
 
-def plans_for(ctx,market,sample=None):
+def detailed_setup_failure(f1,f5,pat,p,why):
+    # Diagnostic only. Do not change the scanner's actual plan generation.
+    floor=pat["floor"]; stop=pat["low"]-max(pat["low"]*.0015,f1["atr"]*.15)
+    if not 0<stop<floor<p: return "지지/손절 구조 미충족"
+    first=S.v106_resistance(f1,f5,p)
+    if not S.positive(first): return "실제 관측 저항 없음"
+    ceiling=first-max(f1["atr"]*.10,first*.001)
+    if ceiling<=p: return "첫 저항 이미 근접/초과"
+    rr,risk=S.rr_net(p,stop,ceiling)
+    if risk is None or rr is None: return "손익비 산정 불가"
+    if risk<S.RR_RISK_MIN: return "순손절폭 1% 미만"
+    if risk>S.RR_RISK_MAX: return "순손절폭 5% 초과"
+    if rr<1.5: return "첫 저항까지 순 1.5R 공간 부족"
+    if p>floor*1.025: return "지지 기준 대비 2.5% 초과"
+    return why or "신호 진입 상한/하한 미충족"
+
+
+def plans_for(ctx,market,sample=None,counts=None,cohort="chart"):
     f1,f5,reg=ctx; p=f1["close"]
-    pats=S.v106_patterns(f1,sample); opts=[]
+    pats=S.v106_patterns(f1,sample); opts=[]; failures=[]
+    prefix="차트" if cohort=="chart" else "체결"
     for pat in pats:
         if reg["name"]=="혼조" and pat["type"] in ("squeeze106","retest106") and f5["ret3"]<0:
+            reason="혼조 중 추세 패턴/5m 음수"
+            failures.append(reason); tally(counts,prefix+" 패턴 탈락: "+reason)
             continue
-        plans,_=S.v106_setup(f1,f5,pat,p)
+        plans,why=S.v106_setup(f1,f5,pat,p)
         if plans:
             opts.append((len(plans),pat["strength"],max(z["current"]["space_rr"] for z in plans.values()),pat,plans))
-    if not opts: return None
+        else:
+            reason=detailed_setup_failure(f1,f5,pat,p,why)
+            failures.append(reason); tally(counts,prefix+" 패턴 탈락: "+reason)
+    if not opts:
+        reason="확정 1m 패턴 없음" if not pats else failures[0] if len(set(failures))==1 else "복수 패턴 탈락"
+        tally(counts,prefix+" 구조 탈락: "+reason)
+        return None
+    tally(counts,prefix+" 구조 통과")
     _,_,_,pat,plans=max(opts,key=lambda x:x[:3])
     for st in plans.values():
         st["pattern"]["comparison_id"]=f'{market}:{pat["confirmed_at"]}:{pat["type"]}'
@@ -252,29 +295,73 @@ def future_excursion(d1,t,end,p):
             "first_plus3_min":next((float((x-t).total_seconds()/60+1) for x,r in z.iterrows() if r.high_price>=p*1.03),None)}
 
 
-def result_for_arm(m,t,d1,end,st):
-    """Entry five minutes later at the most recent completed 1m close,
-    no same-entry candle OHLC lookahead; use existing V10.6 bracket check."""
-    et=t+pd.Timedelta(minutes=5)
+def replay_bracket(st,entry,tol):
+    """Only signal-price drift allowance changes. Keep initial structural
+    stop, first resistance/ceiling, support +2.5% cap and cost-adjusted risk/ratio.
+    Original 0.5% uses exact scanner check; diagnostics enumerate blocking gates."""
+    pat=st["pattern"]; plan=st["current"]; r=S.V106_RATIOS.get(pat.get("mode"))
+    ref=S.finite(st.get("live_price")); floor=S.finite(st.get("support"))
+    stop=S.finite(plan.get("stop")); ceiling=S.finite(plan.get("target_cap")); first=S.finite(plan.get("resistance"))
+    original_cap=S.finite(pat.get("max_price"))
+    if (r is None or not pat.get("confirmed") or plan.get("target_basis")!="관측 첫 저항 앞"
+            or not all(S.positive(x) for x in (entry,ref,floor,stop,ceiling,first,original_cap))
+            or not 0<stop<floor<ref<ceiling<first):
+        return None,"실제 저항/확정 구조 미확인",{}
+    rr,risk=S.rr_net(entry,stop,ceiling) if stop<entry<ceiling else (None,None)
+    # Reconstruct the original cap, replacing just its two identical signal +0.5% components.
+    hard_cap=min(floor*1.025,S.rr_max_entry(stop,ceiling,r),
+                 stop*S.RR_SELL/((1-S.RR_RISK_MAX)*S.RR_BUY))
+    cap=min(original_cap,ref*(1+tol)) if tol==.005 else min(hard_cap,ref*(1+tol))
+    lower=max(floor,stop*S.RR_SELL/((1-S.RR_RISK_MIN)*S.RR_BUY),ref*(1-tol))
+    failures=[]
+    if abs(entry/ref-1)>tol+1e-10: failures.append("신호가 허용 변동폭 초과")
+    if entry<=floor: failures.append("지지선 미유지")
+    if entry>floor*1.025+1e-10: failures.append("지지 기준 대비 2.5% 초과")
+    if entry<=stop or entry>=ceiling: failures.append("손절/저항 가격 구조 이탈")
+    if risk is not None and risk<S.RR_RISK_MIN-1e-9: failures.append("순손절폭 1% 미만")
+    if risk is not None and risk>S.RR_RISK_MAX+1e-9: failures.append("순손절폭 5% 초과")
+    if rr is not None and rr<r-1e-9: failures.append("관측 저항까지 목표 R 부족")
+    if entry>cap+1e-10 and not failures: failures.append("구조적 진입 상한 초과")
+    diag={"entry_price_observed":entry,"price_change_pct":100*(entry/ref-1),
+          "signal_stop":stop,"target_ceiling":ceiling,"support":floor,
+          "entry_cap":cap,"entry_lower_bound":lower,"available_rr":rr,
+          "risk_at_entry_pct":None if risk is None else 100*risk,
+          "blocking_reasons":failures}
+    if tol==.005:
+        actual,why=S.v106_bracket_check({"rr_strategy":st},entry)
+        if actual is None: return None,(failures[0] if failures else why),diag
+        return actual,None,diag
+    if failures or rr is None or risk is None:
+        return None,(failures[0] if failures else "손익비 계산 불가"),diag
+    target=(entry*S.RR_BUY+r*(entry*S.RR_BUY-stop*S.RR_SELL))/S.RR_SELL
+    if target>ceiling+1e-9: return None,"목표가 첫 저항 초과",diag
+    return (stop,target,None),None,diag
+
+
+def result_for_arm(m,t,d1,end,st,delay=5,tol=.005):
+    """Fixed wait, completed 1m close only. Never use the entry candle high/low
+    before entry or backfill an entry price from the signal candle."""
+    et=t+pd.Timedelta(minutes=delay)
     key=et-pd.Timedelta(minutes=1)
     base={"entry_at":tsstr(et),"market":m,"arm":st["pattern"]["mode"],
+          "scenario":f"{delay}m_{int(tol*1000):02d}","delay_minutes":delay,"tolerance_pct":100*tol,
           "signal_at":tsstr(t),"comparison_id":st["pattern"]["comparison_id"],
           "pattern":st["pattern"]["name"],"risk_signal_pct":st["current"]["risk_pct"],
           "signal_price":st["live_price"],"resistance":st["current"]["resistance"]}
     if et>end or key not in d1.index or bool(d1.at[key,"synthetic"]):
-        return {**base,"status":"미체결","reason":"다음 조회의 완료 1분봉 없음/종료"}
+        return {**base,"status":"미체결","reason":"진입 시점 완료 1m 없음/검증 종료"}
     p=float(d1.at[key,"trade_price"])
-    bracket,why=S.v106_bracket_check({"rr_strategy":st},p)
+    bracket,why,diagnostic=replay_bracket(st,p,tol)
     if bracket is None:
-        return {**base,"status":"미체결","reason":why,"entry_price_observed":p}
+        return {**base,**diagnostic,"status":"미체결","reason":why,"entry_price_observed":p}
     stop,target,_=bracket; qty=NOTIONAL/(p*S.RR_BUY)
     risk=NOTIONAL-qty*stop*S.RR_SELL
     deadline=et+pd.Timedelta(minutes=HOLD_MIN)
     z=d1.loc[et:end-pd.Timedelta(minutes=1)]
     real=z[~z.synthetic]
-    # Fast vectorized trigger selection; the stop wins simultaneous hits.
     triggers=real[(real.low_price<=stop)|(real.high_price>=target)|(real.ts+pd.Timedelta(minutes=1)>=deadline)]
-    out={**base,"entry_price":p,"stop":stop,"target":target,"risk_pct":100*risk/NOTIONAL,"qty":qty}
+    out={**base,**diagnostic,"entry_price":p,"stop":stop,"target":target,
+         "risk_pct":100*risk/NOTIONAL,"qty":qty}
     if triggers.empty:
         mark=float(real.trade_price.iloc[-1]) if not real.empty else p
         mark_at=real.index[-1]+pd.Timedelta(minutes=1) if not real.empty else et
@@ -298,68 +385,77 @@ def signal_record(m,t,cohort,row,d1,end,sample=None):
             "price":row["price"],"regime":row["regime"],"relative":row["relative"],
             "arms":list(row["plans"]),"space_rr":max(x["current"]["space_rr"] for x in row["plans"].values()),
             "tape":sample,"future":future_excursion(d1,t,end,row["price"]),
-            "orders":[result_for_arm(m,t,d1,end,st) for st in row["plans"].values()]}
+            "orders":[result_for_arm(m,t,d1,end,st,delay,tol)
+                      for _,delay,tol in SCENARIOS for st in row["plans"].values()]}
 
 
 def replay_market(m,d5,fast5,reg,scans,start,end,check_limit):
     counts=Counter(); candidates=[]; signals=[]
-    # Fast necessary 5m gates, then real 1m API data only if it can matter.
     possible=[]
     for t in scans:
         if reg[t]["name"] not in ("상승 우세","혼조"):
-            counts["시장 보류"]+=1; continue
+            counts["시장 보류"]+=1; counts["시장 보류: "+reg[t]["name"]]+=1
+            continue
         k=t.floor("5min")-pd.Timedelta(minutes=5)
-        if k not in fast5.index: continue
+        if k not in fast5.index: counts["5m 탈락: 시각/봉 없음"]+=1; continue
         x=fast5.loc[k]
-        if (x.valid and x.a>=12_000_000 and x.ratio_a>=1.2 and x.ret<3 and x.ret3<5 and x.ret12<10 and x.ret3>=reg[t]["btc15"]):
-            possible.append(t)
+        if not x.valid: counts["5m 탈락: 거래 연속성/기초 거래대금 부족"]+=1; continue
+        if not x.a>=12_000_000: counts["5m 탈락: 거래대금 1,200만원 미만"]+=1; continue
+        if not x.ratio_a>=1.2: counts["5m 탈락: 거래대금 1.2배 미만"]+=1; continue
+        if not (x.ret<3 and x.ret3<5 and x.ret12<10): counts["5m 탈락: 급등/추격"]+=1; continue
+        if not x.ret3>=reg[t]["btc15"]: counts["5m 탈락: BTC 상대강도"]+=1; continue
+        possible.append(t)
     counts["5m 필요조건 통과"]=len(possible)
     if not possible: return signals,counts,[]
     d1=fetch_window(m,1,start-pd.Timedelta(minutes=90),end)
-    if d1.empty:
-        raise S.APIError("1m 데이터 없음")
+    if d1.empty: raise S.APIError("1m 데이터 없음")
     fast1=feature_fast(d1,1,72)
+    contexts={}
     for t in possible:
         k=t-pd.Timedelta(minutes=1)
-        if k not in fast1.index: continue
+        if k not in fast1.index: counts["1m 탈락: 시각/봉 없음"]+=1; continue
         x=fast1.loc[k]
-        if not (x.valid and x.bull and x.ratio_a>=1.1 and x.ret<1.8): continue
-        ctx=chart_context(d1,d5,t,reg[t])
+        if not x.valid: counts["1m 탈락: 거래 연속성/기초 거래대금 부족"]+=1; continue
+        if not x.bull: counts["1m 탈락: 양봉/연속 체결 부족"]+=1; continue
+        if not x.ratio_a>=1.1: counts["1m 탈락: 거래대금 1.1배 미만"]+=1; continue
+        if not x.ret<1.8: counts["1m 탈락: 급등/추격"]+=1; continue
+        counts["1m 필요조건 통과"]+=1
+        ctx=chart_context(d1,d5,t,reg[t],counts)
         if not ctx: continue
-        row=plans_for(ctx,m)
-        if row:
-            signals.append(signal_record(m,t,"chart",row,d1,end))
+        row=plans_for(ctx,m,counts=counts)
+        if row: signals.append(signal_record(m,t,"chart",row,d1,end))
         if row or cvd_shape_possible(ctx):
-            candidates.append((t,bool(row)))
+            candidates.append(t); contexts[t]=ctx
+        else: counts["체결 후보 제외: 차트 계획/CVD 형태 없음"]+=1
     counts["차트 계획"]=sum(x["cohort"]=="chart" for x in signals)
     counts["체결 조회 가능 후보"]=len(candidates)
-    indices=spread_indices(len(candidates),check_limit)
-    checks=[]
+    indices=spread_indices(len(candidates),check_limit); checks=[]
     for i in sorted(indices):
-        t,_=candidates[i]
+        t=candidates[i]
         counts["체결 조회 시도"]+=1
         flow,why=fetch_flow(m,t)
         counts["체결 "+why]+=1
-        checks.append({"market":m,"signal_at":tsstr(t),"result":why,"sample":flow})
+        check={"market":m,"signal_at":tsstr(t),"result":why,"sample":flow}
+        checks.append(check)
         if why!="통과": continue
-        ctx=chart_context(d1,d5,t,reg[t])
-        if ctx:
-            row=plans_for(ctx,m,flow)
-            if row:
-                signals.append(signal_record(m,t,"tape",row,d1,end,flow))
+        before=counts.copy()
+        row=plans_for(contexts[t],m,flow,counts,"tape")
+        check["structure_result"]="계획 있음" if row else next(
+            (k.removeprefix("체결 구조 탈락: ") for k in counts if k.startswith("체결 구조 탈락: ") and counts[k]>before[k]),"구조 미충족")
+        if row: signals.append(signal_record(m,t,"tape",row,d1,end,flow))
     counts["체결 미조회(예산)"]=len(candidates)-len(indices)
     counts["체결 확인+구조 계획"]=sum(x["cohort"]=="tape" for x in signals)
     return signals,counts,checks
 
 
-def account_sim(signals,cohort,arm):
+def account_sim(signals,cohort,arm,scenario=BASELINE):
     """Independent 10m account, 1m each, 5 concurrent, once/market/KST day.
     Consume signals in time order, no selection by future outcomes."""
     orders=[]
     for sig in signals:
         if sig["cohort"]==cohort:
             for z in sig["orders"]:
-                if z["arm"]==arm:
+                if z["arm"]==arm and z["scenario"]==scenario:
                     orders.append({**z,"cohort":cohort,"grade":sig["grade"]})
     orders.sort(key=lambda x:(x["signal_at"],x["market"]))
     last={}; entered=set(); cash=float(CAPITAL); active={}; closed=[]; chosen=[]
@@ -389,7 +485,7 @@ def account_sim(signals,cohort,arm):
     release()
     n=len(closed); w=sum(z["pnl"]>0 for z in closed)
     eq=cash+sum(z["qty"]*z["mark"]*S.RR_SELL for z in active.values())
-    stats={"cohort":cohort,"arm":arm,"signals":len(orders),"entered":len(chosen),"closed":n,
+    stats={"cohort":cohort,"arm":arm,"scenario":scenario,"signals":len(orders),"entered":len(chosen),"closed":n,
            "wins":w,"win_rate_pct":100*w/n if n else None,"realized_pnl":realized,"equity":eq,
            "return_pct":100*(eq/CAPITAL-1),"mean_r":sum(z["realized_r"] for z in closed)/n if n else None,
            "open":len(active),"stale_open":sum(z.get("mark_stale",False) for z in active.values()),
@@ -398,92 +494,131 @@ def account_sim(signals,cohort,arm):
 
 
 def summary_text(report):
-    lines=["# UPBIT V10.6 과거 검증 (실제 S 아님)",
+    lines=["# UPBIT V10.6 과거 검증 MATRIX 2 (실제 S 아님)",
            f'기간 KST: {kst(report["start"])} ~ {kst(report["end"])}',
-           f'현재 정상 거래지원 목록 중 {report["selected"]}/{report["universe"]}종목 선택 | 5m 성공 {report["valid5"]} | 상세 선별 완료 {report["processed"]}',
-           f'선택 방식: {report["selection"]}',
-           "현재 제외/주의 종목은 과거에 거래 가능했어도 미검사.",
-           f'실패/보류: {len(report["errors"])}종목 | 시장 확인 가능 스캔 {report["regime_ok"]}/{report["scans"]}',
-           "", "⚠️ 과거 호가/스프레드/당시 거래소 경보 미확인. 실제 S등급 횟수는 산출 불가.",
-           "5분 고정 과거 스캔(실제 GitHub 지연·순환 선별은 미재현), 당시 완료 1m 종가를 가격 대용으로 사용.",
-           "현재 상장·주의 목록 및 파일 버전 기준이므로 상장폐지/과거 상태·현재 표본 선택 편향 존재.",
-           "", "## 포착 횟수",
-           "| 검증 | 1.5R+ | 2R+ | 3R+ | 3R+ 종목수 | 60분 내 +3% 도달/관측 |",
-           "|---|---:|---:|---:|---:|---:|"]
-    for k,label in (("chart","차트 구조만"),("tape","차트 + 체결 표본")):
+           f'정상 원화 {report["selected"]}/{report["universe"]}종목 | 5m 성공 {report["valid5"]} | 상세 완료 {report["processed"]}',
+           f'선택: {report["selection"]}; 실패/보류 {len(report["errors"])}종목',
+           f'시장 확인 가능 {report["regime_ok"]}/{report["scans"]}회',
+           "⚠️ 과거 호가·스프레드·당시 거래소 경보 미확인. 실제 S 아님. 현재 목록/거래대금 기반 표본 편향 존재.",
+           "포착은 기존 V10.6·5분 고정 시각 그대로, 진입만 1/3/5분 후 완료 1m 종가 비교. 실제 실행 지연·순환 선별 및 진입 때의 호가/체결 표본은 재현하지 않음.",
+           "","## 포착 / 후보",
+           "| 검증 | 1.5R+ | 2R+ | 3R+ | 3R+ 60분 내 +3%/관측 |",
+           "|---|---:|---:|---:|---:|"]
+    for k,label in (("chart","차트"),("tape","차트+체결 표본")):
         x=report["signals"][k]
-        lines.append(f'| {label} | {x["flow15"]} | {x["flow2"]} | {x["flow3"]} | {x["markets3"]} | {x["peak3"]}/{x["future_observed"]} |')
+        lines.append(f'| {label} | {x["flow15"]} | {x["flow2"]} | {x["flow3"]} | {x["peak3"]}/{x["future_observed"]} |')
     c=report["counts"]
-    lines += ["",f'과거 체결 조회 시도 {c.get("체결 조회 시도",0)} / 후보 {c.get("체결 조회 가능 후보",0)} | '
-              f'매수압력 통과 {c.get("체결 통과",0)} | 미조회(호출 예산) {c.get("체결 미조회(예산)",0)}',
-              "※ 60분 내 +3%는 신호가 대비 최고가 비교이며, 실제 체결이나 익절·승률이 아님. 중복 스캔 포함.",
-              "", "## 독립 가상계좌 (각 1천만원, 1회 100만원)",
-              "| 검증 | 목표 | 진입/종료 | 승률 | 순실현손익 | 평가수익률 | 평균 R | 실현 MDD | 보유 |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines += [f'5m 필요조건 {c.get("5m 필요조건 통과",0):,} → 1m 필요조건 {c.get("1m 필요조건 통과",0):,} → 정밀 조건 {c.get("정밀 통과",0):,}',
+              f'체결 조회 {c.get("체결 조회 시도",0)}/{c.get("체결 조회 가능 후보",0)} | 매수압력 통과 {c.get("체결 통과",0)} | 미조회 {c.get("체결 미조회(예산)",0)}',
+              "","## 진입 비교 (각 1천만원 독립 계좌, 1회 100만원)",
+              "각 칸: 진입/종료 건수 · 종료 승률 · 순실현손익. 표본 없음은 —. **기존 = 5분/±0.5%.**"]
+    idx={(x["cohort"],x["scenario"],x["arm"]):x for x in report["accounts"]}
+    for co,label in (("tape","체결 확인"),("chart","차트만")):
+        lines += ["",f"### {label}","| 진입 조건 | 1.5R | 2R | 3R |","|---|---|---|---|"]
+        for key,delay,tol in SCENARIOS:
+            cells=[]
+            for arm in S.V106_RATIOS:
+                x=idx[(co,key,arm)]
+                win="—" if x["win_rate_pct"] is None else f'{x["win_rate_pct"]:.0f}%'
+                cells.append(f'{x["entered"]}/{x["closed"]} · {win} · {x["realized_pnl"]:+,.0f}원')
+            label2=scenario_name(delay,tol)+(" (기존)" if key==BASELINE else "")
+            lines.append("| "+label2+" | "+" | ".join(cells)+" |")
+    lines += ["","손절·첫 저항·지지 기준 +2.5% 상한 고정, 1~5% 순손절·목표 R 재계산. 비용 편도 수수료/슬리피지 각 0.05%, 동시 손절 우선, 90분 만기, 최대 5종목/당일 재진입 제한.",
+              "신호 발생 이후 지정 시간까지 기다렸다가 해당 시점 완료봉 종가만 사용. 과거 신호가 소급 금지. 실현 MDD·평가손익·평균 R·미체결 사유는 scenario_matrix.csv 및 report.json.",
+              "전체 조건에서 종료한 동일 신호 비교는 report.json의 matched_scenarios. 동일 데이터에서 후보를 고른 결과는 실전 성능 검증이 아님.",
+              "","## 주요 탈락 원인 (검증 회차 기준)"]
+    for prefix in ("시장 보류: ","5m 탈락: ","1m 탈락: ","정밀 탈락: ","차트 구조 탈락: ","체결 구조 탈락: ","차트 패턴 탈락: ","체결 패턴 탈락: "):
+        rs=sorted(((k.removeprefix(prefix),v) for k,v in c.items() if k.startswith(prefix) and v),key=lambda kv:(-kv[1],kv[0]))[:3]
+        if rs: lines.append(f'- {prefix[:-2]}: '+ " / ".join(f'{k} {v:,}' for k,v in rs))
+    lines.append("단계별 첫 탈락 원인; 패턴 탈락은 복수 패턴 집계. 종목별 상세 filter_diagnostics.csv.")
+    rejects=Counter()
     for x in report["accounts"]:
-        win="표본 없음" if x["win_rate_pct"] is None else f'{x["win_rate_pct"]:.1f}%'
-        mr="—" if x["mean_r"] is None else f'{x["mean_r"]:+.2f}'
-        lines.append(f'| {"차트" if x["cohort"]=="chart" else "체결 확인"} | {S.V106_RATIOS[x["arm"]]:g}R | {x["entered"]}/{x["closed"]} | {win} | {x["realized_pnl"]:+,.0f}원 | {x["return_pct"]:+.2f}% | {mr} | {x["realized_drawdown_pct"]:.2f}% | {x["open"]} |')
-    lines += ["", "같은 계좌 최대 5종목/종목당 당일 재진입 제한, 비용 편도 수수료·슬리피지 각 0.05%, 신호 5분 뒤 완료 1m에서 가격 검증, 동일 봉 손절 우선. "
-              "평가수익률은 종료+보유의 마지막 확인가 기준이며 미체결/호가 충격은 근사.",
-              "실현 MDD는 확정 손익 기준(장중 평가 낙폭 아님). 실제 S나 실전 성과가 아니며, 체결 확인 결과는 조회 예산 내 표본에 한정."]
-    if report["regime_ok"]==0:
-        lines.append("⚠️ 유효 시장 국면 없음: 표본 부족/하락 경계 등으로 신호 평가가 보류됨. 60종목 또는 전체 검증도 고려.")
-    if report["matched"]:
-        lines += ["","## 세 목표 모두 동일 진입·종료한 공통 표본 비교"]
-        for co,x in report["matched"].items():
-            lines.append(f'{"차트" if co=="chart" else "체결 확인"} 공통 종료 {x["n"]}건 | '+ " / ".join(f'{S.V106_RATIOS[k]:g}R {v:+,.0f}원' for k,v in x["pnl"].items()))
-    lines += ["", "## 최근 3R+ 후보 (최대 12건, 실제 S 아님)"]
-    if not report["recent3"]:
-        lines.append("조건을 통과한 후보 없음 (데이터 부족/조회 범위도 확인 필요)")
-    for x in report["recent3"]:
-        future=x.get("future")
-        mf=f'{future["mfe60_pct"]:+.2f}%' if future else "미확인"
-        lines.append(f'- {kst(x["signal_at"])} {x["market"]} | {"체결 확인" if x["cohort"]=="tape" else "차트"} | {x["pattern"]} | 기준 {x["price"]:.8g}원 | 60분 최고 {mf}')
-    if report["errors"]:
-        lines += ["","## 데이터 실패 (최대 10건)",*["- "+x for x in report["errors"][:10]]]
+        if x["cohort"]=="tape" and x["scenario"]==BASELINE:
+            rejects.update(x["rejects"])
+    if rejects: lines.append("기존 체결 비교 계좌 미진입 사유(목표별 중복): "+" / ".join(f"{k} {v}" for k,v in rejects.most_common(5)))
+    lines+=["","## 공통 종료 표본 (6개 진입 조건 모두 동일 신호 종료)"]
+    for co,label in (("tape","체결 확인"),("chart","차트만")):
+        lines.append("- "+label+": "+" / ".join(f'{S.V106_RATIOS[a]:g}R {v["n"]}건' for a,v in report["matched_scenarios"][co].items()))
+    lines+=["","## 최근 3R+ 후보 (최대 6개, 실제 S 아님)",
+            "개별 신호 가상 결과(계좌 중복·현금 제한 적용 전); 3R 조건별 진입 가능 여부 확인."]
+    if not report["recent3"]: lines.append("조건을 통과한 후보 없음")
+    for z in report["recent3"][:6]:
+        future=z.get("future"); mf=f'{future["mfe60_pct"]:+.2f}%' if future else "미확인"
+        lines.append(f'- {kst(z["signal_at"])} {z["market"]} | {"체결" if z["cohort"]=="tape" else "차트"} | {z["pattern"]} | {z["price"]:.8g}원 | 60분 최고 {mf}')
+        for o in z["entry_checks"]:
+            p=o.get("entry_price_observed"); rr=o.get("available_rr")
+            lines.append("  - "+scenario_name(o["delay_minutes"],o["tolerance_pct"]/100)
+                         + (f' · {p:.8g}원' if p is not None else " · 가격 없음")
+                         + (f' · 최대 {rr:.2f}R' if rr is not None else "")
+                         + " · "+(o.get("reason","") if o["status"]=="미체결" else o.get("exit_reason",o["status"]))
+                         + (f' ({o["pnl"]:+,.0f}원)' if o.get("pnl") is not None else ""))
+    if report["errors"]: lines+=["","## 데이터 실패 (최대 10)",*["- "+x for x in report["errors"][:10]]]
     return "\n".join(lines)+"\n"
 
 
-def build_report(signals,counts,start,end,universe,selection,markets,valid5,processed,errors,reg,scans):
-    by={}; accounts=[]; actual=[]; matched={}
-    for k in ("chart","tape"):
-        rows=[z for z in signals if z["cohort"]==k]
+def build_report(signals,counts,start,end,universe,selection,markets,valid5,processed,errors,reg,scans,market_counts=None):
+    by={}; accounts=[]; actual=[]; matched={}; matched_scenarios={}
+    for co in ("chart","tape"):
+        rows=[z for z in signals if z["cohort"]==co]
         rr3=[z for z in rows if "flow3" in z["arms"]]
         future=[z for z in rr3 if z.get("future") is not None]
-        by[k]={arm:sum(arm in z["arms"] for z in rows) for arm in S.V106_RATIOS}
-        by[k].update(markets3=len({z["market"] for z in rr3}),future_observed=len(future),peak3=sum(z["future"]["mfe60_pct"]>=3 for z in future))
-        closed={}
-        for arm in S.V106_RATIOS:
-            stat,chosen=account_sim(signals,k,arm)
-            accounts.append(stat); actual.extend(chosen)
-            closed[arm]={(x["comparison_id"],x["entry_at"],x["entry_price"]):x for x in chosen if x["status"]=="종료"}
-        common=set.intersection(*(set(z) for z in closed.values()))
-        matched[k]={"n":len(common),"pnl":{a:sum(closed[a][key]["pnl"] for key in common) for a in closed}}
-    # Avoid displaying duplicate chart/tape candidate for same market/time; prefer tape.
+        by[co]={arm:sum(arm in z["arms"] for z in rows) for arm in S.V106_RATIOS}
+        by[co].update(markets3=len({z["market"] for z in rr3}),future_observed=len(future),peak3=sum(z["future"]["mfe60_pct"]>=3 for z in future))
+        matched[co]={}; by_arm={a:{} for a in S.V106_RATIOS}
+        for key,delay,tol in SCENARIOS:
+            closed={}
+            for arm in S.V106_RATIOS:
+                stat,chosen=account_sim(signals,co,arm,key)
+                stat.update(delay_minutes=delay,tolerance_pct=100*tol)
+                accounts.append(stat); actual.extend(chosen)
+                closed[arm]={(x["comparison_id"],x["entry_at"],x["entry_price"]):x for x in chosen if x["status"]=="종료"}
+                by_arm[arm][key]={x["comparison_id"]:x for x in chosen if x["status"]=="종료"}
+            common=set.intersection(*(set(z) for z in closed.values()))
+            matched[co][key]={"n":len(common),"pnl":{a:sum(closed[a][k]["pnl"] for k in common) for a in closed}}
+        # For comparing delays/prices, match the SAME SIGNAL, not same entry time/price.
+        matched_scenarios[co]={}
+        for arm,groups in by_arm.items():
+            common=set.intersection(*(set(x) for x in groups.values()))
+            matched_scenarios[co][arm]={"n":len(common),
+                "pnl":{k:sum(rows[c]["pnl"] for c in common) for k,rows in groups.items()}}
     recent={}
     for z in signals:
         if "flow3" not in z["arms"]: continue
         key=(z["market"],z["signal_at"])
-        if key not in recent or z["cohort"]=="tape": recent[key]={k:v for k,v in z.items() if k!="orders"}
-    report={"version":"V10.6 historical replay","actual_s_count":None,"start":tsstr(start),"end":tsstr(end),
+        if key not in recent or z["cohort"]=="tape":
+            recent[key]={k:v for k,v in z.items() if k!="orders"}
+            recent[key]["entry_checks"]=[o for o in z["orders"] if o["arm"]=="flow3"]
+    report={"version":VERSION,"actual_s_count":None,"start":tsstr(start),"end":tsstr(end),
             "selected":len(markets),"markets":markets,"universe":universe,"selection":selection,"valid5":valid5,"processed":processed,
             "errors":errors,"regime_ok":sum(x["name"] in ("상승 우세","혼조") for x in reg.values()),"scans":len(scans),
-            "counts":dict(counts),"signals":by,"accounts":accounts,"matched":matched,
+            "counts":dict(counts),"market_diagnostics":market_counts or {},"signals":by,"accounts":accounts,
+            "scenarios":[{"id":k,"delay_minutes":d,"tolerance_pct":100*t} for k,d,t in SCENARIOS],
+            "baseline_scenario":BASELINE,"matched":matched,"matched_scenarios":matched_scenarios,
             "recent3":sorted(recent.values(),key=lambda x:x["signal_at"],reverse=True)[:12]}
     return report,actual
 
 
+def write_csv(path,rows,default_fields):
+    fields=list(dict.fromkeys(k for z in rows for k in z)) or default_fields
+    with path.open("w",encoding="utf-8-sig",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=fields); writer.writeheader()
+        for row in rows:
+            writer.writerow({k:json.dumps(v,ensure_ascii=False,allow_nan=False) if isinstance(v,(dict,list)) else v for k,v in row.items()})
+
+
 def save_outputs(folder,report,signals,trades,checks):
     folder.mkdir(parents=True,exist_ok=True)
-    raw=json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)
-    (folder/"report.json").write_text(raw,encoding="utf-8")
+    (folder/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
     (folder/"signals.json").write_text(json.dumps(signals,ensure_ascii=False,allow_nan=False),encoding="utf-8")
     (folder/"tape_checks.json").write_text(json.dumps(checks,ensure_ascii=False,allow_nan=False),encoding="utf-8")
-    # Flatten CSV for spreadsheet review, one row per selected paper entry.
-    fields=list(dict.fromkeys(k for z in trades for k in z)) or ["cohort","market","arm","signal_at","status"]
-    with (folder/"trades.csv").open("w",encoding="utf-8-sig",newline="") as f:
-        writer=csv.DictWriter(f,fieldnames=fields); writer.writeheader(); writer.writerows(trades)
+    write_csv(folder/"trades.csv",trades,["cohort","market","scenario","arm","signal_at","status"])
+    attempts=[dict(o,cohort=z["cohort"]) for z in signals for o in z["orders"]]
+    write_csv(folder/"entry_attempts.csv",attempts,["cohort","market","scenario","arm","signal_at","status","reason"])
+    write_csv(folder/"scenario_matrix.csv",report["accounts"],["cohort","scenario","arm","signals","entered","closed"])
+    diagnostic=[{"market":"ALL","reason":k,"count":v} for k,v in report["counts"].items()]
+    for m,c in report["market_diagnostics"].items():
+        diagnostic.extend({"market":m,"reason":k,"count":v} for k,v in c.items())
+    write_csv(folder/"filter_diagnostics.csv",diagnostic,["market","reason","count"])
     summary=summary_text(report)
     (folder/"summary.md").write_text(summary,encoding="utf-8")
     print(summary,flush=True)
@@ -497,7 +632,7 @@ def select_markets(clean,limit):
     try:
         tick=S.ticker_map(clean)
         ranked=sorted(clean,key=lambda m:(-S.finite(tick.get(m,{}).get("acc_trade_price_24h"),0),m))
-        reason="과거 요청 사례 + 조회 시점 24h 거래대금 상위 (표본 편향 가능)"
+        reason="과거 요청 사례(CAP 포함) + 조회 시점 24h 거래대금 상위 (표본 편향 가능)"
     except S.APIError as e:
         if "IP 차단" in str(e): raise
         ranked=clean; reason="과거 요청 사례 + 가나다/코드 순 (거래대금 조회 실패)"
@@ -512,7 +647,7 @@ def run(args):
     markets,selection=select_markets(clean,args.limit)
     if not markets or "KRW-BTC" not in clean:
         raise SystemExit("정상 거래지원 목록 또는 BTC 기준 부족")
-    print(f"V10.6 REPLAY | {kst(start)}~{kst(end)} | {len(markets)}종목 + BTC | 체결/종목 최대 {args.flow_checks}",flush=True)
+    print(f"{VERSION} | {kst(start)}~{kst(end)} | {len(markets)}종목 + BTC | 체결/종목 최대 {args.flow_checks}",flush=True)
     print("현재 목록/분봉 조회 재생; 과거 호가 미확인, 실제 S 집계 불가능",flush=True)
     data5={}; fast5={}; errors=[]
     for i,m in enumerate(["KRW-BTC",*markets],1):
@@ -528,19 +663,19 @@ def run(args):
     if "KRW-BTC" not in fast5: raise SystemExit("BTC 과거 데이터 부족: 검증 중단")
     reg=regimes(fast5,markets,scans)
     print("시장 국면:",dict(Counter(x["name"] for x in reg.values())),flush=True)
-    counts=Counter(); signals=[]; checks=[]; processed=0
+    counts=Counter(); signals=[]; checks=[]; processed=0; market_counts={}
     folder=Path(args.out)
     for i,m in enumerate(markets,1):
         if m not in fast5: continue
         try:
             sg,c,ck=replay_market(m,data5[m],fast5[m],reg,scans,start,end,args.flow_checks)
-            signals.extend(sg); counts.update(c); checks.extend(ck); processed+=1
+            signals.extend(sg); counts.update(c); checks.extend(ck); processed+=1; market_counts[m]=dict(c)
         except S.APIError as e:
             if "IP 차단" in str(e): raise
             errors.append(m+" 상세: "+str(e))
         print(f"재생 {i}/{len(markets)} | {m} | 누적 차트 {counts['차트 계획']} / 체결 확인 {counts['체결 확인+구조 계획']}",flush=True)
     report,trades=build_report(signals,counts,start,end,len(set(clean)-{"KRW-BTC"}),selection,markets,
-                               len(fast5)-1,processed,errors,reg,scans)
+                               len(fast5)-1,processed,errors,reg,scans,market_counts)
     summary=save_outputs(folder,report,signals,trades,checks)
     if args.telegram_paper:
         # Sends ONLY the separate virtual paper group via existing safeguard.
@@ -579,8 +714,10 @@ def self_test():
     assert plans_for(ctx2,"KRW-TEST")==row
     end=cut+pd.Timedelta(minutes=8)
     sig=signal_record("KRW-TEST",cut,"chart",row,d1_full,end)
+    assert len(sig["orders"])==18
     for z in sig["orders"]:
-        assert z["exit_reason"]=="손절" and z["same_bar_both"] and z["entry_at"]==tsstr(cut+pd.Timedelta(minutes=5))
+        assert z["exit_reason"]=="손절" and z["entry_at"]==tsstr(cut+pd.Timedelta(minutes=z["delay_minutes"]))
+        assert z["same_bar_both"]
     # 5 minutes later price outside ±0.5% does not enter.
     future2=d1_full.copy(); future2.loc[cut+pd.Timedelta(minutes=4),"trade_price"]=105.
     assert result_for_arm("KRW-TEST",cut,future2,end,row["plans"]["flow3"])["status"]=="미체결"
@@ -588,7 +725,9 @@ def self_test():
     report,trades=build_report([sig],Counter(),cut-pd.Timedelta(days=1),end,30,"모의",["KRW-TEST"],1,1,[],
                               {cut:reg},[cut])
     assert report["actual_s_count"] is None and report["signals"]["tape"]["flow3"]==0
-    assert report["matched"]["chart"]["n"]==1 and len(trades)==3
+    assert report["matched"]["chart"][BASELINE]["n"]==1 and len(trades)==18
+    assert len(report["accounts"])==36
+    assert report["matched_scenarios"]["chart"]["flow3"]["n"]==1
     assert spread_indices(10,3)=={0,4,9} or spread_indices(10,3)=={0,5,9}
     # Paginated bars and no-trade gap are not filled from subsequent prices.
     mr=frame([100.,101.,102.],1,cut)
@@ -608,12 +747,46 @@ def self_test():
         sg,ct,ck=replay_market("KRW-TEST",d5,feature_fast(d5,5,120),{cut:reg},[cut],cut,end,12)
     assert ct["차트 계획"]==ct["체결 확인+구조 계획"]==1 and len(sg)==2 and len(ck)==1
     rep,trs=build_report(sg,ct,cut,end,30,"모의",["KRW-TEST"],1,1,[],{cut:reg},[cut])
-    assert rep["actual_s_count"] is None and rep["signals"]["tape"]["flow3"]==1 and len(trs)==6
+    assert rep["actual_s_count"] is None and rep["signals"]["tape"]["flow3"]==1 and len(trs)==36
+    assert ct["5m 필요조건 통과"]==ct["1m 필요조건 통과"]==ct["정밀 통과"]==1
+    assert ck[0]["structure_result"]=="계획 있음"
     json.dumps(rep,allow_nan=False); json.dumps(sg,allow_nan=False)
+    # Exact CAP-type price/space fixture. Only 0.5% price gate is relaxed.
+    # Reconstruct known stop/ceiling from previously reported signal risk/space,
+    # explicit mock support (not the real historic CAP support).
+    ref=134.; r0=.025804817828913995; room=3.6322002132052957
+    stop=ref*S.RR_BUY*(1-r0)/S.RR_SELL
+    ceiling=ref*S.RR_BUY*(1+room*r0)/S.RR_SELL
+    floor=133.; actual_cap=min(ref*1.005,floor*1.025, S.rr_max_entry(stop,ceiling,2),
+                              stop*S.RR_SELL/((1-S.RR_RISK_MAX)*S.RR_BUY))
+    def cap_plan(arm):
+        r=S.V106_RATIOS[arm]
+        cap=min(ref*1.005,floor*1.025,S.rr_max_entry(stop,ceiling,r),
+                stop*S.RR_SELL/((1-S.RR_RISK_MAX)*S.RR_BUY))
+        return {"live_price":ref,"support":floor,"pattern":{"mode":arm,"confirmed":True,"max_price":cap,"name":"TEST","comparison_id":"TEST"},
+                "current":{"stop":stop,"target_cap":ceiling,"resistance":147.,"target_basis":"관측 첫 저항 앞","risk_pct":100*r0}}
+    old,why,d=replay_bracket(cap_plan("flow2"),135.,.005)
+    assert old is None and "허용 변동폭" in why and abs(d["available_rr"]-2.59308835510098)<1e-8
+    wider,why,d=replay_bracket(cap_plan("flow2"),135.,.01)
+    assert wider and why is None and abs(S.rr_net(135.,wider[0],wider[1])[0]-2)<1e-8
+    wider,why,d=replay_bracket(cap_plan("flow3"),135.,.01)
+    assert wider is None and "목표 R" in why
+    for px in [130.,132.,133.,133.8,134.,134.5,134.67,135.,136.,147.]:
+        for a in S.V106_RATIOS:
+            st=cap_plan(a); old=S.v106_bracket_check({"rr_strategy":st},px)[0]
+            assert replay_bracket(st,px,.005)[0]==old
+    # 1,3,5min look at DIFFERENT completed closes, not an opportunistic best.
+    f=d1_full.copy()
+    for i,px in [(0,100.5),(2,100.6),(4,101.5)]:
+        f.loc[cut+pd.Timedelta(minutes=i),"trade_price"]=px
+    a=result_for_arm("KRW-TEST",cut,f,end,row["plans"]["flow15"],1,.005)
+    b=result_for_arm("KRW-TEST",cut,f,end,row["plans"]["flow15"],3,.005)
+    c=result_for_arm("KRW-TEST",cut,f,end,row["plans"]["flow15"],5,.005)
+    assert [z["entry_price_observed"] for z in (a,b,c)]==[100.5,100.6,101.5]
     with tempfile.TemporaryDirectory() as tmp:
-        save_outputs(Path(tmp),report,[sig],trades,[])
-        assert (Path(tmp)/"report.json").exists() and (Path(tmp)/"trades.csv").exists()
-    print("HISTORICAL V10.6 SELF-TEST PASS: 미래봉 차단, 5분 후 진입 재검증, 동시손절, 공통 비교, 무체결봉, 실제 S 미산출")
+        save_outputs(Path(tmp),rep,sg,trs,ck)
+        assert all((Path(tmp)/f).exists() for f in ("report.json","trades.csv","scenario_matrix.csv","entry_attempts.csv","filter_diagnostics.csv"))
+    print("HISTORICAL V10.6 MATRIX SELF-TEST PASS: 6 진입조건, 36 독립 계좌, 기존 5m/0.5% 호환, 구조 상한 유지, 미래봉 차단, 상세 탈락 집계")
 
 
 def main():
