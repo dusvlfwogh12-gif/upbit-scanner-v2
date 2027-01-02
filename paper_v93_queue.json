@@ -1,6 +1,41 @@
 {
   "schema": 1,
-  "pending": [],
+  "pending": [
+    {
+      "id": "radar:KRW-TRUST:2027-01-02T12:55:00+00:00",
+      "kind": "radar",
+      "signal_at": "2027-01-02T21:59:30.394845+09:00",
+      "row": {
+        "market": "KRW-TRUST",
+        "live_price": 96.0,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "name": "5분 급등 초기",
+            "type": "radar",
+            "confirmed": true,
+            "confirmed_at": "2027-01-02T12:55:00+00:00",
+            "level": 94.1,
+            "floor": 94.1,
+            "max_price": 96.50970371550144
+          },
+          "live_price": 96.0,
+          "support": 93.8,
+          "current": {
+            "entry": 96.0,
+            "stop": 93.63857142857142,
+            "target1": 101.29943357514531,
+            "target2": null,
+            "rr": 2.0000000000000058,
+            "risk_pct": 2.6547068515699275,
+            "reward_pct": 5.309413703139865
+          }
+        }
+      }
+    }
+  ],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
@@ -21,7 +56,8 @@
     "short4h:KRW-RED:2027-01-01T20:15:00+00:00",
     "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
     "early1:KRW-WLFI:2027-01-02T06:23:00+00:00",
-    "radar:KRW-CTC:2027-01-02T06:25:00+00:00"
+    "radar:KRW-CTC:2027-01-02T06:25:00+00:00",
+    "radar:KRW-TRUST:2027-01-02T12:55:00+00:00"
   ],
   "audit": {
     "radar:KRW-WLFI:2027-01-02T06:20:00+00:00": {
@@ -98,6 +134,31 @@
       "observed_rr": 2.363504636764331,
       "observed_risk_pct": 1.7559552417876187,
       "last_wait_reason": null
+    },
+    "radar:KRW-TRUST:2027-01-02T12:55:00+00:00": {
+      "id": "radar:KRW-TRUST:2027-01-02T12:55:00+00:00",
+      "strategy": "radar",
+      "market": "KRW-TRUST",
+      "pattern_type": "radar",
+      "pattern_name": "5분 급등 초기",
+      "grade": "레이더",
+      "first_grade": "레이더",
+      "comparison_id": null,
+      "signal_at": "2027-01-02T21:59:30.394845+09:00",
+      "confirmed_at": "2027-01-02T12:55:00+00:00",
+      "reference_price": 96.0,
+      "stop": 93.63857142857142,
+      "target": 101.29943357514531,
+      "signal_rr": 2.0000000000000058,
+      "signal_risk_pct": 2.6547068515699275,
+      "status": "pending",
+      "reason": "신호 이후 완료된 1분봉 대기",
+      "checked_at": "2027-01-02T22:00:40.002187+09:00",
+      "observed_price": null,
+      "observed_at": null,
+      "observed_rr": null,
+      "observed_risk_pct": null,
+      "last_wait_reason": "신호 이후 완료된 1분봉 대기"
     }
   }
 }
