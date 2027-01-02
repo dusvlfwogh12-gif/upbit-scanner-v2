@@ -1,6 +1,7 @@
 {
   "version": "V10.6",
-  "generated_at": "2027-01-02T11:37:49.471632+09:00",
+  "notification_version": "V10.6.1",
+  "generated_at": "2027-01-02T12:26:34.434351+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",

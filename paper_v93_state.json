@@ -621,5 +621,8 @@
     "short4h:KRW-RED:2027-01-01T20:15:00+00:00",
     "short4h:KRW-T:2026-12-31T08:30:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00"
-  ]
+  ],
+  "sent_alerts": {},
+  "archived_legacy_alerts": [],
+  "notification_schema": 1
 }
