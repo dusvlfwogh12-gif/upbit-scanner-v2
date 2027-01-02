@@ -1,6 +1,82 @@
 {
   "schema": 1,
-  "pending": [],
+  "pending": [
+    {
+      "id": "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
+      "kind": "radar",
+      "signal_at": "2027-01-02T15:23:39.308184+09:00",
+      "row": {
+        "market": "KRW-WLFI",
+        "live_price": 8.53,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "name": "5분 급등 초기",
+            "type": "radar",
+            "confirmed": true,
+            "confirmed_at": "2027-01-02T06:20:00+00:00",
+            "level": 8.4,
+            "floor": 8.4,
+            "max_price": 8.56312053576981
+          },
+          "live_price": 8.53,
+          "support": 8.39,
+          "current": {
+            "entry": 8.53,
+            "stop": 8.381142857142857,
+            "target1": 8.878945504124884,
+            "target2": null,
+            "rr": 2.0,
+            "risk_pct": 1.941414757902115,
+            "reward_pct": 3.8828295158042314
+          }
+        }
+      }
+    },
+    {
+      "id": "early1:KRW-WLFI:2027-01-02T06:23:00+00:00",
+      "kind": "early1",
+      "signal_at": "2027-01-02T15:23:39.308184+09:00",
+      "row": {
+        "market": "KRW-WLFI",
+        "live_price": 8.53,
+        "liquid": true,
+        "warning": false,
+        "rr_strategy": {
+          "status": "current",
+          "pattern": {
+            "name": "횡보 수렴",
+            "type": "squeeze",
+            "confirmed": true,
+            "confirmed_at": "2027-01-02T06:23:00+00:00",
+            "level": 8.460633710768196,
+            "floor": 8.460633710768196,
+            "max_price": 8.563627341660593,
+            "min_rr": 2.0,
+            "grade": "A",
+            "score": 79,
+            "mode": "early1"
+          },
+          "live_price": 8.53,
+          "support": 8.460633710768196,
+          "current": {
+            "entry": 8.53,
+            "stop": 8.344909090909091,
+            "target1": 9.052497027539637,
+            "target2": null,
+            "rr": 2.5,
+            "risk_pct": 2.365346423957409,
+            "reward_pct": 5.913366059893521,
+            "target_basis": "관측 상단 저항 없음 · 실험 2.5R 산식",
+            "entry_max": 8.563627341660593,
+            "entry_min": 8.460633710768196
+          }
+        }
+      }
+    }
+  ],
   "seen": [
     "radar:KRW-ONDO:2026-12-31T00:55:00+00:00",
     "short4h:KRW-ZKC:2026-12-31T06:30:00+00:00",
@@ -18,6 +94,60 @@
     "short4h:KRW-PRL:2027-01-01T10:45:00+00:00",
     "short4h:KRW-PRL:2027-01-01T11:00:00+00:00",
     "short4h:KRW-PRL:2027-01-01T12:15:00+00:00",
-    "short4h:KRW-RED:2027-01-01T20:15:00+00:00"
-  ]
+    "short4h:KRW-RED:2027-01-01T20:15:00+00:00",
+    "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
+    "early1:KRW-WLFI:2027-01-02T06:23:00+00:00"
+  ],
+  "audit": {
+    "radar:KRW-WLFI:2027-01-02T06:20:00+00:00": {
+      "id": "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
+      "strategy": "radar",
+      "market": "KRW-WLFI",
+      "pattern_type": "radar",
+      "pattern_name": "5분 급등 초기",
+      "grade": "레이더",
+      "first_grade": "레이더",
+      "comparison_id": null,
+      "signal_at": "2027-01-02T15:23:39.308184+09:00",
+      "confirmed_at": "2027-01-02T06:20:00+00:00",
+      "reference_price": 8.53,
+      "stop": 8.381142857142857,
+      "target": 8.878945504124884,
+      "signal_rr": 2.0,
+      "signal_risk_pct": 1.941414757902115,
+      "status": "pending",
+      "reason": "신호 이후 완료된 1분봉 대기",
+      "checked_at": "2027-01-02T15:24:46.628481+09:00",
+      "observed_price": null,
+      "observed_at": null,
+      "observed_rr": null,
+      "observed_risk_pct": null,
+      "last_wait_reason": "신호 이후 완료된 1분봉 대기"
+    },
+    "early1:KRW-WLFI:2027-01-02T06:23:00+00:00": {
+      "id": "early1:KRW-WLFI:2027-01-02T06:23:00+00:00",
+      "strategy": "early1",
+      "market": "KRW-WLFI",
+      "pattern_type": "squeeze",
+      "pattern_name": "횡보 수렴",
+      "grade": "A",
+      "first_grade": "A",
+      "comparison_id": null,
+      "signal_at": "2027-01-02T15:23:39.308184+09:00",
+      "confirmed_at": "2027-01-02T06:23:00+00:00",
+      "reference_price": 8.53,
+      "stop": 8.344909090909091,
+      "target": 9.052497027539637,
+      "signal_rr": 2.5,
+      "signal_risk_pct": 2.365346423957409,
+      "status": "pending",
+      "reason": "신호 이후 완료된 1분봉 대기",
+      "checked_at": "2027-01-02T15:24:46.628481+09:00",
+      "observed_price": null,
+      "observed_at": null,
+      "observed_rr": null,
+      "observed_risk_pct": null,
+      "last_wait_reason": "신호 이후 완료된 1분봉 대기"
+    }
+  }
 }

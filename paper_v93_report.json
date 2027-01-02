@@ -1,8 +1,9 @@
 {
   "version": "V10.6",
   "fast_version": "V10.7",
-  "notification_version": "V10.7",
-  "generated_at": "2027-01-02T14:49:05.443018+09:00",
+  "experiment_version": "V10.8",
+  "notification_version": "V10.8",
+  "generated_at": "2027-01-02T15:24:46.628481+09:00",
   "virtual_only": true,
   "strategy_rules": {
     "pullback": "이평선 눌림목",
@@ -20,10 +21,14 @@
     "flow3": "수급 비교 3R",
     "fast15": "빠른 1m 1.5R",
     "fast2": "빠른 1m 2R",
-    "fast3": "빠른 1m 3R"
+    "fast3": "빠른 1m 3R",
+    "relax15": "완화형 1.5R",
+    "relax2": "완화형 2R",
+    "lowvol2": "저거래대금 2R",
+    "tightstop2": "짧은 손절 2R"
   },
   "initial_capital_each": 10000000,
-  "note": "확인 완료 1.5R+만 가상진입. 1~5% 순손절폭과 최신 가격 재검증. 스윙 1차 저항 전량 청산·7일 만기, 급등 레이더 실험 2R 목표 전량 청산·90분 만기·신호 유효 10분. 4H 단기 스윙은 1차 저항 전량 청산·24시간 만기·신호 유효 20분. 수수료·슬리피지 편도 각 0.05%. 실제 주문 없음. 신호 이후 완료 1분봉 종가 진입, 같은 봉 손절 우선, 지연 중 기존 보유 종목 재생, 늦은 신규 진입 소급 없음. MDD는 점검 시점 기준. V10.4 1m/5m+1m/15m+5m 비교형은 각각 1천만원 독립 계좌, 순 2R+ 및 1~5% 손절, 15분 신호 유효, 90분 만기, 구조 저항 또는 관측 저항 없는 경우 실험 2.5R 목표, 패턴별 거래 분류. V10.6 수급비교 1.5/2/3R 세 계좌: 실제 저항 앞에서 순 R 재계산, 신호 후 완료 1분봉 종가 진입, ±0.5% 가격 재검증, 15분 유효/90분 만기. REST 표본, 연속 CVD 아님. V10.7 빠른 계좌 3개: 첫 완전 1분봉 종가 20초 내 확인만, 지연 시 미체결; 새로 짝지은 기존 계좌는 신호 +5분 이후 완료봉부터 검증; 기존 S 조건과 과거 계좌 보존.",
+  "note": "확인 완료 1.5R+만 가상진입. 1~5% 순손절폭과 최신 가격 재검증. 스윙 1차 저항 전량 청산·7일 만기, 급등 레이더 실험 2R 목표 전량 청산·90분 만기·신호 유효 10분. 4H 단기 스윙은 1차 저항 전량 청산·24시간 만기·신호 유효 20분. 수수료·슬리피지 편도 각 0.05%. 실제 주문 없음. 신호 이후 완료 1분봉 종가 진입, 같은 봉 손절 우선, 지연 중 기존 보유 종목 재생, 늦은 신규 진입 소급 없음. MDD는 점검 시점 기준. V10.4 1m/5m+1m/15m+5m 비교형은 각각 1천만원 독립 계좌, 순 2R+ 및 1~5% 손절, 15분 신호 유효, 90분 만기, 구조 저항 또는 관측 저항 없는 경우 실험 2.5R 목표, 패턴별 거래 분류. V10.6 수급비교 1.5/2/3R 세 계좌: 실제 저항 앞에서 순 R 재계산, 신호 후 완료 1분봉 종가 진입, ±0.5% 가격 재검증, 15분 유효/90분 만기. REST 표본, 연속 CVD 아님. V10.7 빠른 계좌 3개: 첫 완전 1분봉 종가 20초 내 확인만, 지연 시 미체결; 새로 짝지은 기존 계좌는 신호 +5분 이후 완료봉부터 검증; 기존 S 조건과 과거 계좌 보존. V10.8 완화 계좌 4개: 진입 5분 이후, 15분 신호 유효/90분 보유, 동일 구조 및 호가 조건. 가상 전용.",
   "accounts": {
     "pullback": {
       "strategy": "이평선 눌림목",
@@ -360,6 +365,90 @@
       "mean_win_pct": null,
       "mean_loss_pct": null,
       "mean_r": null
+    },
+    "relax15": {
+      "strategy": "완화형 1.5R",
+      "started_at": "2027-01-02T15:24:46.628948+09:00",
+      "equity": 10000000,
+      "cash": 10000000,
+      "return_pct": 0.0,
+      "realized_pnl": 0,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "flat": 0,
+      "win_rate_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct_sampled": 0.0,
+      "open_positions": 0,
+      "stale_positions": 0,
+      "max_consecutive_losses": 0,
+      "mean_win_pct": null,
+      "mean_loss_pct": null,
+      "mean_r": null
+    },
+    "tightstop2": {
+      "strategy": "짧은 손절 2R",
+      "started_at": "2027-01-02T15:24:46.628951+09:00",
+      "equity": 10000000,
+      "cash": 10000000,
+      "return_pct": 0.0,
+      "realized_pnl": 0,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "flat": 0,
+      "win_rate_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct_sampled": 0.0,
+      "open_positions": 0,
+      "stale_positions": 0,
+      "max_consecutive_losses": 0,
+      "mean_win_pct": null,
+      "mean_loss_pct": null,
+      "mean_r": null
+    },
+    "relax2": {
+      "strategy": "완화형 2R",
+      "started_at": "2027-01-02T15:24:46.628949+09:00",
+      "equity": 10000000,
+      "cash": 10000000,
+      "return_pct": 0.0,
+      "realized_pnl": 0,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "flat": 0,
+      "win_rate_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct_sampled": 0.0,
+      "open_positions": 0,
+      "stale_positions": 0,
+      "max_consecutive_losses": 0,
+      "mean_win_pct": null,
+      "mean_loss_pct": null,
+      "mean_r": null
+    },
+    "lowvol2": {
+      "strategy": "저거래대금 2R",
+      "started_at": "2027-01-02T15:24:46.628950+09:00",
+      "equity": 10000000,
+      "cash": 10000000,
+      "return_pct": 0.0,
+      "realized_pnl": 0,
+      "closed_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "flat": 0,
+      "win_rate_pct": null,
+      "profit_factor": null,
+      "max_drawdown_pct_sampled": 0.0,
+      "open_positions": 0,
+      "stale_positions": 0,
+      "max_consecutive_losses": 0,
+      "mean_win_pct": null,
+      "mean_loss_pct": null,
+      "mean_r": null
     }
   },
   "daily_equity": [
@@ -671,7 +760,9 @@
     }
   ],
   "comparison106": "🔬 순손익비 비교 | 동일 진입·3계좌 모두 종료 0건\n1.5R | 공통 종료 표본 없음\n2R | 공통 종료 표본 없음\n3R | 공통 종료 표본 없음\n개별 계좌는 1.5/2R만 가능한 후보도 포함. 공통 표본은 모두 종료한 동일 진입만 비교(미종료 제외).",
-  "comparison107": "⏱ V10.7 빠른 1m vs 기존 수급계좌 (동일 원본 신호·양쪽 종료만 비교)\n1.5R | 공통 종료 표본 없음\n  빠른 종료 0건 · 비교 표본 부족(50건 미만)\n2R | 공통 종료 표본 없음\n  빠른 종료 0건 · 비교 표본 부족(50건 미만)\n3R | 공통 종료 표본 없음\n  빠른 종료 0건 · 비교 표본 부족(50건 미만)\n빠른 계좌는 신호 뒤 첫 완전 1m 종가를 20초 내 조회, 늦으면 만료. 비교용 신규 기존계좌는 신호 +5분 이후 완료봉부터 검증. 가격·체결 여부 별도 기록; 실제 거래 아님.",
+  "comparison107": "⏱ V10.7 빠른 1m vs 기존 수급계좌 (동일 원본 신호·양쪽 종료만 비교)\n1.5R | 공통 종료 표본 없음\n  빠른 종료 0건 · 비교 표본 부족(50건 미만)\n2R | 공통 종료 표본 없음\n  빠른 종료 0건 · 비교 표본 부족(50건 미만)\n3R | 공통 종료 표본 없음\n  빠른 종료 0건 · 비교 표본 부족(50건 미만)\n빠른 계좌는 신호 뒤 첫 완전 1m 종가를 20초 내 조회, 늦으면 만료. 비교용 신규 기존계좌는 신호 +5분 이후 완료봉부터 검증. 가격·체결 여부 별도 기록; 실제 거래 아님.\n\n🧪 V10.8 완화 전략 비교 (가상매매 전용)\n완화형 1.5R | 종료 0 | 성과 표본 없음\n완화형 2R | 종료 0 | 성과 표본 없음\n저거래대금 2R | 종료 0 | 성과 표본 없음\n짧은 손절 2R | 종료 0 | 성과 표본 없음\n손익비 1.5R/2R | 공통 종료 없음\n엄격/완화 2R | 공통 종료 없음\n거래대금 1,200만/800만 | 공통 종료 없음\n최소 손절 1%/0.7% | 공통 종료 없음\n완화 55% 매수·1m 1.0x·5m 1.1x·BTC -0.2%p 허용. 거래대금·최소 손절은 각각 한 가지씩 비교. 기존 S/호가/과열/±0.5% 유지.\n신호 후 +5분 이후 완료봉 가격 재검증 · 15분 유효 · 90분 만기. 공통 표본은 동일 가격·시간·패턴으로 양쪽 종료한 경우만 비교. 50건 미만 성과 단정 금지.",
+  "comparison108": "🧪 V10.8 완화 전략 비교 (가상매매 전용)\n완화형 1.5R | 종료 0 | 성과 표본 없음\n완화형 2R | 종료 0 | 성과 표본 없음\n저거래대금 2R | 종료 0 | 성과 표본 없음\n짧은 손절 2R | 종료 0 | 성과 표본 없음\n손익비 1.5R/2R | 공통 종료 없음\n엄격/완화 2R | 공통 종료 없음\n거래대금 1,200만/800만 | 공통 종료 없음\n최소 손절 1%/0.7% | 공통 종료 없음\n완화 55% 매수·1m 1.0x·5m 1.1x·BTC -0.2%p 허용. 거래대금·최소 손절은 각각 한 가지씩 비교. 기존 S/호가/과열/±0.5% 유지.\n신호 후 +5분 이후 완료봉 가격 재검증 · 15분 유효 · 90분 만기. 공통 표본은 동일 가격·시간·패턴으로 양쪽 종료한 경우만 비교. 50건 미만 성과 단정 금지.",
+  "comparison107_includes108": true,
   "positions": {
     "pullback": {},
     "breakout": {},
@@ -688,6 +779,10 @@
     "flow2": {},
     "fast2": {},
     "fast3": {},
-    "fast15": {}
+    "fast15": {},
+    "relax15": {},
+    "tightstop2": {},
+    "relax2": {},
+    "lowvol2": {}
   }
 }
