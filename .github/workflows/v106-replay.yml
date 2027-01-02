@@ -1,0 +1,85 @@
+name: V10.6 Historical Replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: '과거 검증 기간 (일)'
+        type: choice
+        default: '7'
+        options:
+          - '1'
+          - '3'
+          - '7'
+      market_limit:
+        description: '검사할 종목 수 (0 = 현재 정상 원화마켓 전체)'
+        type: choice
+        default: '30'
+        options:
+          - '30'
+          - '60'
+          - '0'
+      flow_checks:
+        description: '종목별 최대 과거 체결 확인 횟수 (0 = 차트만)'
+        type: choice
+        default: '12'
+        options:
+          - '0'
+          - '12'
+          - '25'
+      notify_paper:
+        description: '가상매매 텔레그램방에 검증 보고서도 전송 (선택)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upbit-v106-historical
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install libraries
+        run: python -m pip install pandas numpy requests
+      - name: Replay self-test
+        run: python historical_v106.py --self-test
+      - name: Historical replay (read-only)
+        env:
+          REPLAY_DAYS: ${{ inputs.days }}
+          REPLAY_LIMIT: ${{ inputs.market_limit }}
+          REPLAY_FLOW: ${{ inputs.flow_checks }}
+          REPLAY_NOTIFY: ${{ inputs.notify_paper }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_PAPER_CHAT_ID: ${{ secrets.TELEGRAM_PAPER_CHAT_ID }}
+        run: |
+          args=(--days "$REPLAY_DAYS" --limit "$REPLAY_LIMIT" --flow-checks "$REPLAY_FLOW")
+          if [ "$REPLAY_NOTIFY" = "true" ]; then
+            args+=(--telegram-paper)
+          fi
+          python -u historical_v106.py "${args[@]}"
+      - name: Publish summary
+        if: ${{ always() }}
+        run: |
+          if [ -f replay_out/summary.md ]; then
+            cat replay_out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: upbit-v106-replay
+          path: replay_out/
+          if-no-files-found: warn
+          retention-days: 7
