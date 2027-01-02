@@ -895,9 +895,9 @@
     },
     "last_examined": "KRW-ZRO",
     "last_scan": {
-      "checked_at": "2027-01-02T22:49:14.083078+09:00",
+      "checked_at": "2027-01-02T23:19:15.480983+09:00",
       "results": {
-        "flow": 3,
+        "flow": 6,
         "prep": 0,
         "early": 0,
         "strong": 0,
@@ -908,213 +908,386 @@
       "detailed": 25,
       "top": [
         {
-          "active_base_bars": 20,
-          "filled_base_bars": 0,
-          "prior15_active": 3,
-          "close": 302.0,
-          "base": 30573845.4550376,
-          "amount": 159646895.44952455,
-          "amount_ratio": 5.22168190077051,
-          "volume_ratio": 5.216536402613628,
-          "ret5": 1.683501683501687,
-          "ret15": 1.342281879194629,
-          "ret60": 1.0033444816053505,
-          "break15": true,
-          "break60": true,
-          "level15": 299.0,
-          "level60": 301.0,
-          "low": 297.0,
-          "close15ago": 298.0,
-          "close60ago": 299.0,
-          "atr5": 2.0,
-          "wick": 0.16666666666666666,
-          "compressed": false,
-          "candle_end": "2027-01-02T13:45:00+00:00",
-          "bull": true,
-          "vwap60": 298.6054014906213,
-          "relative5": 1.6506886707983615,
-          "market": "KRW-WLD",
-          "stage": "flow",
-          "price": 302.0,
-          "live15": 1.342281879194629,
-          "live60": 1.0033444816053505,
-          "flow": {
-            "buy_share": 1.0,
-            "count60": 1,
-            "sample_full60": true,
-            "recent_krw": 394894.5527234,
-            "speed_ratio": 0.05333333333333334,
-            "raw_count": 200,
-            "valid_count": 200,
-            "coverage_sec": 1101.57041796875,
-            "latest_age_sec": 9.95141796875,
-            "sample_reliable": false
-          },
-          "book": {
-            "spread_pct": 0.33167495854063017,
-            "ask_depth": 122108322.81834146,
-            "bid_depth": 234089878.9274369
-          },
-          "minute": {
-            "ret1": -0.330033003300334,
-            "candle_end": "2027-01-02T13:48:00+00:00"
-          },
-          "note": "체결 표본/매수세/호가 또는 돌파 유지 재확인 필요",
-          "checked_at": "2027-01-02T22:48:52.725165+09:00"
-        },
-        {
-          "active_base_bars": 20,
-          "filled_base_bars": 0,
-          "prior15_active": 3,
-          "close": 70.3,
-          "base": 153855141.37165317,
-          "amount": 950328666.6858858,
-          "amount_ratio": 6.1767754929311565,
-          "volume_ratio": 5.957854613149515,
-          "ret5": 1.443001443001446,
-          "ret15": 2.62773722627736,
-          "ret60": 4.613095238095233,
-          "break15": true,
-          "break60": true,
-          "level15": 69.3,
-          "level60": 69.7,
-          "low": 69.1,
-          "close15ago": 68.5,
-          "close60ago": 67.2,
-          "atr5": 1.107142857142858,
-          "wick": 0.6470588235294115,
-          "compressed": true,
-          "candle_end": "2027-01-02T13:45:00+00:00",
-          "bull": true,
-          "vwap60": 69.30605840288892,
-          "relative5": 1.4101884302981205,
-          "market": "KRW-AVNT",
-          "stage": "hot",
-          "price": 69.9,
-          "live15": 2.0437956204379715,
-          "live60": 4.01785714285714,
-          "flow": {
-            "buy_share": 0.6794269611746291,
-            "count60": 82,
-            "sample_full60": true,
-            "recent_krw": 28978462.59860486,
-            "speed_ratio": null,
-            "raw_count": 200,
-            "valid_count": 200,
-            "coverage_sec": 112.21726904296875,
-            "latest_age_sec": 0.32526904296875,
-            "sample_reliable": true
-          },
-          "book": {
-            "spread_pct": 0.14316392269149397,
-            "ask_depth": 21994846.095436573,
-            "bid_depth": 34860476.426780686
-          },
-          "minute": {
-            "ret1": 0.5763688760806795,
-            "candle_end": "2027-01-02T13:48:00+00:00"
-          },
-          "note": "상승폭/추격 과열",
-          "checked_at": "2027-01-02T22:48:53.594707+09:00"
-        },
-        {
           "active_base_bars": 19,
           "filled_base_bars": 1,
           "prior15_active": 3,
-          "close": 728.0,
-          "base": 2662420.1696366076,
-          "amount": 31072993.58656536,
-          "amount_ratio": 11.670957852909632,
-          "volume_ratio": 11.559969931145739,
-          "ret5": 2.5352112676056304,
-          "ret15": 2.103786816269282,
-          "ret60": 2.970297029702973,
+          "close": 310.0,
+          "base": 19984193.14670664,
+          "amount": 114028440.75023653,
+          "amount_ratio": 5.70593167875923,
+          "volume_ratio": 5.558937226318339,
+          "ret5": 0.3236245954692629,
+          "ret15": 1.3071895424836555,
+          "ret60": 4.026845637583887,
           "break15": true,
           "break60": true,
-          "level15": 713.0,
-          "level60": 714.0,
-          "low": 710.0,
-          "close15ago": 713.0,
-          "close60ago": 707.0,
-          "atr5": 2.4285714285714284,
-          "wick": 0.0,
+          "level15": 309.0,
+          "level60": 309.0,
+          "low": 308.0,
+          "close15ago": 306.0,
+          "close60ago": 298.0,
+          "atr5": 2.142857142857143,
+          "wick": 0.5,
           "compressed": false,
-          "candle_end": "2027-01-02T13:45:00+00:00",
+          "candle_end": "2027-01-02T14:15:00+00:00",
           "bull": true,
-          "vwap60": 714.4711607648114,
-          "relative5": 2.502398254902305,
-          "market": "KRW-ZRO",
+          "vwap60": 305.7168457809182,
+          "relative5": 0.39444278157945156,
+          "market": "KRW-ARX",
           "stage": "flow",
-          "price": 730.0,
-          "live15": 2.384291725105192,
-          "live60": 3.2531824611032434,
-          "flow": null,
+          "price": 311.0,
+          "live15": 1.6339869281045694,
+          "live60": 4.36241610738255,
+          "flow": {
+            "buy_share": 1.0,
+            "count60": 5,
+            "sample_full60": true,
+            "recent_krw": 1637889.34143893,
+            "speed_ratio": 0.5555555555555556,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 606.4183999023437,
+            "latest_age_sec": 1.91839990234375,
+            "sample_reliable": false
+          },
           "book": {
-            "spread_pct": 0.2751031636863824,
-            "ask_depth": 63362261.24842169,
-            "bid_depth": 30434874.86817808
+            "spread_pct": 0.32102728731942215,
+            "ask_depth": 31078616.956154533,
+            "bid_depth": 35546861.10140723
           },
           "minute": {
-            "ret1": -1.0884353741496544,
-            "candle_end": "2027-01-02T13:48:00+00:00"
+            "ret1": 0.0,
+            "candle_end": "2027-01-02T14:18:00+00:00"
           },
           "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2027-01-02T22:48:59.955719+09:00"
+          "checked_at": "2027-01-02T23:18:58.164481+09:00"
         },
         {
           "active_base_bars": 20,
           "filled_base_bars": 0,
           "prior15_active": 3,
-          "close": 1679.0,
-          "base": 7543843.22576962,
-          "amount": 22728268.99785112,
-          "amount_ratio": 3.0128236122685843,
-          "volume_ratio": 3.0289704918504494,
-          "ret5": -0.2969121140142472,
-          "ret15": -1.5826494724501705,
-          "ret60": -0.768321513002368,
-          "break15": false,
+          "close": 71.9,
+          "base": 193944970.05638427,
+          "amount": 972078099.4164423,
+          "amount_ratio": 5.0121335919866175,
+          "volume_ratio": 4.788513039399697,
+          "ret5": 2.7142857142857135,
+          "ret15": 4.05209840810421,
+          "ret60": 5.116959064327475,
+          "break15": true,
           "break60": false,
-          "level15": 1708.0,
-          "level60": 1708.0,
-          "low": 1679.0,
-          "close15ago": 1706.0,
-          "close60ago": 1692.0,
-          "atr5": 11.357142857142858,
-          "wick": 0.1,
+          "level15": 70.4,
+          "level60": 72.5,
+          "low": 70.0,
+          "close15ago": 69.1,
+          "close60ago": 68.4,
+          "atr5": 1.2428571428571453,
+          "wick": 0.4062499999999988,
           "compressed": false,
-          "candle_end": "2027-01-02T13:45:00+00:00",
-          "bull": false,
-          "vwap60": 1690.8561176212559,
-          "relative5": -0.3297251267175727,
-          "market": "KRW-FLUID",
-          "stage": "flow",
-          "price": 1678.0,
-          "live15": -1.6412661195779554,
-          "live60": -0.8274231678486954,
+          "candle_end": "2027-01-02T14:15:00+00:00",
+          "bull": true,
+          "vwap60": 70.12777806675871,
+          "relative5": 2.785103900395902,
+          "market": "KRW-AVNT",
+          "stage": "hot",
+          "price": 70.0,
+          "live15": 1.302460202604938,
+          "live60": 2.3391812865497075,
           "flow": {
-            "buy_share": 0.49836591329653357,
-            "count60": 10,
+            "buy_share": 0.2857111437546136,
+            "count60": 169,
             "sample_full60": true,
-            "recent_krw": 825521.72559042,
-            "speed_ratio": 2.1052631578947367,
+            "recent_krw": 103752078.89392816,
+            "speed_ratio": null,
             "raw_count": 200,
             "valid_count": 200,
-            "coverage_sec": 3859.717902832031,
-            "latest_age_sec": 25.43490283203125,
+            "coverage_sec": 69.98010595703126,
+            "latest_age_sec": 0.64410595703125,
             "sample_reliable": true
           },
           "book": {
-            "spread_pct": 0.11911852293031566,
-            "ask_depth": 41993968.92046139,
-            "bid_depth": 21512877.029114343
+            "spread_pct": 0.1427551748750811,
+            "ask_depth": 30200840.77476991,
+            "bid_depth": 24351226.575117804
           },
           "minute": {
-            "ret1": -0.11904761904761862,
-            "candle_end": "2027-01-02T13:49:00+00:00"
+            "ret1": -0.2844950213371278,
+            "candle_end": "2027-01-02T14:19:00+00:00"
+          },
+          "note": "급등 후 되돌림 경고",
+          "checked_at": "2027-01-02T23:19:06.798714+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 2053000.0,
+          "base": 78927107.17931,
+          "amount": 2516781883.18262,
+          "amount_ratio": 31.88742085105041,
+          "volume_ratio": 32.251314602457,
+          "ret5": 0.14634146341463428,
+          "ret15": -0.9169884169884179,
+          "ret60": -1.0602409638554189,
+          "break15": false,
+          "break60": false,
+          "level15": 2075000.0,
+          "level60": 2083000.0,
+          "low": 2049000.0,
+          "close15ago": 2072000.0,
+          "close60ago": 2075000.0,
+          "atr5": 6642.857142857143,
+          "wick": 0.5,
+          "compressed": false,
+          "candle_end": "2027-01-02T14:15:00+00:00",
+          "bull": true,
+          "vwap60": 2051818.9251336346,
+          "relative5": 0.21715964952482292,
+          "market": "KRW-ETH",
+          "stage": "flow",
+          "price": 2054000.0,
+          "live15": -0.8687258687258725,
+          "live60": -1.0120481927710867,
+          "flow": {
+            "buy_share": 0.49622157466441086,
+            "count60": 38,
+            "sample_full60": true,
+            "recent_krw": 41603617.47111,
+            "speed_ratio": null,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 158.46684887695312,
+            "latest_age_sec": 9.759848876953125,
+            "sample_reliable": true
+          },
+          "book": {
+            "spread_pct": 0.048697345994643294,
+            "ask_depth": 457431410.11417997,
+            "bid_depth": 231029664.10146
+          },
+          "minute": {
+            "ret1": 0.09746588693957392,
+            "candle_end": "2027-01-02T14:19:00+00:00"
           },
           "note": "거래대금/거래량 증가 관찰",
-          "checked_at": "2027-01-02T22:49:04.793122+09:00"
+          "checked_at": "2027-01-02T23:19:07.489010+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 77500.0,
+          "base": 18232653.00956425,
+          "amount": 220881060.602538,
+          "amount_ratio": 12.114586971334948,
+          "volume_ratio": 12.229713764775136,
+          "ret5": -0.19317450096587585,
+          "ret15": -0.8951406649616356,
+          "ret60": -0.8317338451695466,
+          "break15": false,
+          "break60": false,
+          "level15": 78250.0,
+          "level60": 78500.0,
+          "low": 77500.0,
+          "close15ago": 78200.0,
+          "close60ago": 78150.0,
+          "atr5": 207.14285714285714,
+          "wick": 0.6,
+          "compressed": false,
+          "candle_end": "2027-01-02T14:15:00+00:00",
+          "bull": false,
+          "vwap60": 77712.23141209509,
+          "relative5": -0.12235631485568721,
+          "market": "KRW-SOL",
+          "stage": "flow",
+          "price": 77550.0,
+          "live15": -0.831202046035806,
+          "live60": -0.7677543186180413,
+          "flow": {
+            "buy_share": 0.02212355777309585,
+            "count60": 40,
+            "sample_full60": true,
+            "recent_krw": 42593345.963005,
+            "speed_ratio": null,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 285.6088359375,
+            "latest_age_sec": 2.2368359375,
+            "sample_reliable": true
+          },
+          "book": {
+            "spread_pct": 0.06449532408900355,
+            "ask_depth": 274368628.66158,
+            "bid_depth": 222413688.995691
+          },
+          "minute": {
+            "ret1": 0.064516129032266,
+            "candle_end": "2027-01-02T14:19:00+00:00"
+          },
+          "note": "거래대금/거래량 증가 관찰",
+          "checked_at": "2027-01-02T23:19:08.298100+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 153.0,
+          "base": 17364739.846573684,
+          "amount": 173487844.328996,
+          "amount_ratio": 9.99081160223818,
+          "volume_ratio": 10.03696755310068,
+          "ret5": 0.0,
+          "ret15": 0.0,
+          "ret60": -0.649350649350644,
+          "break15": false,
+          "break60": false,
+          "level15": 154.0,
+          "level60": 155.0,
+          "low": 152.0,
+          "close15ago": 153.0,
+          "close60ago": 154.0,
+          "atr5": 1.2857142857142858,
+          "wick": 0.5,
+          "compressed": false,
+          "candle_end": "2027-01-02T14:15:00+00:00",
+          "bull": false,
+          "vwap60": 152.7936733109715,
+          "relative5": 0.07081818611018864,
+          "market": "KRW-ENA",
+          "stage": "flow",
+          "price": 153.0,
+          "live15": 0.0,
+          "live60": -0.649350649350644,
+          "flow": {
+            "buy_share": 0.9921021456131204,
+            "count60": 99,
+            "sample_full60": true,
+            "recent_krw": 83050928.38416232,
+            "speed_ratio": null,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 89.41171801757812,
+            "latest_age_sec": 29.089718017578125,
+            "sample_reliable": true
+          },
+          "book": {
+            "spread_pct": 0.6557377049180327,
+            "ask_depth": 310457033.0814797,
+            "bid_depth": 20322423.20526088
+          },
+          "minute": {
+            "ret1": 0.0,
+            "candle_end": "2027-01-02T14:19:00+00:00"
+          },
+          "note": "거래대금/거래량 증가 관찰",
+          "checked_at": "2027-01-02T23:19:08.971457+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 974.0,
+          "base": 110972793.7619347,
+          "amount": 552391945.0134431,
+          "amount_ratio": 4.977724055487569,
+          "volume_ratio": 5.021220668686494,
+          "ret5": 0.0,
+          "ret15": -0.5107252298263587,
+          "ret60": -0.4089979550102263,
+          "break15": false,
+          "break60": false,
+          "level15": 981.0,
+          "level60": 983.0,
+          "low": 973.0,
+          "close15ago": 979.0,
+          "close60ago": 978.0,
+          "atr5": 2.4285714285714284,
+          "wick": 0.5,
+          "compressed": false,
+          "candle_end": "2027-01-02T14:15:00+00:00",
+          "bull": false,
+          "vwap60": 975.6794695346065,
+          "relative5": 0.07081818611018864,
+          "market": "KRW-XRP",
+          "stage": "flow",
+          "price": 973.0,
+          "live15": -0.6128702757916216,
+          "live60": -0.5112474437627856,
+          "flow": {
+            "buy_share": 0.038381300206007184,
+            "count60": 61,
+            "sample_full60": true,
+            "recent_krw": 76756862.94149795,
+            "speed_ratio": null,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 157.59539208984376,
+            "latest_age_sec": 0.77539208984375,
+            "sample_reliable": true
+          },
+          "book": {
+            "spread_pct": 0.1027221366204417,
+            "ask_depth": 564930489.4656717,
+            "bid_depth": 1935033709.0919821
+          },
+          "minute": {
+            "ret1": 0.10277492291881352,
+            "candle_end": "2027-01-02T14:19:00+00:00"
+          },
+          "note": "거래대금/거래량 증가 관찰",
+          "checked_at": "2027-01-02T23:19:09.647370+09:00"
+        },
+        {
+          "active_base_bars": 20,
+          "filled_base_bars": 0,
+          "prior15_active": 3,
+          "close": 173.0,
+          "base": 12536026.208587294,
+          "amount": 62325008.17374985,
+          "amount_ratio": 4.971671815033112,
+          "volume_ratio": 4.970710144320513,
+          "ret5": 0.0,
+          "ret15": -0.5747126436781658,
+          "ret60": 0.0,
+          "break15": false,
+          "break60": false,
+          "level15": 174.0,
+          "level60": 174.0,
+          "low": 172.0,
+          "close15ago": 174.0,
+          "close60ago": 173.0,
+          "atr5": 1.2142857142857142,
+          "wick": 0.0,
+          "compressed": false,
+          "candle_end": "2027-01-02T14:15:00+00:00",
+          "bull": false,
+          "vwap60": 172.6676370821349,
+          "relative5": 0.07081818611018864,
+          "market": "KRW-ONDO",
+          "stage": "flow",
+          "price": 173.0,
+          "live15": -0.5747126436781658,
+          "live60": 0.0,
+          "flow": {
+            "buy_share": 0.0,
+            "count60": 3,
+            "sample_full60": true,
+            "recent_krw": 4296385.61259775,
+            "speed_ratio": 0.2553191489361702,
+            "raw_count": 200,
+            "valid_count": 200,
+            "coverage_sec": 642.3868791503907,
+            "latest_age_sec": 2.714879150390625,
+            "sample_reliable": false
+          },
+          "book": {
+            "spread_pct": 0.5763688760806917,
+            "ask_depth": 115731417.68506469,
+            "bid_depth": 29845894.87977596
+          },
+          "minute": null,
+          "note": "거래대금/거래량 증가 관찰",
+          "checked_at": "2027-01-02T23:19:10.319594+09:00"
         }
       ]
     },
@@ -2893,6 +3066,13 @@
               "close": 94.4,
               "gross_pct": -1.6666666666666607,
               "net_pct": -1.863136814068378
+            },
+            "60": {
+              "status": "ok",
+              "end": "2027-01-02T14:00:00+00:00",
+              "close": 95.0,
+              "gross_pct": -1.041666666666663,
+              "net_pct": -1.2393855650052577
             }
           },
           "targets": {
@@ -2909,12 +3089,42 @@
           "at": "2027-01-02T13:48:53.594707+00:00",
           "price": 69.9,
           "delivered": false,
-          "measurements": {},
+          "measurements": {
+            "5": {
+              "status": "ok",
+              "end": "2027-01-02T13:54:00+00:00",
+              "close": 69.4,
+              "gross_pct": -0.7153075822603716,
+              "net_pct": -0.9136785465388209
+            },
+            "15": {
+              "status": "ok",
+              "end": "2027-01-02T14:04:00+00:00",
+              "close": 69.4,
+              "gross_pct": -0.7153075822603716,
+              "net_pct": -0.9136785465388209
+            }
+          },
           "targets": {
             "5": "2027-01-02T13:54:00+00:00",
             "15": "2027-01-02T14:04:00+00:00",
             "30": "2027-01-02T14:19:00+00:00",
             "60": "2027-01-02T14:49:00+00:00"
+          }
+        },
+        {
+          "id": "KRW-AVNT:hot:2027-01-02T14:15:00+00:00",
+          "market": "KRW-AVNT",
+          "stage": "hot",
+          "at": "2027-01-02T14:19:06.798714+00:00",
+          "price": 70.0,
+          "delivered": false,
+          "measurements": {},
+          "targets": {
+            "5": "2027-01-02T14:25:00+00:00",
+            "15": "2027-01-02T14:35:00+00:00",
+            "30": "2027-01-02T14:50:00+00:00",
+            "60": "2027-01-02T15:20:00+00:00"
           }
         }
       ],
@@ -2987,12 +3197,12 @@
               "mean_net_pct": 0.2723284363519929
             },
             "60": {
-              "measured": 5,
+              "measured": 6,
               "missing": 0,
-              "pending": 1,
+              "pending": 0,
               "positive": 3,
-              "positive_pct": 60.0,
-              "mean_net_pct": 0.7842866452138786
+              "positive_pct": 50.0,
+              "mean_net_pct": 0.44700794351068923
             }
           }
         },
@@ -3035,29 +3245,29 @@
           }
         },
         "hot": {
-          "signals": 29,
+          "signals": 30,
           "delivered": 25,
           "horizons": {
             "5": {
-              "measured": 27,
+              "measured": 28,
               "missing": 1,
               "pending": 1,
               "positive": 10,
-              "positive_pct": 37.03703703703704,
-              "mean_net_pct": -0.5394355032468973
+              "positive_pct": 35.714285714285715,
+              "mean_net_pct": -0.5528013262216088
             },
             "15": {
-              "measured": 27,
+              "measured": 28,
               "missing": 1,
               "pending": 1,
               "positive": 8,
-              "positive_pct": 29.62962962962963,
-              "mean_net_pct": -1.4466201744754243
+              "positive_pct": 28.571428571428573,
+              "mean_net_pct": -1.4275865449062601
             },
             "30": {
               "measured": 28,
               "missing": 0,
-              "pending": 1,
+              "pending": 2,
               "positive": 7,
               "positive_pct": 25.0,
               "mean_net_pct": -2.058639177047324
@@ -3065,7 +3275,7 @@
             "60": {
               "measured": 24,
               "missing": 4,
-              "pending": 1,
+              "pending": 2,
               "positive": 9,
               "positive_pct": 37.5,
               "mean_net_pct": -1.761635994567665
@@ -3073,7 +3283,7 @@
           }
         }
       },
-      "updated_at": "2027-01-02T13:49:00+00:00"
+      "updated_at": "2027-01-02T14:19:00+00:00"
     }
   },
   "swing10": {
@@ -3125,79 +3335,101 @@
       }
     },
     "last_scan": {
-      "checked_at": "2027-01-02T22:50:42.361631+09:00",
+      "checked_at": "2027-01-02T23:20:27.702396+09:00",
       "markets_total": 310,
-      "eligible": 122,
-      "checked4": 122,
-      "valid4": 121,
-      "trend_pass": 10,
-      "checked1": 10,
-      "patterns": 5,
-      "detailed": 5,
+      "eligible": 114,
+      "checked4": 114,
+      "valid4": 113,
+      "trend_pass": 11,
+      "checked1": 11,
+      "patterns": 8,
+      "detailed": 6,
       "counts": {
         "S": 0,
         "A": 0,
         "B": 0,
         "waiting": 0,
-        "forming": 5
+        "forming": 6
       },
       "reasons": {
-        "4H 급락/EMA20 이격 과다": 99,
-        "4H 상승/회복 전": 12,
+        "4H 급락/EMA20 이격 과다": 94,
+        "4H 상승/회복 전": 8,
         "4H 기초 시간창 부족": 1,
-        "1H 눌림목/돌파/회복 패턴 전": 5,
-        "15m 반등/돌파 또는 거래량 확인 대기": 3,
+        "1H 눌림목/돌파/회복 패턴 전": 3,
+        "15m 최근 무체결 비율/연속 최근 실체결 부족": 2,
         "1.5R 이상과 1~5% 손절폭 동시 충족 실패": 1,
-        "기준선 이탈/급등 추격 또는 최신가 불일치": 1
+        "15m 반등/돌파 또는 거래량 확인 대기": 4,
+        "15m 지지 저점 불명확/깊은 이탈": 1
       },
       "rows": [
         {
           "status": "forming",
           "pattern": {
-            "kind": "breakout",
-            "name": "1H 전고점 돌파/재돌파",
-            "level": 136.0,
+            "kind": "pullback",
+            "name": "1H EMA20 눌림목",
+            "level": 134.4690022677497,
             "rank": 2,
-            "rvol": 0.9261453921875193,
-            "vwap": 133.9285357848224,
+            "rvol": 0.5049006869322122,
+            "vwap": 133.75625430976973,
             "trend": "상승",
             "ema20": 133.1528046969087,
             "ema50": 125.18721716528391,
             "slope_pct": -0.022664083253642886,
             "trend_score": 3,
-            "confirmed_at": "2027-01-02T13:45:00+00:00"
+            "confirmed_at": "2027-01-02T14:15:00+00:00"
           },
-          "price": 136.0,
+          "price": 135.0,
           "reason": "15m 반등/돌파 또는 거래량 확인 대기",
           "support": 133.0,
-          "rvol15": 0.08613817394819108,
-          "raw_rr": 0.18466230820415896,
-          "raw_risk": 2.53360291856056,
+          "rvol15": 1.0036167063750965,
+          "raw_rr": 0.2603719274014145,
+          "raw_risk": 1.8130882461983868,
           "market": "KRW-CC",
           "daily_context": "V7 C · RSI 69.0"
         },
         {
           "status": "forming",
           "pattern": {
-            "kind": "breakout",
-            "name": "1H 전고점 돌파/재돌파",
-            "level": 6015.0,
-            "rank": 3,
-            "rvol": 2.9291216068399373,
-            "vwap": 5823.846752519289,
+            "kind": "pullback",
+            "name": "1H EMA20 눌림목",
+            "level": 1.0223859208763455,
+            "rank": 2,
+            "rvol": 0.7870806329346128,
+            "vwap": 1.0339689340144063,
+            "trend": "상승",
+            "ema20": 1.010823539458659,
+            "ema50": 1.0011252538430253,
+            "slope_pct": 0.8102031568864687,
+            "trend_score": 3,
+            "confirmed_at": "2027-01-02T14:15:00+00:00"
+          },
+          "price": 1.03,
+          "reason": "15m 지지 저점 불명확/깊은 이탈",
+          "market": "KRW-GAME2",
+          "daily_context": "V7 - · RSI 54.7"
+        },
+        {
+          "status": "forming",
+          "pattern": {
+            "kind": "pullback",
+            "name": "1H EMA10 눌림목",
+            "level": 5921.0590197179135,
+            "rank": 2,
+            "rvol": 1.3693696764380126,
+            "vwap": 5849.040678133858,
             "trend": "상승",
             "ema20": 5826.936651057434,
             "ema50": 5820.388888131791,
             "slope_pct": 0.35879849295250565,
             "trend_score": 3,
-            "confirmed_at": "2027-01-02T13:45:00+00:00"
+            "confirmed_at": "2027-01-02T14:15:00+00:00"
           },
-          "price": 6035.0,
+          "price": 6005.0,
           "reason": "15m 반등/돌파 또는 거래량 확인 대기",
-          "support": 5975.0,
-          "rvol15": 0.4373744911723483,
-          "raw_rr": 2.773970219175374,
-          "raw_risk": 1.3837732200271844,
+          "support": 5960.0,
+          "rvol15": 1.102111811901555,
+          "raw_rr": 0.17432322173579398,
+          "raw_risk": 1.1457777886973,
           "market": "KRW-PIEVERSE",
           "daily_context": "V7 B · RSI 54.1"
         },
@@ -3206,23 +3438,23 @@
           "pattern": {
             "kind": "pullback",
             "name": "1H EMA10 눌림목",
-            "level": 77.51232497362442,
+            "level": 77.71018204409306,
             "rank": 2,
-            "rvol": 0.48527416111570504,
-            "vwap": 77.7823914862686,
+            "rvol": 0.382201173862728,
+            "vwap": 77.79461270640614,
             "trend": "초기 회복",
             "ema20": 77.71851182585621,
             "ema50": 77.97823336510699,
             "slope_pct": -0.4919233234394249,
             "trend_score": 1,
-            "confirmed_at": "2027-01-02T13:45:00+00:00"
+            "confirmed_at": "2027-01-02T14:15:00+00:00"
           },
-          "price": 78.5,
+          "price": 79.0,
           "reason": "15m 반등/돌파 또는 거래량 확인 대기",
-          "support": 77.8,
-          "rvol15": 0.2823433978790628,
-          "raw_rr": 0.20453702626351639,
-          "raw_risk": 1.3920333426738853,
+          "support": 78.0,
+          "rvol15": 0.22654355088588388,
+          "raw_rr": null,
+          "raw_risk": null,
           "market": "KRW-DATA",
           "daily_context": "V7 - · RSI 39.5"
         },
@@ -3230,44 +3462,49 @@
           "status": "forming",
           "pattern": {
             "kind": "pullback",
-            "name": "1H EMA10 눌림목",
-            "level": 100.71339018229453,
+            "name": "1H EMA20 눌림목",
+            "level": 7.943579271273465,
             "rank": 2,
-            "rvol": 0.3622188079018085,
-            "vwap": 101.86532827187598,
+            "rvol": 0.4988886748859519,
+            "vwap": 8.18614281561517,
             "trend": "상승",
-            "ema20": 100.13765148903566,
-            "ema50": 92.06101023806781,
-            "slope_pct": 0.36709684165447953,
+            "ema20": 7.593187680166938,
+            "ema50": 7.489833376842928,
+            "slope_pct": 2.3379846360020773,
             "trend_score": 3,
-            "confirmed_at": "2027-01-02T13:45:00+00:00"
+            "confirmed_at": "2027-01-02T14:15:00+00:00"
           },
-          "price": 98.0,
-          "reason": "기준선 이탈/급등 추격 또는 최신가 불일치",
-          "market": "KRW-STRK"
+          "price": 8.21,
+          "reason": "15m 반등/돌파 또는 거래량 확인 대기",
+          "support": 8.04,
+          "rvol15": 0.2609285924175323,
+          "raw_rr": 0.45313491838855413,
+          "raw_risk": 2.637218726947466,
+          "market": "KRW-ORBS",
+          "daily_context": "V7 - · RSI 54.7"
         },
         {
           "status": "forming",
           "pattern": {
             "kind": "breakout",
             "name": "1H 전고점 돌파/재돌파",
-            "level": 296.0,
-            "rank": 2,
-            "rvol": 3.2728974967883864,
-            "vwap": 288.19289831839984,
+            "level": 299.0,
+            "rank": 3,
+            "rvol": 3.912732768920354,
+            "vwap": 290.52005448222525,
             "trend": "상승",
             "ema20": 280.6613327779039,
             "ema50": 276.1421347035061,
             "slope_pct": 1.064452180848141,
             "trend_score": 3,
-            "confirmed_at": "2027-01-02T13:45:00+00:00"
+            "confirmed_at": "2027-01-02T14:15:00+00:00"
           },
-          "price": 307.0,
+          "price": 311.0,
           "reason": "1.5R 이상과 1~5% 손절폭 동시 충족 실패",
-          "support": 294.0,
-          "rvol15": 5.629355848084524,
-          "raw_rr": 0.36268547777662086,
-          "raw_risk": 4.59452034337455,
+          "support": 295.0,
+          "rvol15": 5.268591101128031,
+          "raw_rr": 0.06189377457755772,
+          "raw_risk": 5.533269288967967,
           "market": "KRW-ARX",
           "daily_context": "V7 C · RSI 61.6"
         }
@@ -3293,11 +3530,11 @@
     },
     "last_examined": "KRW-ZRX",
     "last_scan": {
-      "checked_at": "2027-01-02T22:49:14.083078+09:00",
+      "checked_at": "2027-01-02T23:19:15.480983+09:00",
       "examined": 295,
       "target": 295,
-      "valid5": 98,
-      "candidates": 54,
+      "valid5": 127,
+      "candidates": 47,
       "detailed": 25,
       "totals": {
         "early1": 0,
@@ -3305,31 +3542,32 @@
         "early15": 0
       },
       "caution_watch": [
-        "KRW-CASHCAT",
         "KRW-META2"
       ],
       "reasons": {
-        "체결/호가 실확인 부족": 14,
-        "수급 최신/상위봉 부족": 5,
-        "완화 최신/상위봉 부족": 5,
+        "체결/호가 실확인 부족": 9,
         "수급 확정 1분 구조 없음": 6,
         "완화 확정 1분 구조 없음": 6,
-        "과열/추격 방지": 3,
-        "최신/상위봉 부족": 6
+        "과열/추격 방지": 4,
+        "최신/상위봉 부족": 7,
+        "수급 최신/상위봉 부족": 7,
+        "완화 최신/상위봉 부족": 7,
+        "수급 시장 국면 보류": 1,
+        "완화 시장 국면 보류": 1
       },
       "top": [],
       "main_s_eligible": 0,
       "mode_rows": {},
       "research106": {
         "regime": {
-          "name": "혼조",
-          "sample": 93,
+          "name": "하락 경계",
+          "sample": 122,
           "checked": 294,
-          "breadth": 0.3978494623655914,
-          "btc15": -0.07803964413922726,
-          "btc60": 0.21288585561329842
+          "breadth": 0.20491803278688525,
+          "btc15": -0.42653285243845485,
+          "btc60": -0.5793198471848227
         },
-        "prefilter": 19,
+        "prefilter": 24,
         "totals": {
           "flow15": 0,
           "flow2": 0,
@@ -3337,85 +3575,105 @@
         },
         "rows": {},
         "observations": {
-          "KRW-MOVE": {
-            "market": "KRW-MOVE",
-            "checked_at": "2027-01-02T22:48:51.863430+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-WLD": {
-            "market": "KRW-WLD",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:48:52.725165+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
-          "KRW-HOME": {
-            "market": "KRW-HOME",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:48:54.494577+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
-          "KRW-ETH": {
-            "market": "KRW-ETH",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:48:56.281902+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
           "KRW-WLFI": {
             "market": "KRW-WLFI",
-            "checked_at": "2027-01-02T22:48:57.179510+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-KITE": {
-            "market": "KRW-KITE",
-            "checked_at": "2027-01-02T22:48:59.071558+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-AXIS": {
-            "market": "KRW-AXIS",
-            "checked_at": "2027-01-02T22:49:01.002888+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-CTC": {
-            "market": "KRW-CTC",
             "patterns": [],
-            "checked_at": "2027-01-02T22:49:01.857089+09:00",
-            "regime": "혼조",
+            "checked_at": "2027-01-02T23:18:56.729224+09:00",
+            "regime": "하락 경계",
             "reason": "확정 1분 구조 없음"
+          },
+          "KRW-MLK": {
+            "market": "KRW-MLK",
+            "checked_at": "2027-01-02T23:18:58.819742+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-DATA": {
+            "market": "KRW-DATA",
+            "patterns": [
+              "CVD 수급 괴리 회복",
+              "전고점 재지지"
+            ],
+            "checked_at": "2027-01-02T23:18:59.494637+09:00",
+            "regime": "하락 경계",
+            "reason": "시장 국면 보류"
+          },
+          "KRW-ORBS": {
+            "market": "KRW-ORBS",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:00.169177+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-BARD": {
+            "market": "KRW-BARD",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:02.081020+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-XLM": {
+            "market": "KRW-XLM",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:03.079301+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-BIRB": {
+            "market": "KRW-BIRB",
+            "checked_at": "2027-01-02T23:19:03.976964+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-STX": {
+            "market": "KRW-STX",
+            "checked_at": "2027-01-02T23:19:04.654163+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-SANC": {
+            "market": "KRW-SANC",
+            "checked_at": "2027-01-02T23:19:05.309542+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-RED": {
+            "market": "KRW-RED",
+            "checked_at": "2027-01-02T23:19:06.004716+09:00",
+            "reason": "최신/상위봉 부족"
           },
           "KRW-ENA": {
             "market": "KRW-ENA",
-            "checked_at": "2027-01-02T22:49:02.902100+09:00",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:08.971457+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-XRP": {
+            "market": "KRW-XRP",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:09.647370+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-ONDO": {
+            "market": "KRW-ONDO",
+            "checked_at": "2027-01-02T23:19:10.319594+09:00",
             "reason": "최신/상위봉 부족"
           },
-          "KRW-SOL": {
-            "market": "KRW-SOL",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:49:08.740990+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
-          "KRW-ICNT": {
-            "market": "KRW-ICNT",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:49:14.081724+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
+          "KRW-SEI": {
+            "market": "KRW-SEI",
+            "checked_at": "2027-01-02T23:19:15.480533+09:00",
+            "reason": "최신/상위봉 부족"
           }
         }
       },
       "research108": {
         "regime": {
-          "name": "혼조",
-          "sample": 93,
+          "name": "하락 경계",
+          "sample": 122,
           "checked": 294,
-          "breadth": 0.3978494623655914,
-          "btc15": -0.07803964413922726,
-          "btc60": 0.21288585561329842
+          "breadth": 0.20491803278688525,
+          "btc15": -0.42653285243845485,
+          "btc60": -0.5793198471848227
         },
-        "prefilter": 19,
+        "prefilter": 24,
         "totals": {
           "relax15": 0,
           "relax2": 0,
@@ -3424,90 +3682,114 @@
         },
         "rows": {},
         "observations": {
-          "KRW-MOVE": {
-            "market": "KRW-MOVE",
-            "checked_at": "2027-01-02T22:48:51.863430+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-WLD": {
-            "market": "KRW-WLD",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:48:52.725165+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
-          "KRW-HOME": {
-            "market": "KRW-HOME",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:48:54.494577+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
-          "KRW-ETH": {
-            "market": "KRW-ETH",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:48:56.281902+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
           "KRW-WLFI": {
             "market": "KRW-WLFI",
-            "checked_at": "2027-01-02T22:48:57.179510+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-KITE": {
-            "market": "KRW-KITE",
-            "checked_at": "2027-01-02T22:48:59.071558+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-AXIS": {
-            "market": "KRW-AXIS",
-            "checked_at": "2027-01-02T22:49:01.002888+09:00",
-            "reason": "최신/상위봉 부족"
-          },
-          "KRW-CTC": {
-            "market": "KRW-CTC",
             "patterns": [],
-            "checked_at": "2027-01-02T22:49:01.857089+09:00",
-            "regime": "혼조",
+            "checked_at": "2027-01-02T23:18:56.729224+09:00",
+            "regime": "하락 경계",
             "reason": "확정 1분 구조 없음"
+          },
+          "KRW-MLK": {
+            "market": "KRW-MLK",
+            "checked_at": "2027-01-02T23:18:58.819742+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-DATA": {
+            "market": "KRW-DATA",
+            "patterns": [
+              "CVD 수급 괴리 회복",
+              "전고점 재지지"
+            ],
+            "checked_at": "2027-01-02T23:18:59.494637+09:00",
+            "regime": "하락 경계",
+            "reason": "시장 국면 보류"
+          },
+          "KRW-ORBS": {
+            "market": "KRW-ORBS",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:00.169177+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-BARD": {
+            "market": "KRW-BARD",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:02.081020+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-XLM": {
+            "market": "KRW-XLM",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:03.079301+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-BIRB": {
+            "market": "KRW-BIRB",
+            "checked_at": "2027-01-02T23:19:03.976964+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-STX": {
+            "market": "KRW-STX",
+            "checked_at": "2027-01-02T23:19:04.654163+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-SANC": {
+            "market": "KRW-SANC",
+            "checked_at": "2027-01-02T23:19:05.309542+09:00",
+            "reason": "최신/상위봉 부족"
+          },
+          "KRW-RED": {
+            "market": "KRW-RED",
+            "checked_at": "2027-01-02T23:19:06.004716+09:00",
+            "reason": "최신/상위봉 부족"
           },
           "KRW-ENA": {
             "market": "KRW-ENA",
-            "checked_at": "2027-01-02T22:49:02.902100+09:00",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:08.971457+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-XRP": {
+            "market": "KRW-XRP",
+            "patterns": [],
+            "checked_at": "2027-01-02T23:19:09.647370+09:00",
+            "regime": "하락 경계",
+            "reason": "확정 1분 구조 없음"
+          },
+          "KRW-ONDO": {
+            "market": "KRW-ONDO",
+            "checked_at": "2027-01-02T23:19:10.319594+09:00",
             "reason": "최신/상위봉 부족"
           },
-          "KRW-SOL": {
-            "market": "KRW-SOL",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:49:08.740990+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
-          },
-          "KRW-ICNT": {
-            "market": "KRW-ICNT",
-            "patterns": [],
-            "checked_at": "2027-01-02T22:49:14.081724+09:00",
-            "regime": "혼조",
-            "reason": "확정 1분 구조 없음"
+          "KRW-SEI": {
+            "market": "KRW-SEI",
+            "checked_at": "2027-01-02T23:19:15.480533+09:00",
+            "reason": "최신/상위봉 부족"
           }
         },
         "arm_reasons": {
           "relax15": {
-            "최신/상위봉 부족": 5,
-            "확정 1분 구조 없음": 6
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
           },
           "relax2": {
-            "최신/상위봉 부족": 5,
-            "확정 1분 구조 없음": 6
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
           },
           "lowvol2": {
-            "최신/상위봉 부족": 5,
-            "확정 1분 구조 없음": 6
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
           },
           "tightstop2": {
-            "최신/상위봉 부족": 5,
-            "확정 1분 구조 없음": 6
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
           }
         }
       }
@@ -4095,6 +4377,30 @@
           "수급 최신/상위봉 부족": 5,
           "수급 확정 1분 구조 없음": 6
         }
+      },
+      {
+        "at": "2027-01-02T23:19:15.480983+09:00",
+        "regime": {
+          "name": "하락 경계",
+          "sample": 122,
+          "checked": 294,
+          "breadth": 0.20491803278688525,
+          "btc15": -0.42653285243845485,
+          "btc60": -0.5793198471848227
+        },
+        "examined": 295,
+        "prefilter": 24,
+        "detailed": 25,
+        "totals": {
+          "flow15": 0,
+          "flow2": 0,
+          "flow3": 0
+        },
+        "exclusions": {
+          "수급 확정 1분 구조 없음": 6,
+          "수급 최신/상위봉 부족": 7,
+          "수급 시장 국면 보류": 1
+        }
       }
     ],
     "research108_history": [
@@ -4637,27 +4943,65 @@
           "완화 최신/상위봉 부족": 5,
           "완화 확정 1분 구조 없음": 6
         }
+      },
+      {
+        "at": "2027-01-02T23:19:15.480983+09:00",
+        "examined": 295,
+        "prefilter": 24,
+        "detailed": 25,
+        "totals": {
+          "relax15": 0,
+          "relax2": 0,
+          "lowvol2": 0,
+          "tightstop2": 0
+        },
+        "arm_reasons": {
+          "relax15": {
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
+          },
+          "relax2": {
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
+          },
+          "lowvol2": {
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
+          },
+          "tightstop2": {
+            "확정 1분 구조 없음": 6,
+            "최신/상위봉 부족": 7,
+            "시장 국면 보류": 1
+          }
+        },
+        "exclusions": {
+          "완화 확정 1분 구조 없음": 6,
+          "완화 최신/상위봉 부족": 7,
+          "완화 시장 국면 보류": 1
+        }
       }
     ]
   },
   "daily_watch_last": {
-    "checked_at": "2027-01-02T22:50:19.550410+09:00",
+    "checked_at": "2027-01-02T23:20:08.227209+09:00",
     "diagnostics": {
       "지지 이탈 또는 반등 추격 주의": 44,
-      "1H 내부 무체결/시간 공백 과다": 29,
-      "4H 상승/초기 회복 확인 전": 14,
-      "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음": 5,
+      "1H 내부 무체결/시간 공백 과다": 28,
+      "대기 구간 첫 저항까지 공간 부족": 6,
+      "4H 상승/초기 회복 확인 전": 17,
+      "최신가/장중 데이터 재확인 실패": 3,
+      "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음": 7,
       "1H 반등·돌파 확인 대기": 1,
-      "4H 추세/1H 반등 대기": 1,
-      "대기 구간 첫 저항까지 공간 부족": 4,
-      "최신가/장중 데이터 재확인 실패": 2,
-      "대기 가격 조건 없음: 최소 손절폭 또는 지지/MA 충돌": 4,
-      "1H 최신 확정봉 없음/시간 경계": 1
+      "1H 최신 확정봉 없음/시간 경계": 1,
+      "대기 가격 조건 없음: 최소 손절폭 또는 지지/MA 충돌": 1
     },
     "rows": [
       {
         "market": "KRW-0G",
-        "price": 114.0,
+        "price": 113.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 59,
@@ -4667,11 +5011,33 @@
         }
       },
       {
-        "market": "KRW-A",
-        "price": 70.6,
+        "market": "KRW-1INCH",
+        "price": 64.4,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 16,
+        "score": 21,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-2Z",
+        "price": 16.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 24,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-A",
+        "price": 70.3,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 13,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -4679,26 +5045,26 @@
       },
       {
         "market": "KRW-AAVE",
-        "price": 123300.0,
+        "price": 121600.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 32,
+        "score": 23,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 123300.0,
-          "live_timestamp": "2027-01-02T13:49:18.050000+00:00",
+          "live_price": 121600.0,
+          "live_timestamp": "2027-01-02T14:20:06.686000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 124720.0,
             "floor": 124720.0,
-            "max_price": 126074.99999999999,
-            "rvol_1h": 0.44338552012473287,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 126177.49999999999,
+            "rvol_1h": 0.5649155681401726,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -4708,7 +5074,7 @@
       },
       {
         "market": "KRW-ADA",
-        "price": 162.0,
+        "price": 161.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 22,
@@ -4719,7 +5085,7 @@
       },
       {
         "market": "KRW-AHT",
-        "price": 0.692,
+        "price": 0.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 34,
@@ -4730,7 +5096,7 @@
       },
       {
         "market": "KRW-AKT",
-        "price": 442.0,
+        "price": 440.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 24,
@@ -4741,48 +5107,71 @@
       },
       {
         "market": "KRW-ALGO",
-        "price": 144.0,
+        "price": 143.0,
         "confirmed_grade": "A",
-        "provisional_grade": "B",
-        "score": 71,
+        "provisional_grade": "C",
+        "score": 67,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
+          "reason": "대기 구간 첫 저항까지 공간 부족",
+          "current": {
+            "entry": 143.0,
+            "stop": 135.6156068564284,
+            "target1": 143.44624274257134,
+            "target2": 145.44624274257134,
+            "rr": 0.020852980610769192,
+            "rr_quality": "나쁨",
+            "rr2": 0.2815860795452407,
+            "risk_pct": 5.353393936614395,
+            "reward_pct": 0.11163421996203127,
+            "max_entry_2r": 137.94964342527615,
+            "max_entry_3r": 137.2983942366175
+          },
           "waiting": null,
-          "live_price": 144.0,
-          "live_timestamp": "2027-01-02T13:50:02.858000+00:00",
+          "live_price": 143.0,
+          "live_timestamp": "2027-01-02T14:19:20.769000+00:00",
+          "support": 137.0,
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 142.1,
-            "floor": 144.71,
-            "max_price": 150.67499999999998,
-            "rvol_1h": 0.8297369687150029,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 142.714,
+            "max_price": 147.6,
+            "rvol_1h": 0.7670511500527418,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
+            "reason": "4H 추세/1H 반등 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-ALT",
-        "price": 4.84,
+        "price": 4.81,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 22,
         "warning": false,
         "rr_strategy": {
-          "status": "excluded",
-          "reason": "4H 상승/초기 회복 확인 전"
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-ANKR",
+        "price": 3.15,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 29,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
         }
       },
       {
         "market": "KRW-API3",
-        "price": 178.0,
+        "price": 177.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 15,
@@ -4793,7 +5182,7 @@
       },
       {
         "market": "KRW-APT",
-        "price": 410.0,
+        "price": 409.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 9,
@@ -4804,7 +5193,7 @@
       },
       {
         "market": "KRW-ARB",
-        "price": 120.0,
+        "price": 118.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 7,
@@ -4815,7 +5204,7 @@
       },
       {
         "market": "KRW-ARK",
-        "price": 165.0,
+        "price": 164.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 46,
@@ -4825,16 +5214,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 165.0,
-          "live_timestamp": "2027-01-02T13:49:39.860000+00:00",
+          "live_price": 164.0,
+          "live_timestamp": "2027-01-02T14:19:18.774000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 168.24,
             "floor": 168.24,
-            "max_price": 168.1,
-            "rvol_1h": 0.0828696333763849,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 169.12499999999997,
+            "rvol_1h": 0.5186177124361988,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -4844,7 +5233,7 @@
       },
       {
         "market": "KRW-ARKM",
-        "price": 75.5,
+        "price": 75.2,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 39,
@@ -4856,36 +5245,18 @@
       },
       {
         "market": "KRW-ARX",
-        "price": 306.0,
+        "price": 311.0,
         "confirmed_grade": "C",
         "provisional_grade": "C",
-        "score": 68,
+        "score": 65,
         "warning": false,
         "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 306.0,
-          "live_timestamp": "2027-01-02T13:50:08.971000+00:00",
-          "pattern": {
-            "name": "4H 전고점 접근",
-            "type": "breakout",
-            "level": 300.0,
-            "floor": 300.0,
-            "max_price": 303.4,
-            "rvol_1h": 3.2728974967883864,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "상승",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
+          "status": "excluded"
         }
       },
       {
         "market": "KRW-ASTR",
-        "price": 4.46,
+        "price": 4.42,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 26,
@@ -4896,10 +5267,10 @@
       },
       {
         "market": "KRW-ATH",
-        "price": 3.66,
+        "price": 3.57,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 56,
+        "score": 49,
         "warning": true,
         "rr_strategy": {
           "status": "excluded"
@@ -4907,7 +5278,7 @@
       },
       {
         "market": "KRW-ATOM",
-        "price": 1223.0,
+        "price": 1225.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 29,
@@ -4918,8 +5289,19 @@
         }
       },
       {
+        "market": "KRW-AUCTION",
+        "price": 2542.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 22,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-AVAX",
-        "price": 7185.0,
+        "price": 7130.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 12,
@@ -4930,7 +5312,7 @@
       },
       {
         "market": "KRW-AVNT",
-        "price": 70.1,
+        "price": 70.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 45,
@@ -4940,69 +5322,40 @@
         }
       },
       {
-        "market": "KRW-AWE",
-        "price": 55.4,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 22,
-        "warning": false,
-        "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 55.4,
-          "live_timestamp": "2027-01-02T13:49:38.307000+00:00",
-          "pattern": {
-            "name": "MA25 눌림목",
-            "type": "pullback",
-            "level": 56.28,
-            "floor": 56.28,
-            "max_price": 56.68249999999999,
-            "rvol_1h": 0.002169606503012697,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "확인 전",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
-        }
-      },
-      {
         "market": "KRW-AXIS",
-        "price": 91.8,
+        "price": 91.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 45,
+        "score": 43,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
+          "reason": "대기 구간 첫 저항까지 공간 부족",
           "current": {
-            "entry": 91.8,
-            "stop": 88.73864725879952,
+            "entry": 91.3,
+            "stop": 88.72874369120572,
             "target1": 91.9014801036138,
             "target2": 93.9014801036138,
-            "rr": -0.025362148775814306,
+            "rr": 0.15203029427109582,
             "rr_quality": "나쁨",
-            "rr2": 0.5909447501626985,
-            "risk_pct": 3.527944108325529,
-            "reward_pct": -0.08947624334810778,
-            "max_entry_2r": 89.61351847524026,
-            "max_entry_3r": 89.35047568356947
+            "rr2": 0.8782364107109493,
+            "risk_pct": 3.010445204483825,
+            "reward_pct": 0.4576788703246848,
+            "max_entry_2r": 89.6069292884063,
+            "max_entry_3r": 89.34306284838131
           },
           "waiting": null,
-          "live_price": 91.8,
-          "live_timestamp": "2027-01-02T13:50:05.268000+00:00",
+          "live_price": 91.3,
+          "live_timestamp": "2027-01-02T14:19:52.447000+00:00",
           "support": 89.2,
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 90.29599999999999,
-            "floor": 90.6184,
-            "max_price": 93.07,
-            "rvol_1h": 0.42997668122372257,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 90.29599999999999,
+            "max_price": 93.47999999999999,
+            "rvol_1h": 0.9881414238308018,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -5011,20 +5364,30 @@
         }
       },
       {
+        "market": "KRW-AXL",
+        "price": 31.9,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 33,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-AXS",
-        "price": 678.0,
+        "price": 675.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 31,
         "warning": false,
         "rr_strategy": {
-          "status": "excluded",
-          "reason": "4H 상승/초기 회복 확인 전"
+          "status": "excluded"
         }
       },
       {
         "market": "KRW-B3",
-        "price": 0.464,
+        "price": 0.463,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 32,
@@ -5034,16 +5397,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 0.464,
-          "live_timestamp": "2027-01-02T13:50:16.452000+00:00",
+          "live_price": 0.463,
+          "live_timestamp": "2027-01-02T14:18:04.990000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 0.47619999999999996,
             "floor": 0.47619999999999996,
-            "max_price": 0.47662499999999997,
-            "rvol_1h": 0.10397272243210318,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 0.47559999999999997,
+            "rvol_1h": 0.06809369498557763,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5053,7 +5416,7 @@
       },
       {
         "market": "KRW-BABY",
-        "price": 6.26,
+        "price": 6.24,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 29,
@@ -5065,7 +5428,7 @@
       },
       {
         "market": "KRW-BARD",
-        "price": 123.0,
+        "price": 126.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 56,
@@ -5075,16 +5438,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 123.0,
-          "live_timestamp": "2027-01-02T13:46:41.080000+00:00",
+          "live_price": 126.0,
+          "live_timestamp": "2027-01-02T14:18:38.409000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 127.81198649579562,
             "floor": 127.81198649579562,
-            "max_price": 127.1,
-            "rvol_1h": 2.9974525049184506,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 125.04999999999998,
+            "rvol_1h": 2.1463493945907532,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5093,27 +5456,39 @@
         }
       },
       {
-        "market": "KRW-BCH",
-        "price": 241300.0,
+        "market": "KRW-BAT",
+        "price": 80.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 19,
+        "score": 37,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded",
+          "reason": "4H 상승/초기 회복 확인 전"
+        }
+      },
+      {
+        "market": "KRW-BCH",
+        "price": 239300.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 16,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 241300.0,
-          "live_timestamp": "2027-01-02T13:49:09.017000+00:00",
+          "live_price": 239300.0,
+          "live_timestamp": "2027-01-02T14:20:01.675000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 246750.0,
             "floor": 246750.0,
-            "max_price": 247229.99999999997,
-            "rvol_1h": 0.33210968704517146,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 246614.99999999997,
+            "rvol_1h": 0.14632996320619382,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5123,7 +5498,7 @@
       },
       {
         "market": "KRW-BERA",
-        "price": 85.2,
+        "price": 84.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 24,
@@ -5146,15 +5521,15 @@
           "current": null,
           "waiting": null,
           "live_price": 5.45,
-          "live_timestamp": "2027-01-02T13:49:36.613000+00:00",
+          "live_timestamp": "2027-01-02T14:19:19.777000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 5.5685,
             "floor": 5.5685,
-            "max_price": 5.5657499999999995,
-            "rvol_1h": 0.09448202785787692,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 5.606749999999999,
+            "rvol_1h": 0.13371991169228467,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5164,7 +5539,7 @@
       },
       {
         "market": "KRW-BIRB",
-        "price": 116.0,
+        "price": 115.0,
         "confirmed_grade": "C",
         "provisional_grade": "B",
         "score": 76,
@@ -5173,30 +5548,30 @@
           "status": "forming",
           "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
           "current": {
-            "entry": 116.0,
+            "entry": 115.0,
             "stop": 106.60379552183402,
-            "target1": 118.4415182087336,
-            "target2": 121.4415182087336,
-            "rr": 0.22945428363948528,
+            "target1": 115.4415182087336,
+            "target2": 118.4415182087336,
+            "rr": 0.024493089517511845,
             "rr_quality": "나쁨",
-            "rr2": 0.5410313452478183,
-            "risk_pct": 8.283792259842885,
-            "reward_pct": 1.9007516188005669,
-            "max_entry_2r": 110.32882461165772,
-            "max_entry_3r": 109.34431870338886
+            "rr2": 0.3722613299838532,
+            "risk_pct": 7.486260018624124,
+            "reward_pct": 0.18336163678753792,
+            "max_entry_2r": 109.33082261315671,
+            "max_entry_3r": 108.59581720451312
           },
           "waiting": null,
-          "live_price": 116.0,
-          "live_timestamp": "2027-01-02T13:45:53.158000+00:00",
+          "live_price": 115.0,
+          "live_timestamp": "2027-01-02T14:19:12.983000+00:00",
           "support": 108.0,
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 112.73000000000002,
             "floor": 114.77,
-            "max_price": 119.92499999999998,
-            "rvol_1h": 0.9039551406352189,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 117.87499999999999,
+            "rvol_1h": 0.3270788057339573,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -5216,37 +5591,8 @@
         }
       },
       {
-        "market": "KRW-BREV",
-        "price": 83.3,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 57,
-        "warning": false,
-        "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 83.3,
-          "live_timestamp": "2027-01-02T13:42:01.810000+00:00",
-          "pattern": {
-            "name": "BTC 상대강도",
-            "type": "relative",
-            "level": 87.1921534462357,
-            "floor": 87.1921534462357,
-            "max_price": 85.58749999999999,
-            "rvol_1h": 0.7008761682658999,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "확인 전",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
-        }
-      },
-      {
         "market": "KRW-BSB",
-        "price": 76.7,
+        "price": 76.6,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 33,
@@ -5257,36 +5603,7 @@
       },
       {
         "market": "KRW-BSV",
-        "price": 18650.0,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 33,
-        "warning": false,
-        "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 18650.0,
-          "live_timestamp": "2027-01-02T13:43:17.009000+00:00",
-          "pattern": {
-            "name": "MA25 눌림목",
-            "type": "pullback",
-            "level": 19082.0,
-            "floor": 19082.0,
-            "max_price": 19054.75,
-            "rvol_1h": 0.6446291373136556,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "확인 전",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
-        }
-      },
-      {
-        "market": "KRW-BTC",
-        "price": 63900000.0,
+        "price": 18510.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 30,
@@ -5296,16 +5613,74 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 63900000.0,
-          "live_timestamp": "2027-01-02T13:50:18.715000+00:00",
+          "live_price": 18510.0,
+          "live_timestamp": "2027-01-02T14:20:05.119000+00:00",
+          "pattern": {
+            "name": "MA25 눌림목",
+            "type": "pullback",
+            "level": 19082.0,
+            "floor": 19082.0,
+            "max_price": 19116.25,
+            "rvol_1h": 0.05402132350673641,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
+        }
+      },
+      {
+        "market": "KRW-BTC",
+        "price": 63474000.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 30,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 63474000.0,
+          "live_timestamp": "2027-01-02T14:20:07.589000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 64080200.0,
             "floor": 64080200.0,
-            "max_price": 65459574.99999999,
-            "rvol_1h": 0.5241301998392847,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 65364249.99999999,
+            "rvol_1h": 0.37951950123204703,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
+        }
+      },
+      {
+        "market": "KRW-BTT",
+        "price": 0.00053,
+        "confirmed_grade": "-",
+        "provisional_grade": "C",
+        "score": 66,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 0.00053,
+          "live_timestamp": "2027-01-02T14:20:02.743000+00:00",
+          "pattern": {
+            "name": "BTC 상대강도",
+            "type": "relative",
+            "level": 0.0005310274207256211,
+            "floor": 0.0005310274207256211,
+            "max_price": 0.000544275,
+            "rvol_1h": 0.0349960233697689,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5326,10 +5701,10 @@
       },
       {
         "market": "KRW-CARV",
-        "price": 26.4,
+        "price": 26.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 32,
+        "score": 29,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -5337,7 +5712,7 @@
       },
       {
         "market": "KRW-CASHCAT",
-        "price": 63.6,
+        "price": 63.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 40,
@@ -5359,7 +5734,7 @@
       },
       {
         "market": "KRW-CELO",
-        "price": 63.1,
+        "price": 62.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 27,
@@ -5370,66 +5745,26 @@
       },
       {
         "market": "KRW-CFG",
-        "price": 72.0,
+        "price": 72.5,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 44,
+        "score": 47,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 72.0,
-          "live_timestamp": "2027-01-02T13:48:40.872000+00:00",
+          "live_price": 72.5,
+          "live_timestamp": "2027-01-02T14:16:59.563000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 72.972,
             "floor": 72.972,
-            "max_price": 74.21,
-            "rvol_1h": 0.5816643660946275,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "확인 전",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
-        }
-      },
-      {
-        "market": "KRW-CFX",
-        "price": 37.5,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 27,
-        "warning": false,
-        "rr_strategy": {
-          "status": "excluded"
-        }
-      },
-      {
-        "market": "KRW-CHIP",
-        "price": 27.6,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 49,
-        "warning": false,
-        "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 27.6,
-          "live_timestamp": "2027-01-02T13:47:22.863000+00:00",
-          "pattern": {
-            "name": "BTC 상대강도",
-            "type": "relative",
-            "level": 28.369018767667427,
-            "floor": 28.369018767667427,
-            "max_price": 28.29,
-            "rvol_1h": 0.044487786642041956,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 74.10749999999999,
+            "rvol_1h": 0.8523692267183788,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5439,7 +5774,7 @@
       },
       {
         "market": "KRW-CHZ",
-        "price": 8.16,
+        "price": 8.13,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 31,
@@ -5450,7 +5785,7 @@
       },
       {
         "market": "KRW-CKB",
-        "price": 1.66,
+        "price": 1.64,
         "confirmed_grade": "C",
         "provisional_grade": "-",
         "score": 57,
@@ -5462,7 +5797,7 @@
       },
       {
         "market": "KRW-CLEAR",
-        "price": 14.8,
+        "price": 14.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 21,
@@ -5473,7 +5808,7 @@
       },
       {
         "market": "KRW-COW",
-        "price": 171.0,
+        "price": 170.0,
         "confirmed_grade": "C",
         "provisional_grade": "C",
         "score": 61,
@@ -5483,16 +5818,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 171.0,
-          "live_timestamp": "2027-01-02T13:48:47.535000+00:00",
+          "live_price": 170.0,
+          "live_timestamp": "2027-01-02T14:14:54.266000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 174.13255335902682,
             "floor": 174.13255335902682,
-            "max_price": 174.24999999999997,
-            "rvol_1h": 0.1811089073132162,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 175.27499999999998,
+            "rvol_1h": 0.2924512049794807,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5513,15 +5848,15 @@
           "current": null,
           "waiting": null,
           "live_price": 5.71,
-          "live_timestamp": "2027-01-02T13:47:56.161000+00:00",
+          "live_timestamp": "2027-01-02T14:16:17.288000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 5.8828,
             "floor": 5.8828,
-            "max_price": 5.9245,
-            "rvol_1h": 0.6017522987378591,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 5.8527499999999995,
+            "rvol_1h": 0.9080694186154391,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5531,10 +5866,10 @@
       },
       {
         "market": "KRW-CRO",
-        "price": 41.8,
+        "price": 41.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 23,
+        "score": 19,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -5565,7 +5900,7 @@
       },
       {
         "market": "KRW-CTC",
-        "price": 87.3,
+        "price": 86.5,
         "confirmed_grade": "-",
         "provisional_grade": "C",
         "score": 67,
@@ -5577,7 +5912,7 @@
       },
       {
         "market": "KRW-CVC",
-        "price": 13.6,
+        "price": 13.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 39,
@@ -5588,7 +5923,7 @@
       },
       {
         "market": "KRW-CYBER",
-        "price": 191.0,
+        "price": 190.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 25,
@@ -5599,39 +5934,40 @@
       },
       {
         "market": "KRW-DATA",
-        "price": 78.5,
+        "price": 79.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 34,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
+          "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
           "current": null,
           "waiting": null,
-          "live_price": 78.5,
-          "live_timestamp": "2027-01-02T13:50:18.492000+00:00",
+          "live_price": 79.1,
+          "live_timestamp": "2027-01-02T14:20:06.434000+00:00",
+          "support": 76.7,
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 78.58800000000001,
             "floor": 78.58800000000001,
-            "max_price": 80.66749999999999,
-            "rvol_1h": 0.48527416111570504,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 80.56499999999998,
+            "rvol_1h": 0.382201173862728,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
+            "reason": "4H 추세/1H 반등 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-DEEP",
-        "price": 12.4,
+        "price": 12.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 22,
+        "score": 18,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -5639,19 +5975,18 @@
       },
       {
         "market": "KRW-DKA",
-        "price": 2.76,
+        "price": 2.74,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 30,
         "warning": false,
         "rr_strategy": {
-          "status": "excluded",
-          "reason": "4H 상승/초기 회복 확인 전"
+          "status": "excluded"
         }
       },
       {
         "market": "KRW-DOGE",
-        "price": 59.7,
+        "price": 59.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 13,
@@ -5661,8 +5996,19 @@
         }
       },
       {
+        "market": "KRW-DOOD",
+        "price": 1.34,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 16,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-DOS",
-        "price": 71.0,
+        "price": 70.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 35,
@@ -5672,16 +6018,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 71.0,
-          "live_timestamp": "2027-01-02T13:48:54.619000+00:00",
+          "live_price": 70.7,
+          "live_timestamp": "2027-01-02T14:16:50.934000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 72.07,
             "floor": 72.07,
-            "max_price": 72.16,
-            "rvol_1h": 0.529412735034833,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 72.365,
+            "rvol_1h": 0.5025900832601973,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5691,7 +6037,7 @@
       },
       {
         "market": "KRW-DOT",
-        "price": 676.0,
+        "price": 674.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 19,
@@ -5702,26 +6048,26 @@
       },
       {
         "market": "KRW-DRV",
-        "price": 420.0,
+        "price": 416.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 31,
+        "score": 28,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 420.0,
-          "live_timestamp": "2027-01-02T13:48:58.868000+00:00",
+          "live_price": 416.0,
+          "live_timestamp": "2027-01-02T14:19:41.709000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 435.1807426009733,
             "floor": 435.1807426009733,
-            "max_price": 432.54999999999995,
-            "rvol_1h": 1.8964636185831822,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 430.49999999999994,
+            "rvol_1h": 0.3291341347553482,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5742,15 +6088,15 @@
           "current": null,
           "waiting": null,
           "live_price": 89.4,
-          "live_timestamp": "2027-01-02T13:46:07.852000+00:00",
+          "live_timestamp": "2027-01-02T14:14:40.890000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 90.67338919058955,
             "floor": 90.67338919058955,
-            "max_price": 92.24999999999999,
-            "rvol_1h": 0.10040502910907961,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 91.53249999999998,
+            "rvol_1h": 0.16068134351210264,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5760,7 +6106,7 @@
       },
       {
         "market": "KRW-EGLD",
-        "price": 3152.0,
+        "price": 3140.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 32,
@@ -5782,7 +6128,7 @@
       },
       {
         "market": "KRW-ELSA",
-        "price": 112.0,
+        "price": 114.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 42,
@@ -5793,7 +6139,7 @@
       },
       {
         "market": "KRW-ENA",
-        "price": 155.0,
+        "price": 153.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 39,
@@ -5803,16 +6149,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 155.0,
-          "live_timestamp": "2027-01-02T13:49:50.510000+00:00",
+          "live_price": 153.0,
+          "live_timestamp": "2027-01-02T14:20:06.885000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 156.64,
             "floor": 156.64,
-            "max_price": 157.85,
-            "rvol_1h": 0.735698084823135,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 156.825,
+            "rvol_1h": 0.2865871844915248,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -5822,10 +6168,10 @@
       },
       {
         "market": "KRW-ENS",
-        "price": 3644.0,
+        "price": 3617.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 15,
+        "score": 18,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -5833,7 +6179,7 @@
       },
       {
         "market": "KRW-ENSO",
-        "price": 408.0,
+        "price": 406.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 21,
@@ -5844,7 +6190,7 @@
       },
       {
         "market": "KRW-ERA",
-        "price": 58.3,
+        "price": 58.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 30,
@@ -5855,7 +6201,7 @@
       },
       {
         "market": "KRW-ESP",
-        "price": 98.9,
+        "price": 98.5,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 20,
@@ -5866,10 +6212,10 @@
       },
       {
         "market": "KRW-ETC",
-        "price": 6090.0,
+        "price": 6035.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 15,
+        "score": 8,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -5877,62 +6223,36 @@
       },
       {
         "market": "KRW-ETH",
-        "price": 2077000.0,
+        "price": 2051000.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 41,
+        "score": 37,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "4H 추세/1H 반등 대기",
-          "current": {
-            "entry": 2077000.0,
-            "stop": 2059489.4130099823,
-            "target1": 2126257.0922883195,
-            "target2": 2143257.0922883195,
-            "rr": 2.0812897575791265,
-            "rr_quality": "좋음",
-            "rr2": 2.865829919001806,
-            "risk_pct": 1.0411868042555192,
-            "reward_pct": 2.167011431423549,
-            "max_entry_2r": 2077585.9758606309,
-            "max_entry_3r": 2072033.1194143766
-          },
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
           "waiting": null,
-          "live_price": 2077000.0,
-          "live_timestamp": "2027-01-02T13:50:17.090000+00:00",
-          "support": 2064000.0,
+          "live_price": 2051000.0,
+          "live_timestamp": "2027-01-02T14:20:05.081000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 2054500.0,
-            "floor": 2066858.0,
-            "max_price": 2125850.0,
-            "rvol_1h": 0.6398679220482295,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 2064862.0,
+            "max_price": 2123800.0,
+            "rvol_1h": 0.38493150297933837,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "4H 추세/1H 반등 대기"
-          },
-          "forming": {
-            "entry": 2077000.0,
-            "stop": 2059489.4130099823,
-            "target1": 2126257.0922883195,
-            "target2": 2143257.0922883195,
-            "rr": 2.0812897575791265,
-            "rr_quality": "좋음",
-            "rr2": 2.865829919001806,
-            "risk_pct": 1.0411868042555192,
-            "reward_pct": 2.167011431423549,
-            "max_entry_2r": 2077585.9758606309,
-            "max_entry_3r": 2072033.1194143766
+            "reason": "지지 회복/추격 완화 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-EUL",
-        "price": 860.0,
+        "price": 854.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 31,
@@ -5943,7 +6263,7 @@
       },
       {
         "market": "KRW-F",
-        "price": 2.31,
+        "price": 2.29,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 18,
@@ -5965,37 +6285,36 @@
       },
       {
         "market": "KRW-FIL",
-        "price": 579.0,
+        "price": 574.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 40,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "대기 구간 첫 저항까지 공간 부족",
+          "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 579.0,
-          "live_timestamp": "2027-01-02T13:43:24.625000+00:00",
-          "support": 570.0,
+          "live_price": 574.0,
+          "live_timestamp": "2027-01-02T14:12:35.659000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 574.88,
             "floor": 574.88,
-            "max_price": 591.425,
-            "rvol_1h": 1.548514964116884,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 590.4,
+            "rvol_1h": 1.1182516677575343,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "4H 추세/1H 반등 대기"
+            "reason": "지지 회복/추격 완화 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-FLOCK",
-        "price": 33.3,
+        "price": 33.2,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 18,
@@ -6006,7 +6325,7 @@
       },
       {
         "market": "KRW-FLUID",
-        "price": 1680.0,
+        "price": 1661.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 47,
@@ -6016,16 +6335,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 1680.0,
-          "live_timestamp": "2027-01-02T13:50:17.195000+00:00",
+          "live_price": 1661.0,
+          "live_timestamp": "2027-01-02T14:20:01.781000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 1722.6275101212693,
             "floor": 1722.6275101212693,
-            "max_price": 1732.2499999999998,
-            "rvol_1h": 0.6307410345516087,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 1712.7749999999999,
+            "rvol_1h": 0.36915664910705465,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6035,7 +6354,7 @@
       },
       {
         "market": "KRW-FOLD",
-        "price": 29.2,
+        "price": 28.9,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 36,
@@ -6046,26 +6365,26 @@
       },
       {
         "market": "KRW-G",
-        "price": 3.3,
+        "price": 3.28,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 41,
+        "score": 38,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 3.3,
-          "live_timestamp": "2027-01-02T13:46:46.133000+00:00",
+          "live_price": 3.28,
+          "live_timestamp": "2027-01-02T14:18:28.882000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 3.351223168419667,
             "floor": 3.351223168419667,
-            "max_price": 3.3619999999999997,
-            "rvol_1h": 0.03942045316917016,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 3.3824999999999994,
+            "rvol_1h": 0.14111139649075424,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6075,7 +6394,7 @@
       },
       {
         "market": "KRW-GAS",
-        "price": 1091.0,
+        "price": 1082.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 4,
@@ -6097,15 +6416,15 @@
           "current": null,
           "waiting": null,
           "live_price": 101.0,
-          "live_timestamp": "2027-01-02T13:46:06.777000+00:00",
+          "live_timestamp": "2027-01-02T14:17:28.564000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 101.38,
             "floor": 101.38,
-            "max_price": 103.52499999999999,
-            "rvol_1h": 0.00039531408831410756,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 104.55,
+            "rvol_1h": 0.08037407009371446,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6115,7 +6434,7 @@
       },
       {
         "market": "KRW-GMT",
-        "price": 5.6,
+        "price": 5.56,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 22,
@@ -6126,8 +6445,30 @@
         }
       },
       {
+        "market": "KRW-GRT",
+        "price": 16.8,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 7,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-GTC",
+        "price": 117.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 25,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-HBAR",
-        "price": 56.1,
+        "price": 55.5,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 10,
@@ -6137,8 +6478,19 @@
         }
       },
       {
+        "market": "KRW-HIVE",
+        "price": 35.7,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 29,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-HOLO",
-        "price": 42.4,
+        "price": 42.2,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 35,
@@ -6149,7 +6501,7 @@
       },
       {
         "market": "KRW-HOME",
-        "price": 12.4,
+        "price": 12.3,
         "confirmed_grade": "C",
         "provisional_grade": "C",
         "score": 60,
@@ -6161,7 +6513,7 @@
       },
       {
         "market": "KRW-HUNT",
-        "price": 83.8,
+        "price": 83.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 43,
@@ -6171,16 +6523,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 83.8,
-          "live_timestamp": "2027-01-02T13:49:31.774000+00:00",
+          "live_price": 83.7,
+          "live_timestamp": "2027-01-02T14:19:32.041000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 85.168,
             "floor": 85.168,
-            "max_price": 85.68999999999998,
-            "rvol_1h": 0.45415116994262883,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 85.895,
+            "rvol_1h": 0.4144198636832961,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6190,7 +6542,7 @@
       },
       {
         "market": "KRW-HYPER",
-        "price": 41.1,
+        "price": 41.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 40,
@@ -6201,7 +6553,7 @@
       },
       {
         "market": "KRW-ICP",
-        "price": 1799.0,
+        "price": 1785.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 19,
@@ -6212,7 +6564,7 @@
       },
       {
         "market": "KRW-ID",
-        "price": 21.8,
+        "price": 21.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 24,
@@ -6223,7 +6575,7 @@
       },
       {
         "market": "KRW-IMX",
-        "price": 87.5,
+        "price": 87.2,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 36,
@@ -6234,7 +6586,7 @@
       },
       {
         "market": "KRW-IN",
-        "price": 19.8,
+        "price": 19.6,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 26,
@@ -6244,8 +6596,19 @@
         }
       },
       {
+        "market": "KRW-INJ",
+        "price": 6130.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 13,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-IO",
-        "price": 82.9,
+        "price": 82.4,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 16,
@@ -6256,7 +6619,7 @@
       },
       {
         "market": "KRW-IOST",
-        "price": 0.657,
+        "price": 0.653,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 16,
@@ -6267,21 +6630,10 @@
       },
       {
         "market": "KRW-IOTA",
-        "price": 29.5,
+        "price": 29.4,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 19,
-        "warning": false,
-        "rr_strategy": {
-          "status": "excluded"
-        }
-      },
-      {
-        "market": "KRW-IQ",
-        "price": 0.683,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 22,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6300,7 +6652,7 @@
       },
       {
         "market": "KRW-JTO",
-        "price": 215.0,
+        "price": 213.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 38,
@@ -6310,16 +6662,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 215.0,
-          "live_timestamp": "2027-01-02T13:41:10.878000+00:00",
+          "live_price": 213.0,
+          "live_timestamp": "2027-01-02T14:19:49.970000+00:00",
           "pattern": {
-            "name": "MA20 눌림목",
+            "name": "MA25 눌림목",
             "type": "pullback",
-            "level": 215.4,
-            "floor": 215.4,
-            "max_price": 219.35,
-            "rvol_1h": 0.16132227683476608,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "level": 214.48,
+            "floor": 214.48,
+            "max_price": 220.37499999999997,
+            "rvol_1h": 0.15912116172733193,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6339,8 +6691,19 @@
         }
       },
       {
+        "market": "KRW-KAIA",
+        "price": 32.4,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 15,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-KAITO",
-        "price": 137.0,
+        "price": 135.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 24,
@@ -6350,11 +6713,22 @@
         }
       },
       {
+        "market": "KRW-KAT",
+        "price": 2.97,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 34,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-KAVA",
-        "price": 52.9,
+        "price": 49.0,
         "confirmed_grade": "-",
         "provisional_grade": "B",
-        "score": 74,
+        "score": 76,
         "warning": true,
         "rr_strategy": {
           "status": "excluded"
@@ -6362,7 +6736,7 @@
       },
       {
         "market": "KRW-KITE",
-        "price": 82.7,
+        "price": 82.8,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 26,
@@ -6373,22 +6747,11 @@
         }
       },
       {
-        "market": "KRW-KNC",
-        "price": 110.0,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 34,
-        "warning": false,
-        "rr_strategy": {
-          "status": "excluded"
-        }
-      },
-      {
         "market": "KRW-LA",
-        "price": 39.1,
+        "price": 38.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 28,
+        "score": 26,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6396,7 +6759,7 @@
       },
       {
         "market": "KRW-LAYER",
-        "price": 44.0,
+        "price": 43.9,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 34,
@@ -6407,10 +6770,10 @@
       },
       {
         "market": "KRW-LINK",
-        "price": 9600.0,
+        "price": 9525.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 22,
+        "score": 15,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6418,39 +6781,63 @@
       },
       {
         "market": "KRW-LIT",
-        "price": 3191.0,
+        "price": 3173.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 23,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
+          "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
+          "current": {
+            "entry": 3173.0,
+            "stop": 3054.9481717352473,
+            "target1": 3190.220350939323,
+            "target2": 3272.220350939323,
+            "rr": 0.08736041073228781,
+            "rr_quality": "나쁨",
+            "rr2": 0.7465022550100574,
+            "risk_pct": 3.912878011069898,
+            "reward_pct": 0.3418306301923968,
+            "max_entry_2r": 3093.8450157711695,
+            "max_entry_3r": 3082.5948570055652
+          },
           "waiting": null,
-          "live_price": 3191.0,
-          "live_timestamp": "2027-01-02T13:48:39.389000+00:00",
+          "live_price": 3173.0,
+          "live_timestamp": "2027-01-02T14:19:54.681000+00:00",
+          "support": 3068.0,
           "pattern": {
-            "name": "MA20 눌림목",
+            "name": "MA25 눌림목",
             "type": "pullback",
-            "level": 3250.3,
-            "floor": 3250.3,
-            "max_price": 3245.1499999999996,
-            "rvol_1h": 0.2996459203989443,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "level": 3122.0,
+            "floor": 3148.69,
+            "max_price": 3278.975,
+            "rvol_1h": 1.8197786549320607,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
+            "reason": "4H 추세/1H 반등 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-LPT",
-        "price": 843.0,
+        "price": 837.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 15,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-LSK",
+        "price": 143.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 7,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6461,7 +6848,7 @@
         "price": 54.6,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 12,
+        "score": 13,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6469,10 +6856,10 @@
       },
       {
         "market": "KRW-MASK",
-        "price": 278.0,
+        "price": 277.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 26,
+        "score": 21,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6480,7 +6867,7 @@
       },
       {
         "market": "KRW-ME",
-        "price": 35.4,
+        "price": 35.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 28,
@@ -6491,7 +6878,7 @@
       },
       {
         "market": "KRW-MED",
-        "price": 1.57,
+        "price": 1.58,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 15,
@@ -6501,8 +6888,19 @@
         }
       },
       {
+        "market": "KRW-MEGA",
+        "price": 46.9,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 20,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-META2",
-        "price": 3112.0,
+        "price": 3123.0,
         "confirmed_grade": "C",
         "provisional_grade": "-",
         "score": 54,
@@ -6513,56 +6911,39 @@
       },
       {
         "market": "KRW-MEW",
-        "price": 0.342,
+        "price": 0.34,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 28,
+        "score": 25,
         "warning": false,
         "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 0.342,
-          "live_timestamp": "2027-01-02T13:45:55.742000+00:00",
-          "pattern": {
-            "name": "MA25 눌림목",
-            "type": "pullback",
-            "level": 0.3533199999999999,
-            "floor": 0.3533199999999999,
-            "max_price": 0.35055,
-            "rvol_1h": 0.5473139763920922,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "확인 전",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
+          "status": "excluded",
+          "reason": "4H 상승/초기 회복 확인 전"
         }
       },
       {
         "market": "KRW-MINA",
-        "price": 50.6,
+        "price": 50.3,
         "confirmed_grade": "C",
         "provisional_grade": "-",
         "score": 51,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "대기 가격 조건 없음: 최소 손절폭 또는 지지/MA 충돌",
+          "reason": "대기 구간 첫 저항까지 공간 부족",
           "current": null,
           "waiting": null,
-          "live_price": 50.6,
-          "live_timestamp": "2027-01-02T13:49:45.926000+00:00",
-          "support": 50.4,
+          "live_price": 50.3,
+          "live_timestamp": "2027-01-02T14:16:16.310000+00:00",
+          "support": 46.9,
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 50.076,
-            "floor": 50.076,
-            "max_price": 51.66,
-            "rvol_1h": 0.5531443736555648,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 50.1994,
+            "max_price": 51.762499999999996,
+            "rvol_1h": 0.368101027498532,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -6583,7 +6964,7 @@
       },
       {
         "market": "KRW-MMT",
-        "price": 177.0,
+        "price": 176.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 47,
@@ -6593,21 +6974,54 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 177.0,
-          "live_timestamp": "2027-01-02T13:49:28.857000+00:00",
+          "live_price": 176.0,
+          "live_timestamp": "2027-01-02T14:13:28.891000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 178.2,
             "floor": 178.2,
-            "max_price": 182.45,
-            "rvol_1h": 0.437760454813582,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 181.42499999999998,
+            "rvol_1h": 0.030989161478773175,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
           },
           "signal_grade": "B"
+        }
+      },
+      {
+        "market": "KRW-MNT",
+        "price": 230.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 21,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-MOC",
+        "price": 19.8,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 28,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-MOCA",
+        "price": 5.68,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 25,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
         }
       },
       {
@@ -6623,15 +7037,15 @@
           "current": null,
           "waiting": null,
           "live_price": 11.8,
-          "live_timestamp": "2027-01-02T13:50:10.753000+00:00",
+          "live_timestamp": "2027-01-02T14:17:48.493000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 12.10978067841907,
             "floor": 12.10978067841907,
-            "max_price": 12.1975,
-            "rvol_1h": 0.284093362235943,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 11.992499999999998,
+            "rvol_1h": 1.1412134374922376,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6640,8 +7054,19 @@
         }
       },
       {
+        "market": "KRW-MORPHO",
+        "price": 1841.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 8,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-MOVE",
-        "price": 4.65,
+        "price": 4.64,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 32,
@@ -6652,10 +7077,10 @@
       },
       {
         "market": "KRW-MTL",
-        "price": 222.0,
+        "price": 219.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 13,
+        "score": 6,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6663,7 +7088,7 @@
       },
       {
         "market": "KRW-NEAR",
-        "price": 3336.0,
+        "price": 3306.0,
         "confirmed_grade": "C",
         "provisional_grade": "-",
         "score": 53,
@@ -6674,7 +7099,7 @@
       },
       {
         "market": "KRW-NEO",
-        "price": 1691.0,
+        "price": 1680.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 4,
@@ -6685,7 +7110,7 @@
       },
       {
         "market": "KRW-NIL",
-        "price": 43.3,
+        "price": 43.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 29,
@@ -6695,8 +7120,30 @@
         }
       },
       {
+        "market": "KRW-NMR",
+        "price": 9065.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 26,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-NXPC",
+        "price": 129.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 13,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-O",
-        "price": 194.0,
+        "price": 193.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 20,
@@ -6707,7 +7154,7 @@
       },
       {
         "market": "KRW-ONDO",
-        "price": 174.0,
+        "price": 173.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 21,
@@ -6718,7 +7165,7 @@
       },
       {
         "market": "KRW-ONG",
-        "price": 65.4,
+        "price": 65.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 27,
@@ -6728,16 +7175,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 65.4,
-          "live_timestamp": "2027-01-02T13:48:36.276000+00:00",
+          "live_price": 65.1,
+          "live_timestamp": "2027-01-02T14:18:54.555000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 67.22399999999999,
             "floor": 67.22399999999999,
-            "max_price": 66.72749999999999,
-            "rvol_1h": 0.6945408717023421,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 67.035,
+            "rvol_1h": 0.01978726092839941,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6747,7 +7194,7 @@
       },
       {
         "market": "KRW-ONT",
-        "price": 37.7,
+        "price": 37.5,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 12,
@@ -6758,7 +7205,7 @@
       },
       {
         "market": "KRW-OPEN",
-        "price": 89.1,
+        "price": 88.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 11,
@@ -6768,8 +7215,37 @@
         }
       },
       {
+        "market": "KRW-OPG",
+        "price": 188.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 33,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 188.0,
+          "live_timestamp": "2027-01-02T14:16:24.153000+00:00",
+          "pattern": {
+            "name": "MA60 눌림목",
+            "type": "pullback",
+            "level": 191.63333333333333,
+            "floor": 191.63333333333333,
+            "max_price": 191.67499999999998,
+            "rvol_1h": 1.5168708778173607,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
+        }
+      },
+      {
         "market": "KRW-ORCA",
-        "price": 1263.0,
+        "price": 1256.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 25,
@@ -6780,7 +7256,7 @@
       },
       {
         "market": "KRW-ORDER",
-        "price": 20.0,
+        "price": 20.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 12,
@@ -6790,8 +7266,37 @@
         }
       },
       {
+        "market": "KRW-PENDLE",
+        "price": 1242.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 31,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 1242.0,
+          "live_timestamp": "2027-01-02T14:12:45.710000+00:00",
+          "pattern": {
+            "name": "MA20 눌림목",
+            "type": "pullback",
+            "level": 1262.05,
+            "floor": 1262.05,
+            "max_price": 1287.3999999999999,
+            "rvol_1h": 0.42520402383112976,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
+        }
+      },
+      {
         "market": "KRW-PENGU",
-        "price": 4.59,
+        "price": 4.58,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 52,
@@ -6801,16 +7306,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 4.59,
-          "live_timestamp": "2027-01-02T13:48:49.799000+00:00",
+          "live_price": 4.58,
+          "live_timestamp": "2027-01-02T14:19:13.468000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 4.70195080440817,
             "floor": 4.70195080440817,
-            "max_price": 4.6739999999999995,
-            "rvol_1h": 0.37339037310429524,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 4.714999999999999,
+            "rvol_1h": 0.03391747880114125,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -6820,10 +7325,10 @@
       },
       {
         "market": "KRW-PEPE",
-        "price": 0.00467,
+        "price": 0.00465,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 14,
+        "score": 11,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6831,7 +7336,7 @@
       },
       {
         "market": "KRW-PIEVERSE",
-        "price": 6040.0,
+        "price": 6005.0,
         "confirmed_grade": "B",
         "provisional_grade": "C",
         "score": 66,
@@ -6840,50 +7345,81 @@
           "status": "forming",
           "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
           "current": {
-            "entry": 6040.0,
-            "stop": 5725.864893362627,
-            "target1": 6108.030622831537,
-            "target2": 6198.030622831537,
-            "rr": 0.1714710928525731,
+            "entry": 6005.0,
+            "stop": 5726.33882726571,
+            "target1": 6008.030622831537,
+            "target2": 6108.030622831537,
+            "rr": -0.03093194390741419,
             "rr_quality": "나쁨",
-            "rr2": 0.4473524454355215,
-            "risk_pct": 5.390321080751396,
-            "reward_pct": 0.9242842465426948,
-            "max_entry_2r": 5841.55866064547,
-            "max_entry_3r": 5809.775147164756
+            "rr2": 0.31308519515978633,
+            "risk_pct": 4.831014259699443,
+            "reward_pct": -0.14943266209693773,
+            "max_entry_2r": 5808.60725201706,
+            "max_entry_3r": 5785.179837439057
           },
           "waiting": null,
-          "live_price": 6040.0,
-          "live_timestamp": "2027-01-02T13:50:15.603000+00:00",
+          "live_price": 6005.0,
+          "live_timestamp": "2027-01-02T14:18:41.235000+00:00",
           "support": 5755.0,
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 5826.648799139718,
-            "floor": 5938.1,
-            "max_price": 6216.624999999999,
-            "rvol_1h": 2.9291216068399373,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 5992.99,
+            "max_price": 6175.624999999999,
+            "rvol_1h": 1.3693696764380126,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "상승",
-            "confirmed": true
+            "confirmed": false,
+            "reason": "상대강도 우위 · 반등 대기"
           },
           "signal_grade": "B"
         }
       },
       {
-        "market": "KRW-POKT",
-        "price": 5.5,
+        "market": "KRW-PLUME",
+        "price": 10.7,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 31,
+        "score": 19,
         "warning": false,
         "rr_strategy": {
-          "status": "excluded"
+          "status": "excluded",
+          "reason": "4H 상승/초기 회복 확인 전"
+        }
+      },
+      {
+        "market": "KRW-POD",
+        "price": 469.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 53,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 469.0,
+          "live_timestamp": "2027-01-02T14:10:43.067000+00:00",
+          "pattern": {
+            "name": "BTC 상대강도",
+            "type": "relative",
+            "level": 489.77243388379134,
+            "floor": 489.77243388379134,
+            "max_price": 486.87499999999994,
+            "rvol_1h": 0.11855102091721356,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
         }
       },
       {
         "market": "KRW-POL",
-        "price": 70.1,
+        "price": 69.8,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 21,
@@ -6894,7 +7430,7 @@
       },
       {
         "market": "KRW-POLYX",
-        "price": 27.8,
+        "price": 27.5,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 23,
@@ -6904,11 +7440,34 @@
         }
       },
       {
+        "market": "KRW-PONS",
+        "price": 143.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 13,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-POWR",
+        "price": 52.2,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 33,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded",
+          "reason": "4H 상승/초기 회복 확인 전"
+        }
+      },
+      {
         "market": "KRW-PRL",
-        "price": 93.2,
+        "price": 94.3,
         "confirmed_grade": "C",
         "provisional_grade": "C",
-        "score": 64,
+        "score": 61,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6916,7 +7475,7 @@
       },
       {
         "market": "KRW-PROM",
-        "price": 5190.0,
+        "price": 5150.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 24,
@@ -6926,11 +7485,22 @@
         }
       },
       {
-        "market": "KRW-PROVE",
-        "price": 128.0,
+        "market": "KRW-PROS",
+        "price": 737.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 41,
+        "score": 37,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-PROVE",
+        "price": 126.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 38,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -6938,7 +7508,7 @@
       },
       {
         "market": "KRW-PUFFER",
-        "price": 18.6,
+        "price": 18.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 36,
@@ -6949,55 +7519,31 @@
       },
       {
         "market": "KRW-PUMP",
-        "price": 4.82,
+        "price": 4.79,
         "confirmed_grade": "C",
         "provisional_grade": "-",
-        "score": 59,
+        "score": 54,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
-          "current": {
-            "entry": 4.82,
-            "stop": 4.70727618045375,
-            "target1": 4.8289104721815,
-            "target2": 5.1989104721815,
-            "rr": -0.00604032126216603,
-            "rr_quality": "나쁨",
-            "rr2": 3.0174909207017113,
-            "risk_pct": 2.5337959421370475,
-            "reward_pct": -0.015304941503280212,
-            "max_entry_2r": 4.738334790999176,
-            "max_entry_3r": 4.728218852146632
-          },
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
           "waiting": null,
-          "live_price": 4.82,
-          "live_timestamp": "2027-01-02T13:49:30.157000+00:00",
-          "support": 4.76,
+          "live_price": 4.79,
+          "live_timestamp": "2027-01-02T14:19:58.967000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 4.815732602787084,
             "floor": 4.815732602787084,
             "max_price": 4.889249999999999,
-            "rvol_1h": 1.4338605415873948,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "rvol_1h": 0.4057774316754312,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "상대강도 우위 · 반등 대기"
+            "reason": "지지 회복/추격 완화 대기"
           },
           "signal_grade": "B"
-        }
-      },
-      {
-        "market": "KRW-PUNDIX",
-        "price": 81.6,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 36,
-        "warning": false,
-        "rr_strategy": {
-          "status": "excluded"
         }
       },
       {
@@ -7012,11 +7558,11 @@
         }
       },
       {
-        "market": "KRW-QUID",
-        "price": 44.9,
+        "market": "KRW-QTUM",
+        "price": 711.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 27,
+        "score": 13,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -7024,7 +7570,7 @@
       },
       {
         "market": "KRW-RAY",
-        "price": 1627.0,
+        "price": 1620.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 17,
@@ -7034,16 +7580,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 1627.0,
-          "live_timestamp": "2027-01-02T13:41:00.620000+00:00",
+          "live_price": 1620.0,
+          "live_timestamp": "2027-01-02T14:18:22.474000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 1647.72,
             "floor": 1647.72,
             "max_price": 1665.6249999999998,
-            "rvol_1h": 0.7456115196096018,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "rvol_1h": 1.557763862375585,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7053,7 +7599,7 @@
       },
       {
         "market": "KRW-RE",
-        "price": 176.0,
+        "price": 174.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 27,
@@ -7064,7 +7610,7 @@
       },
       {
         "market": "KRW-RENDER",
-        "price": 1302.0,
+        "price": 1289.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 19,
@@ -7085,8 +7631,19 @@
         }
       },
       {
+        "market": "KRW-SAFE",
+        "price": 70.8,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 34,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-SAHARA",
-        "price": 4.89,
+        "price": 4.86,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 36,
@@ -7097,10 +7654,10 @@
       },
       {
         "market": "KRW-SAND",
-        "price": 34.9,
+        "price": 34.6,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 18,
+        "score": 20,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -7108,7 +7665,7 @@
       },
       {
         "market": "KRW-SC",
-        "price": 0.645,
+        "price": 0.642,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 33,
@@ -7118,8 +7675,19 @@
         }
       },
       {
+        "market": "KRW-SEI",
+        "price": 38.4,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 15,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-SHIB",
-        "price": 0.00396,
+        "price": 0.00394,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 13,
@@ -7130,7 +7698,7 @@
       },
       {
         "market": "KRW-SIGN",
-        "price": 10.4,
+        "price": 10.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 23,
@@ -7141,7 +7709,7 @@
       },
       {
         "market": "KRW-SKY",
-        "price": 58.9,
+        "price": 58.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 38,
@@ -7152,7 +7720,7 @@
       },
       {
         "market": "KRW-SLX",
-        "price": 27.7,
+        "price": 27.4,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 16,
@@ -7174,15 +7742,15 @@
           "current": null,
           "waiting": null,
           "live_price": 6.7,
-          "live_timestamp": "2027-01-02T13:43:48.130000+00:00",
+          "live_timestamp": "2027-01-02T14:13:36.547000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 6.7736,
             "floor": 6.7736,
-            "max_price": 6.908499999999999,
-            "rvol_1h": 0.025367821931322025,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 6.8675,
+            "rvol_1h": 0.04376290759811307,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7192,26 +7760,26 @@
       },
       {
         "market": "KRW-SOL",
-        "price": 78250.0,
+        "price": 77500.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 23,
+        "score": 21,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 78250.0,
-          "live_timestamp": "2027-01-02T13:50:18.183000+00:00",
+          "live_price": 77500.0,
+          "live_timestamp": "2027-01-02T14:20:04.229000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 79415.0,
             "floor": 79415.0,
             "max_price": 80155.0,
-            "rvol_1h": 0.451431048200831,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "rvol_1h": 0.26207922305010095,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7220,8 +7788,59 @@
         }
       },
       {
+        "market": "KRW-SOMI",
+        "price": 233.0,
+        "confirmed_grade": "C",
+        "provisional_grade": "C",
+        "score": 68,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 233.0,
+          "live_timestamp": "2027-01-02T14:19:20.154000+00:00",
+          "pattern": {
+            "name": "BTC 상대강도",
+            "type": "relative",
+            "level": 237.85419716356358,
+            "floor": 237.85419716356358,
+            "max_price": 235.74999999999997,
+            "rvol_1h": 0.023920352980482985,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
+        }
+      },
+      {
+        "market": "KRW-SONIC",
+        "price": 20.5,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 11,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-SOON",
+        "price": 215.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 10,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-SPK",
-        "price": 20.3,
+        "price": 20.2,
         "confirmed_grade": "-",
         "provisional_grade": "C",
         "score": 67,
@@ -7230,30 +7849,30 @@
           "status": "forming",
           "reason": "대기 구간 첫 저항까지 공간 부족",
           "current": {
-            "entry": 20.3,
+            "entry": 20.2,
             "stop": 19.640606730157682,
-            "target1": 20.33624269206307,
-            "target2": 20.536242692063073,
-            "rr": -0.006282464899591863,
+            "target1": 20.236242692063072,
+            "target2": 20.43624269206307,
+            "rr": -0.006998170086138787,
             "rr_quality": "나쁨",
-            "rr2": 0.2794179846224703,
-            "risk_pct": 3.4415528646820315,
-            "reward_pct": -0.021621435072449735,
-            "max_entry_2r": 19.8327801285398,
-            "max_entry_3r": 19.774926288522234
+            "rr2": 0.3264275776599621,
+            "risk_pct": 2.9635407501507385,
+            "reward_pct": -0.020739362226762648,
+            "max_entry_2r": 19.79951339525643,
+            "max_entry_3r": 19.749976238559707
           },
           "waiting": null,
-          "live_price": 20.3,
-          "live_timestamp": "2027-01-02T13:40:58.062000+00:00",
+          "live_price": 20.2,
+          "live_timestamp": "2027-01-02T14:14:29.252000+00:00",
           "support": 19.8,
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 20.165535768293243,
             "floor": 20.165535768293243,
-            "max_price": 20.705,
-            "rvol_1h": 0.19626189847753744,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 20.6025,
+            "rvol_1h": 0.025547055539099736,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "상대강도 우위 · 반등 대기"
@@ -7262,8 +7881,19 @@
         }
       },
       {
+        "market": "KRW-SPX",
+        "price": 346.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 40,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-STEEM",
-        "price": 52.3,
+        "price": 52.1,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 39,
@@ -7273,16 +7903,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 52.3,
-          "live_timestamp": "2027-01-02T13:41:52.326000+00:00",
+          "live_price": 52.1,
+          "live_timestamp": "2027-01-02T14:13:01.019000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 52.711999999999996,
             "floor": 52.711999999999996,
             "max_price": 53.607499999999995,
-            "rvol_1h": 0.09674702770665625,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "rvol_1h": 0.20252152070373347,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7292,7 +7922,7 @@
       },
       {
         "market": "KRW-STRAX",
-        "price": 7.26,
+        "price": 7.27,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 31,
@@ -7302,8 +7932,19 @@
         }
       },
       {
+        "market": "KRW-STX",
+        "price": 223.0,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 22,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-SUI",
-        "price": 707.0,
+        "price": 702.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 24,
@@ -7313,8 +7954,19 @@
         }
       },
       {
+        "market": "KRW-SYRUP",
+        "price": 84.7,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 16,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-TAIKO",
-        "price": 57.1,
+        "price": 57.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 37,
@@ -7325,7 +7977,7 @@
       },
       {
         "market": "KRW-TAO",
-        "price": 193500.0,
+        "price": 190200.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 16,
@@ -7336,7 +7988,7 @@
       },
       {
         "market": "KRW-TFUEL",
-        "price": 7.36,
+        "price": 7.33,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 26,
@@ -7347,7 +7999,7 @@
       },
       {
         "market": "KRW-THETA",
-        "price": 121.0,
+        "price": 120.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 10,
@@ -7358,7 +8010,7 @@
       },
       {
         "market": "KRW-TOSHI",
-        "price": 0.0884,
+        "price": 0.0871,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 45,
@@ -7368,16 +8020,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 0.0884,
-          "live_timestamp": "2027-01-02T13:45:34.140000+00:00",
+          "live_price": 0.0871,
+          "live_timestamp": "2027-01-02T14:15:40.889000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 0.08867,
             "floor": 0.08867,
-            "max_price": 0.090405,
-            "rvol_1h": 0.030461856466072367,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 0.08968749999999999,
+            "rvol_1h": 2.0557548727955477,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7398,16 +8050,16 @@
           "current": null,
           "waiting": null,
           "live_price": 294.0,
-          "live_timestamp": "2027-01-02T13:49:18.472000+00:00",
+          "live_timestamp": "2027-01-02T14:16:41.164000+00:00",
           "support": 292.0,
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 291.75,
             "floor": 293.412,
-            "max_price": 304.42499999999995,
-            "rvol_1h": 0.5015311042526617,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 302.375,
+            "rvol_1h": 0.35745313622322966,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -7417,7 +8069,7 @@
       },
       {
         "market": "KRW-TREE",
-        "price": 27.1,
+        "price": 27.2,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 14,
@@ -7428,7 +8080,7 @@
       },
       {
         "market": "KRW-TRUMP",
-        "price": 945.0,
+        "price": 933.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 14,
@@ -7439,10 +8091,10 @@
       },
       {
         "market": "KRW-TRUST",
-        "price": 94.6,
+        "price": 96.8,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 53,
+        "score": 55,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
@@ -7450,7 +8102,7 @@
       },
       {
         "market": "KRW-TRX",
-        "price": 386.0,
+        "price": 385.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 42,
@@ -7460,16 +8112,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 386.0,
-          "live_timestamp": "2027-01-02T13:48:59.457000+00:00",
+          "live_price": 385.0,
+          "live_timestamp": "2027-01-02T14:18:34.643000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 386.21408344822595,
             "floor": 386.21408344822595,
-            "max_price": 396.67499999999995,
-            "rvol_1h": 0.8343246481724113,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 394.62499999999994,
+            "rvol_1h": 0.6317337839507922,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7479,49 +8131,36 @@
       },
       {
         "market": "KRW-UNI",
-        "price": 6035.0,
+        "price": 5945.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 40,
+        "score": 37,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "대기 가격 조건 없음: 최소 손절폭 또는 지지/MA 충돌",
-          "current": {
-            "entry": 6035.0,
-            "stop": 6005.840049635523,
-            "target1": 6059.011503483359,
-            "target2": 6114.011503483359,
-            "rr": 0.28925405931078724,
-            "rr_quality": "나쁨",
-            "rr2": 1.6228450772471736,
-            "risk_pct": 0.6820153734284197,
-            "reward_pct": 0.19727571527652366,
-            "max_entry_2r": 6011.528777948042,
-            "max_entry_3r": 6007.106676514431
-          },
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
           "waiting": null,
-          "live_price": 6035.0,
-          "live_timestamp": "2027-01-02T13:49:17.906000+00:00",
-          "support": 6025.0,
+          "live_price": 5945.0,
+          "live_timestamp": "2027-01-02T14:19:54.081000+00:00",
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 5905.0,
-            "floor": 6002.97,
-            "max_price": 6185.874999999999,
-            "rvol_1h": 0.9340018036218524,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 5997.98,
+            "max_price": 6165.374999999999,
+            "rvol_1h": 0.3926148953946789,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "4H 추세/1H 반등 대기"
+            "reason": "지지 회복/추격 완화 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-UP2",
-        "price": 51.5,
+        "price": 50.8,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 43,
@@ -7531,16 +8170,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 51.5,
-          "live_timestamp": "2027-01-02T13:49:51.003000+00:00",
+          "live_price": 50.8,
+          "live_timestamp": "2027-01-02T14:19:56.140000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 51.803999999999995,
             "floor": 51.803999999999995,
-            "max_price": 52.684999999999995,
-            "rvol_1h": 0.5316401024758558,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 52.582499999999996,
+            "rvol_1h": 0.641218937865181,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7549,61 +8188,37 @@
         }
       },
       {
-        "market": "KRW-USD1",
-        "price": 1352.0,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 31,
-        "warning": false,
-        "rr_strategy": {
-          "status": "excluded"
-        }
-      },
-      {
         "market": "KRW-USDC",
-        "price": 1359.0,
+        "price": 1362.0,
         "confirmed_grade": "C",
-        "provisional_grade": "-",
-        "score": 51,
+        "provisional_grade": "C",
+        "score": 62,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "대기 가격 조건 없음: 최소 손절폭 또는 지지/MA 충돌",
-          "current": {
-            "entry": 1359.0,
-            "stop": 1357.1710889448464,
-            "target1": 1359.487974863386,
-            "target2": 1363.487974863386,
-            "rr": -0.4907530148809137,
-            "rr_quality": "나쁨",
-            "rr2": 0.3884391473988721,
-            "risk_pct": 0.3341089716898774,
-            "reward_pct": -0.16396498515557356,
-            "max_entry_2r": 1355.2302113337348,
-            "max_entry_3r": 1355.0375232689848
-          },
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
           "waiting": null,
-          "live_price": 1359.0,
-          "live_timestamp": "2027-01-02T13:49:24.729000+00:00",
-          "support": 1358.0,
+          "live_price": 1362.0,
+          "live_timestamp": "2027-01-02T14:14:56.163000+00:00",
           "pattern": {
-            "name": "MA60 눌림목",
-            "type": "pullback",
-            "level": 1358.85,
-            "floor": 1358.85,
-            "max_price": 1395.0249999999999,
-            "rvol_1h": 0.7317886598319613,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "name": "4H 전고점 접근",
+            "type": "breakout",
+            "level": 1364.0,
+            "floor": 1364.0,
+            "max_price": 1391.9499999999998,
+            "rvol_1h": 1.131888469951135,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "상승",
             "confirmed": false,
-            "reason": "4H 추세/1H 반등 대기"
+            "reason": "지지 회복/추격 완화 대기"
           },
           "signal_grade": "B"
         }
       },
       {
         "market": "KRW-USDS",
-        "price": 1361.0,
+        "price": 1360.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 31,
@@ -7624,29 +8239,29 @@
           "reason": "대기 가격 조건 없음: 최소 손절폭 또는 지지/MA 충돌",
           "current": {
             "entry": 1359.0,
-            "stop": 1354.4992693505171,
+            "stop": 1354.5171786826231,
             "target1": 1359.6032759160485,
             "target2": 1363.6032759160485,
-            "rr": -0.2932158945481652,
+            "rr": -0.2939448833293499,
             "rr_quality": "나쁨",
-            "rr2": 0.260689431690955,
-            "risk_pct": 0.5303180441530713,
+            "rr2": 0.26133755368778255,
+            "risk_pct": 0.5290028455339674,
             "reward_pct": -0.1554976797113805,
-            "max_entry_2r": 1353.4909140308805,
-            "max_entry_3r": 1353.0664299681505
+            "max_entry_2r": 1353.5028297303695,
+            "max_entry_3r": 1353.0798351300755
           },
           "waiting": null,
           "live_price": 1359.0,
-          "live_timestamp": "2027-01-02T13:50:13.307000+00:00",
+          "live_timestamp": "2027-01-02T14:20:07.893000+00:00",
           "support": 1355.0,
           "pattern": {
             "name": "MA60 눌림목",
             "type": "pullback",
             "level": 1357.8,
             "floor": 1357.8,
-            "max_price": 1391.9499999999998,
-            "rvol_1h": 0.7293205740743584,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 1392.975,
+            "rvol_1h": 0.5081795351160883,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "상승",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -7656,7 +8271,7 @@
       },
       {
         "market": "KRW-VANA",
-        "price": 740.0,
+        "price": 739.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 11,
@@ -7667,7 +8282,7 @@
       },
       {
         "market": "KRW-VET",
-        "price": 5.01,
+        "price": 4.99,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 9,
@@ -7678,7 +8293,7 @@
       },
       {
         "market": "KRW-VIRTUAL",
-        "price": 360.0,
+        "price": 361.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 21,
@@ -7688,37 +8303,8 @@
         }
       },
       {
-        "market": "KRW-VTHO",
-        "price": 0.515,
-        "confirmed_grade": "-",
-        "provisional_grade": "-",
-        "score": 50,
-        "warning": false,
-        "rr_strategy": {
-          "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
-          "waiting": null,
-          "live_price": 0.515,
-          "live_timestamp": "2027-01-02T13:48:01.362000+00:00",
-          "pattern": {
-            "name": "BTC 상대강도",
-            "type": "relative",
-            "level": 0.5200090056889057,
-            "floor": 0.5200090056889057,
-            "max_price": 0.5268499999999999,
-            "rvol_1h": 0.03693241846295458,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
-            "trend": "확인 전",
-            "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
-          },
-          "signal_grade": "B"
-        }
-      },
-      {
         "market": "KRW-VVV",
-        "price": 48290.0,
+        "price": 47440.0,
         "confirmed_grade": "C",
         "provisional_grade": "C",
         "score": 63,
@@ -7728,16 +8314,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 48290.0,
-          "live_timestamp": "2027-01-02T13:49:08.839000+00:00",
+          "live_price": 47440.0,
+          "live_timestamp": "2027-01-02T14:17:40.060000+00:00",
           "pattern": {
             "name": "BTC 상대강도",
             "type": "relative",
             "level": 48520.28563786905,
             "floor": 48520.28563786905,
-            "max_price": 50040.49999999999,
-            "rvol_1h": 0.2731471459142233,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 48861.74999999999,
+            "rvol_1h": 1.2672366558738897,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7747,7 +8333,7 @@
       },
       {
         "market": "KRW-W",
-        "price": 7.8,
+        "price": 7.71,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 23,
@@ -7757,8 +8343,19 @@
         }
       },
       {
+        "market": "KRW-WAL",
+        "price": 23.3,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 14,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
         "market": "KRW-WAVES",
-        "price": 129.0,
+        "price": 130.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 37,
@@ -7769,7 +8366,7 @@
       },
       {
         "market": "KRW-WCT",
-        "price": 29.7,
+        "price": 29.5,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 30,
@@ -7781,7 +8378,7 @@
       },
       {
         "market": "KRW-WET",
-        "price": 47.5,
+        "price": 47.4,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 53,
@@ -7790,30 +8387,30 @@
           "status": "forming",
           "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
           "current": {
-            "entry": 47.5,
-            "stop": 45.58932563651202,
+            "entry": 47.4,
+            "stop": 45.58830236761996,
             "target1": 48.22807395954219,
             "target2": 49.328073959542195,
-            "rr": 0.3155790876394343,
+            "rr": 0.3845494446444593,
             "rr_quality": "나쁨",
-            "rr2": 0.8639970567853464,
-            "risk_pct": 4.214235588311883,
-            "reward_pct": 1.3299246220570993,
-            "max_entry_2r": 46.376063462193606,
-            "max_entry_3r": 46.156607120533174
+            "rr2": 0.961494962873894,
+            "risk_pct": 4.014310398412296,
+            "reward_pct": 1.5437008343399228,
+            "max_entry_2r": 46.375382645927424,
+            "max_entry_3r": 46.15584120223371
           },
           "waiting": null,
-          "live_price": 47.5,
-          "live_timestamp": "2027-01-02T13:48:30.249000+00:00",
+          "live_price": 47.4,
+          "live_timestamp": "2027-01-02T14:17:55.835000+00:00",
           "support": 45.8,
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 46.78,
-            "floor": 46.78,
-            "max_price": 47.96999999999999,
-            "rvol_1h": 0.4619102266790987,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 46.8062,
+            "max_price": 48.379999999999995,
+            "rvol_1h": 0.20229675583017628,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -7834,7 +8431,7 @@
       },
       {
         "market": "KRW-WLD",
-        "price": 301.0,
+        "price": 299.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 28,
@@ -7844,16 +8441,16 @@
           "reason": "지지 이탈 또는 반등 추격 주의",
           "current": null,
           "waiting": null,
-          "live_price": 301.0,
-          "live_timestamp": "2027-01-02T13:50:14.972000+00:00",
+          "live_price": 299.0,
+          "live_timestamp": "2027-01-02T14:19:18.773000+00:00",
           "pattern": {
             "name": "MA25 눌림목",
             "type": "pullback",
             "level": 309.64,
             "floor": 309.64,
-            "max_price": 305.45,
-            "rvol_1h": 1.8577430855781614,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "max_price": 307.5,
+            "rvol_1h": 1.070682730781246,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "지지 회복/추격 완화 대기"
@@ -7885,8 +8482,37 @@
         }
       },
       {
+        "market": "KRW-XEC",
+        "price": 0.00605,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 39,
+        "warning": false,
+        "rr_strategy": {
+          "status": "forming",
+          "reason": "지지 이탈 또는 반등 추격 주의",
+          "current": null,
+          "waiting": null,
+          "live_price": 0.00605,
+          "live_timestamp": "2027-01-02T14:17:49.295000+00:00",
+          "pattern": {
+            "name": "MA20 눌림목",
+            "type": "pullback",
+            "level": 0.006112,
+            "floor": 0.006112,
+            "max_price": 0.006201249999999999,
+            "rvol_1h": 0.6059238554756416,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
+            "trend": "확인 전",
+            "confirmed": false,
+            "reason": "지지 회복/추격 완화 대기"
+          },
+          "signal_grade": "B"
+        }
+      },
+      {
         "market": "KRW-XLM",
-        "price": 140.0,
+        "price": 139.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 14,
@@ -7897,7 +8523,7 @@
       },
       {
         "market": "KRW-XPL",
-        "price": 30.8,
+        "price": 30.4,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 22,
@@ -7908,7 +8534,7 @@
       },
       {
         "market": "KRW-XRP",
-        "price": 982.0,
+        "price": 974.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 20,
@@ -7918,69 +8544,94 @@
         }
       },
       {
-        "market": "KRW-ZBT",
-        "price": 71.2,
+        "market": "KRW-XTZ",
+        "price": 256.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 32,
+        "score": 38,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
+          "reason": "대기 구간 첫 저항까지 공간 부족",
+          "current": {
+            "entry": 256.0,
+            "stop": 246.40454596881628,
+            "target1": 257.3618183875265,
+            "target2": 259.3618183875265,
+            "rr": 0.08402342947767684,
+            "rr_quality": "나쁨",
+            "rr2": 0.28188716564373756,
+            "risk_pct": 3.9405354231991927,
+            "reward_pct": 0.33109730023546113,
+            "max_entry_2r": 249.55735590727429,
+            "max_entry_3r": 248.6460742596082
+          },
           "waiting": null,
-          "live_price": 71.2,
-          "live_timestamp": "2027-01-02T13:47:41.640000+00:00",
+          "live_price": 256.0,
+          "live_timestamp": "2027-01-02T14:17:27.791000+00:00",
+          "support": 248.0,
           "pattern": {
-            "name": "MA20 눌림목",
-            "type": "pullback",
-            "level": 71.79499999999999,
-            "floor": 71.79499999999999,
-            "max_price": 73.185,
-            "rvol_1h": 0.24635719529818229,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "name": "BTC 상대강도",
+            "type": "relative",
+            "level": 255.4326873262781,
+            "floor": 255.4326873262781,
+            "max_price": 264.45,
+            "rvol_1h": 0.15213661951968616,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
+            "reason": "상대강도 우위 · 반등 대기"
           },
           "signal_grade": "B"
         }
       },
       {
+        "market": "KRW-ZETA",
+        "price": 28.9,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 26,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded",
+          "reason": "4H 상승/초기 회복 확인 전"
+        }
+      },
+      {
         "market": "KRW-ZK",
-        "price": 8.3,
+        "price": 8.25,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 41,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "대기 구간 첫 저항까지 공간 부족",
+          "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
           "current": {
-            "entry": 8.3,
-            "stop": 8.042121806046593,
+            "entry": 8.25,
+            "stop": 8.043577394603023,
             "target1": 8.390187812190778,
             "target2": 8.450187812190778,
-            "rr": 0.2680240136205866,
+            "rr": 0.5547312694106831,
             "rr_quality": "나쁨",
-            "rr2": 0.48660738422908945,
-            "risk_pct": 3.3005586190004017,
-            "reward_pct": 0.8846289682544972,
-            "max_entry_2r": 8.14184382453702,
-            "max_entry_3r": 8.112896277058509
+            "rr2": 0.8238630422346325,
+            "risk_pct": 2.6968931525905324,
+            "reward_pct": 1.496050962001516,
+            "max_entry_2r": 8.142812278062562,
+            "max_entry_3r": 8.113985787274743
           },
           "waiting": null,
-          "live_price": 8.3,
-          "live_timestamp": "2027-01-02T13:45:17.470000+00:00",
+          "live_price": 8.25,
+          "live_timestamp": "2027-01-02T14:19:41.606000+00:00",
           "support": 8.08,
           "pattern": {
             "name": "MA20 눌림목",
             "type": "pullback",
             "level": 8.1565,
-            "floor": 8.17362,
-            "max_price": 8.4665,
-            "rvol_1h": 0.19642265854382318,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "floor": 8.21354,
+            "max_price": 8.47675,
+            "rvol_1h": 0.11875036867709134,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
             "reason": "4H 추세/1H 반등 대기"
@@ -7989,30 +8640,55 @@
         }
       },
       {
-        "market": "KRW-ZKP",
-        "price": 31.3,
+        "market": "KRW-ZKC",
+        "price": 23.3,
         "confirmed_grade": "-",
         "provisional_grade": "-",
-        "score": 46,
+        "score": 39,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded",
+          "reason": "4H 상승/초기 회복 확인 전"
+        }
+      },
+      {
+        "market": "KRW-ZKP",
+        "price": 30.9,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 44,
         "warning": false,
         "rr_strategy": {
           "status": "forming",
-          "reason": "지지 이탈 또는 반등 추격 주의",
-          "current": null,
+          "reason": "최소 손익비와 손절폭 1~5% 동시 충족 구간 없음",
+          "current": {
+            "entry": 30.9,
+            "stop": 30.138630852340267,
+            "target1": 31.04258324989783,
+            "target2": 31.74258324989783,
+            "rr": 0.0980543785416968,
+            "rr_quality": "나쁨",
+            "rr2": 0.9483624999162383,
+            "risk_pct": 2.658854942655432,
+            "reward_pct": 0.26071236903459916,
+            "max_entry_2r": 30.379129255823543,
+            "max_entry_3r": 30.303950397547524
+          },
           "waiting": null,
-          "live_price": 31.3,
-          "live_timestamp": "2027-01-02T13:49:33.504000+00:00",
+          "live_price": 30.9,
+          "live_timestamp": "2027-01-02T14:20:07.971000+00:00",
+          "support": 30.3,
           "pattern": {
-            "name": "BTC 상대강도",
-            "type": "relative",
-            "level": 31.592024314011205,
-            "floor": 31.592024314011205,
-            "max_price": 31.672499999999996,
-            "rvol_1h": 0.2558998729515547,
-            "confirmed_at": "2027-01-02T13:00:00+00:00",
+            "name": "MA25 눌림목",
+            "type": "pullback",
+            "level": 30.42,
+            "floor": 30.838199999999997,
+            "max_price": 32.082499999999996,
+            "rvol_1h": 0.5853467557734847,
+            "confirmed_at": "2027-01-02T14:00:00+00:00",
             "trend": "확인 전",
             "confirmed": false,
-            "reason": "지지 회복/추격 완화 대기"
+            "reason": "4H 추세/1H 반등 대기"
           },
           "signal_grade": "B"
         }
@@ -8030,10 +8706,21 @@
       },
       {
         "market": "KRW-ZRO",
-        "price": 730.0,
+        "price": 720.0,
         "confirmed_grade": "-",
         "provisional_grade": "-",
         "score": 22,
+        "warning": false,
+        "rr_strategy": {
+          "status": "excluded"
+        }
+      },
+      {
+        "market": "KRW-ZRX",
+        "price": 81.7,
+        "confirmed_grade": "-",
+        "provisional_grade": "-",
+        "score": 40,
         "warning": false,
         "rr_strategy": {
           "status": "excluded"
