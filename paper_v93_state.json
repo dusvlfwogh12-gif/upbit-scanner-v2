@@ -76,7 +76,7 @@
       "max_drawdown_pct": 0.49456046312654767
     },
     "radar": {
-      "cash": 8033644.304884879,
+      "cash": 9075146.388444036,
       "positions": {
         "KRW-WLFI": {
           "market": "KRW-WLFI",
@@ -89,30 +89,13 @@
           "cost": 1000000,
           "proceeds": 0.0,
           "entry_at": "2027-01-02T06:28:00+00:00",
-          "cursor": "2027-01-02T06:28:00+00:00",
-          "mark": 8.53,
-          "mark_at": "2027-01-02T06:28:00+00:00",
+          "cursor": "2027-01-02T07:31:00+00:00",
+          "mark": 8.51,
+          "mark_at": "2027-01-02T07:31:00+00:00",
           "target1_hit": false,
           "signal": "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
-          "fills": []
-        },
-        "KRW-CTC": {
-          "market": "KRW-CTC",
-          "entry": 94.0,
-          "stop": 92.53428571428572,
-          "target1": 98.0971941956113,
-          "target2": null,
-          "qty": 10627.667547875664,
-          "qty_initial": 10627.667547875664,
-          "cost": 1000000,
-          "proceeds": 0.0,
-          "entry_at": "2027-01-02T06:28:00+00:00",
-          "cursor": "2027-01-02T06:28:00+00:00",
-          "mark": 94.0,
-          "mark_at": "2027-01-02T06:28:00+00:00",
-          "target1_hit": false,
-          "signal": "radar:KRW-CTC:2027-01-02T06:25:00+00:00",
-          "fills": []
+          "fills": [],
+          "stale": false
         }
       },
       "closed": [
@@ -193,6 +176,32 @@
           ],
           "signal": "radar:KRW-NEAR:2027-01-01T06:35:00+00:00",
           "r_multiple": -1.0
+        },
+        {
+          "market": "KRW-CTC",
+          "entry_at": "2027-01-02T06:28:00+00:00",
+          "exit_bar_at": "2027-01-02T07:06:00+00:00",
+          "entry": 94.0,
+          "stop": 92.53428571428572,
+          "target1": 98.0971941956113,
+          "target2": null,
+          "cost": 1000000,
+          "proceeds": 1041502.0835591567,
+          "pnl": 41502.083559156745,
+          "return_pct": 4.150208355915675,
+          "exit_reason": "1차 목표",
+          "target1_hit": true,
+          "fills": [
+            {
+              "reason": "1차 목표",
+              "reference_price": 98.0971941956113,
+              "qty": 10627.667547875664,
+              "net_proceeds": 1041502.0835591567,
+              "bar_at": "2027-01-02T07:06:00+00:00"
+            }
+          ],
+          "signal": "radar:KRW-CTC:2027-01-02T06:25:00+00:00",
+          "r_multiple": 2.363504636764348
         }
       ],
       "day_key": "2027-01-02",
@@ -200,7 +209,7 @@
         "KRW-WLFI",
         "KRW-CTC"
       ],
-      "peak": 10053608.758826626,
+      "peak": 10070808.405705877,
       "max_drawdown_pct": 0.23832692831528002
     },
     "short4h": {
@@ -302,9 +311,9 @@
           "cost": 1000000,
           "proceeds": 0.0,
           "entry_at": "2027-01-02T06:28:00+00:00",
-          "cursor": "2027-01-02T06:28:00+00:00",
-          "mark": 8.53,
-          "mark_at": "2027-01-02T06:28:00+00:00",
+          "cursor": "2027-01-02T07:31:00+00:00",
+          "mark": 8.51,
+          "mark_at": "2027-01-02T07:31:00+00:00",
           "target1_hit": false,
           "signal": "early1:KRW-WLFI:2027-01-02T06:23:00+00:00",
           "fills": [],
@@ -312,7 +321,8 @@
           "pattern_name": "횡보 수렴",
           "signal_grade": "A",
           "signal_score": 79,
-          "comparison_id": null
+          "comparison_id": null,
+          "stale": false
         }
       },
       "closed": [],
@@ -321,7 +331,7 @@
         "KRW-WLFI"
       ],
       "peak": 10000000,
-      "max_drawdown_pct": 0.019980014990006456,
+      "max_drawdown_pct": 0.043379827381595515,
       "started_at": "2027-01-02T11:37:49.472103+09:00"
     },
     "early5": {
@@ -761,7 +771,8 @@
   "sent_alerts": {
     "21dcc832a3fdbb0931e057bb774824b2": "2027-01-02T06:28:21.047209+00:00",
     "34a0219953527227de5ce0c8c06e4166": "2027-01-02T06:28:21.047209+00:00",
-    "099c8b13cddd9f68a2f7e72e9afbb299": "2027-01-02T06:28:21.047209+00:00"
+    "099c8b13cddd9f68a2f7e72e9afbb299": "2027-01-02T06:28:21.047209+00:00",
+    "07edd42b795712bdc3dadb44455f902f": "2027-01-02T07:31:55.015562+00:00"
   },
   "archived_legacy_alerts": [],
   "notification_schema": 1
