@@ -234,10 +234,7 @@
   },
   "last_signal": null,
   "last_report_day": null,
-  "pending_alerts": [
-    "🔴 추세 전환 KITE 가상종료 손절 | -4.95% (-49,456원)",
-    "🟢 4H 단기 스윙 PRL 가상종료 1차 목표 | +5.53% (+55,314원)"
-  ],
+  "pending_alerts": [],
   "daily_equity": [
     {
       "date": "2026-12-31",
