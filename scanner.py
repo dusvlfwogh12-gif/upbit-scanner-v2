@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V10.1 | S등급 우선 알림, 조회 전용, 주문 기능 없음
+# UPBIT PRO SCANNER V10.2 | S등급 우선 알림, 가상매매 상세 성적표, 실제 주문 없음
 import argparse
 import json
 import math
@@ -1461,7 +1461,7 @@ def compact_report(now, boundary, context, results, change, coverage, mtf_total,
     pros=sorted([r for r in order if r["pro_score"] is not None],key=lambda r:r["pro_score"],reverse=True)
     current,waiting=rr_rank(order,"current"),rr_rank(order,"waiting")
     rr_pass=sum(pattern_pre(r) for r in order)
-    lines=[f'📡 UPBIT V10.1 | {now.strftime("%m/%d %H:%M")} KST',
+    lines=[f'📡 UPBIT V10.2 | {now.strftime("%m/%d %H:%M")} KST',
            f'일봉 마감 {boundary.tz_convert(TZ).strftime("%m/%d %H:%M")} | BTC {context[0]}',
            f'{coverage} | PRO {len(pros)}/{mtf_total} | 상세 오류 {mtf_errors}',
            f'A {len(a)} / B {len(b)} / C {c}']
@@ -1700,7 +1700,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
     now=datetime.now(TZ)
     boundary=day_boundary(now)
     print("="*65)
-    print("UPBIT PRO SCANNER V10.1")
+    print("UPBIT PRO SCANNER V10.2")
     print("실행:",now.isoformat(),"| 확정 일봉 마감:",boundary.tz_convert(TZ).isoformat(),flush=True)
     history=load_history()  # 손상된 JSON은 중단하고 원본을 보존
     markets,warnings=markets_and_warnings()
@@ -1912,7 +1912,7 @@ def run(backtest_days=0, no_telegram=False, verbose=False):
         print("이전 이력 유지")
     else:
         raise RuntimeError("첫 스캔 데이터 부족: 기준점 저장 보류")
-    print("\nV10.1 스캔 완료!")
+    print("\nV10.2 스캔 완료!")
 
 
 # ============================================================
@@ -2092,7 +2092,7 @@ def paper_sell(state,strategy,pos,quantity,price,reason,ts):
     record["r_multiple"]=pnl/planned_risk if planned_risk>0 else None
     a["closed"].append(record)
     del a["positions"][pos["market"]]
-    paper_event(state,f'{"🟢" if pnl>0 else "🔴"} {PAPER_V93_STRATEGIES.get(strategy,strategy)} {pos["market"][4:]} 가상종료 {reason} | {record["return_pct"]:+.2f}% ({pnl:+,.0f}원)')
+    paper_event(state,f'{"🟢" if pnl>0 else "🔴" if pnl<0 else "⚪"} {PAPER_V93_STRATEGIES.get(strategy,strategy)} {pos["market"][4:]} 가상종료 {reason} | 진입 {rr_price_text(pos["entry"])}원 → 최종 청산 {rr_price_text(price)}원 | 순 {record["return_pct"]:+.2f}% ({pnl:+,.0f}원)')
 
 
 def paper_walk(state,strategy,market,bars,cutoff):
@@ -2181,6 +2181,134 @@ def paper_summary(now,state,stats):
     return "\n".join(lines)
 
 
+def paper_report_time(value):
+    """시각은 UTC 원본도 KST로 표시. 누락된 과거 필드는 추정하지 않는다."""
+    try:
+        ts=pd.Timestamp(value)
+        if pd.isna(ts) or ts.tzinfo is None: return "시각 미확인"
+        return ts.tz_convert(TZ).strftime("%m/%d %H:%M")
+    except (TypeError,ValueError,OverflowError): return "시각 미확인"
+
+
+def paper_report_price(value):
+    v=finite(value)
+    return rr_price_text(v)+"원" if v is not None and v>0 else "미확인"
+
+
+def paper_report_closed(key,z):
+    """청산 체결가를 목표가로 대체하지 않는다. 여러 번 청산한 경우 수량가중 평균."""
+    fills=[f for f in z.get("fills",[]) if positive(f.get("qty")) and positive(f.get("reference_price"))]
+    qty=sum(float(f["qty"]) for f in fills)
+    exit_price=sum(float(f["qty"])*float(f["reference_price"]) for f in fills)/qty if qty>0 else None
+    pnl=float(z["pnl"]); marker="🟢" if pnl>0 else "🔴" if pnl<0 else "⚪"
+    name=PAPER_V93_STRATEGIES.get(key,key)
+    exit_label="평균 청산" if len(fills)>1 else "청산"
+    lines=[f'{marker} {z["market"].removeprefix("KRW-")} · {name} · {z.get("exit_reason","사유 미확인")}',
+           f'진입 {paper_report_price(z.get("entry"))} → {exit_label} {paper_report_price(exit_price)}',
+           f'순손익 {pnl:+,.0f}원 ({float(z["return_pct"]):+.2f}%) | 투입 {float(z["cost"]):,.0f}원',
+           f'{paper_report_time(z.get("entry_at"))} → {paper_report_time(z.get("exit_bar_at"))}']
+    if len(fills)>1:
+        lines.append("분할 청산: "+" / ".join(f'{f.get("reason","청산")} {paper_report_price(f["reference_price"])}' for f in fills))
+    return "\n".join(lines)
+
+
+def paper_report_open(key,pos):
+    name=PAPER_V93_STRATEGIES.get(key,key)
+    cost=float(pos["cost"]); mark=finite(pos.get("mark")); stale=bool(pos.get("stale")) or not positive(mark)
+    pnl=float(pos.get("proceeds",0))+float(pos["qty"])*mark*RR_SELL-cost if positive(mark) else None
+    result=f'평가손익 {pnl:+,.0f}원 ({100*pnl/cost:+.2f}%)' if pnl is not None and cost>0 else "평가손익 미확인"
+    return "\n".join([f'🔵 {pos["market"].removeprefix("KRW-")} · {name}',
+                       f'진입 {paper_report_price(pos.get("entry"))} → 평가가 {paper_report_price(mark)}',
+                       f'손절 {paper_report_price(pos.get("stop"))} | 목표 {paper_report_price(pos.get("target1"))}'
+                       +(f' / {paper_report_price(pos["target2"])}' if positive(pos.get("target2")) else ""),
+                       result+(" · 시세 지연" if stale else "")+f' | 투입 {cost:,.0f}원',
+                       f'진입 {paper_report_time(pos.get("entry_at"))} | 시세 {paper_report_time(pos.get("mark_at"))}'])
+
+
+def paper_detailed_summary(now,state,stats,limit=12):
+    """전략별 누적 성과 + 전체 보유 + 최신 종료 거래. 실거래/추천 아님."""
+    initial=PAPER_CAPITAL*len(stats); equity=sum(float(x["equity"]) for x in stats.values())
+    count=sum(int(x["closed_trades"]) for x in stats.values()); wins=sum(int(x["wins"]) for x in stats.values())
+    realized=sum(float(x["realized_pnl"]) for x in stats.values())
+    open_count=sum(int(x["open_positions"]) for x in stats.values())
+    stale_count=sum(int(x.get("stale_positions",0)) for x in stats.values())
+    win=f'{100*wins/count:.1f}% ({wins}/{count})' if count else "표본 없음"
+    lines=[f'🧪 UPBIT V10.2 가상매매 성적표 | {paper_report_time(now)} KST',
+           f'합계 평가금 {equity:,.0f}원 | {100*(equity/initial-1):+.2f}%' if initial else "계좌 없음",
+           f'누적 실현손익 {realized:+,.0f}원 | 승률 {win}',
+           f'종료 {count}건 · 보유 {open_count}건'+(f" · 시세 지연 {stale_count}건" if stale_count else ""),
+           "━━━━━━━━━━━━━━",
+           f'📊 전략별 누적 성적 (각 {PAPER_CAPITAL:,.0f}원 시작)']
+    ranked=sorted(stats.items(),key=lambda kv:float(kv[1]["return_pct"]),reverse=True)
+    for key,x in ranked:
+        ret=float(x["return_pct"])
+        flag="🟩" if ret>0 else "🟥" if ret<0 else "⬜"
+        n=int(x["closed_trades"])
+        wr=f'{float(x["win_rate_pct"]):.0f}%({x["wins"]}/{n})' if n and x.get("win_rate_pct") is not None else "미검증"
+        lines.append(f'{flag} {x["strategy"]} {ret:+.2f}% ({x["equity"]:,.0f}원)\n   승률 {wr} | 보유 {x["open_positions"]} | MDD {x["max_drawdown_pct_sampled"]:.2f}%')
+    closed=[]; positions=[]
+    for key,a in state["accounts"].items():
+        for z in a.get("closed",[]):
+            try:
+                ts=pd.Timestamp(z.get("exit_bar_at")); sort_time=ts.value if not pd.isna(ts) else -1
+            except (TypeError,ValueError,OverflowError): sort_time=-1
+            closed.append((sort_time,key,z))
+        for pos in a.get("positions",{}).values():
+            positions.append((key,pos))
+    closed.sort(key=lambda x:x[0],reverse=True)
+    lines.extend(["━━━━━━━━━━━━━━",f"📋 최근 종료 거래 {min(limit,len(closed))}/{len(closed)}건"])
+    if not closed: lines.append("아직 종료된 거래 없음")
+    for _,key,z in closed[:limit]:
+        lines.append(paper_report_closed(key,z))
+    if len(closed)>limit: lines.append("이전 거래는 paper_v93_state.json에 보관")
+    lines.extend(["━━━━━━━━━━━━━━",f"📌 보유 중 {len(positions)}건"])
+    if not positions: lines.append("보유 종목 없음")
+    for key,pos in positions: lines.append(paper_report_open(key,pos))
+    lines.append("※ 체결 참고가 · 수수료/슬리피지 포함 순손익 · KST · 실제 돈/주문 없음")
+    head=6+len(ranked)
+    return "\n".join(lines[:head])+"\n\n"+"\n\n".join(lines[head:])
+
+
+def paper_message_chunks(message,limit=3400):
+    """Telegram 최대 길이 안전 여유. 이모지 포함 UTF-16 기준, 긴 줄도 분할."""
+    chunks=[]; current=""
+    def length(text): return len(text.encode("utf-16-le"))//2
+    for line in message.splitlines():
+        while length(line)>limit:
+            i=min(len(line),limit)
+            while length(line[:i])>limit: i-=1
+            if current: chunks.append(current); current=""
+            chunks.append(line[:i]); line=line[i:]
+        candidate=f"{current}\n{line}" if current else line
+        if length(candidate)>limit:
+            chunks.append(current); current=line
+        else: current=candidate
+    if current: chunks.append(current)
+    return chunks
+
+
+def paper_saved_report(no_telegram=False):
+    """수동 조회: 저장된 결과/장부만 읽으며 거래·스캔·저장·정기 보고 상태 변경 없음."""
+    if not PAPER_V93_STATE.exists() or not PAPER_V93_REPORT.exists():
+        raise SystemExit("저장된 가상계좌 장부/보고서 없음: 정기 가상매매 실행을 먼저 확인")
+    state=json.loads(PAPER_V93_STATE.read_text(encoding="utf-8"))
+    report=json.loads(PAPER_V93_REPORT.read_text(encoding="utf-8"))
+    stats=report["accounts"]
+    if state.get("schema")!=1 or report.get("virtual_only") is not True or set(stats)!=set(state["accounts"]):
+        raise SystemExit("가상계좌 장부/보고서 불일치: 기록 보존, 다음 정상 갱신 후 재조회")
+    for key,x in stats.items():
+        a=state["accounts"][key]
+        if len(a["closed"])!=x["closed_trades"] or len(a["positions"])!=x["open_positions"]:
+            raise SystemExit("가상계좌 거래 건수 불일치: 다음 정상 갱신 후 재조회")
+    ts=pd.Timestamp(report["generated_at"])
+    if ts.tzinfo is None or pd.isna(ts): raise SystemExit("저장 시각 오류")
+    msg=paper_detailed_summary(ts.to_pydatetime(),state,stats)
+    print("저장된 보고서 (실시간 분석 아님)\n"+msg,flush=True)
+    if not no_telegram and not paper_send("📥 저장된 성적표 수동 조회\n"+msg):
+        raise SystemExit("가상매매 성적표 전송 실패")
+    return msg
+
+
 def paper_send(message):
     token=os.getenv("TELEGRAM_BOT_TOKEN")
     chat=os.getenv("TELEGRAM_PAPER_CHAT_ID")
@@ -2190,14 +2318,19 @@ def paper_send(message):
     if chat==os.getenv("TELEGRAM_CHAT_ID"):
         print("가상매매 채팅방 ID가 기존 알림과 같아 전송 생략")
         return False
-    # 별도 수신자만. 기존 스캐너 방으로 우회 전송하지 않음.
+    # 별도 수신자만. 장문 보고서는 안전한 길이로 분할.
+    parts=paper_message_chunks(message)
+    if not parts: return False
     try:
-        payload=urlencode({"chat_id":chat,"text":message,"disable_web_page_preview":"true"}).encode()
-        req=Request(f"https://api.telegram.org/bot{token}/sendMessage",data=payload,method="POST")
-        with urlopen(req,timeout=20) as r:
-            ok=bool(json.load(r).get("ok"))
-        print("가상매매 텔레그램 전송 성공" if ok else "가상매매 텔레그램 전송 실패")
-        return ok
+        for i,part in enumerate(parts):
+            if i: time.sleep(1.1)
+            payload=urlencode({"chat_id":chat,"text":part,"disable_web_page_preview":"true"}).encode()
+            req=Request(f"https://api.telegram.org/bot{token}/sendMessage",data=payload,method="POST")
+            with urlopen(req,timeout=20) as r:
+                if not json.load(r).get("ok"):
+                    print("가상매매 텔레그램 전송 실패"); return False
+        print(f"가상매매 텔레그램 전송 성공 ({len(parts)}개 메시지)")
+        return True
     except Exception:
         print("가상매매 텔레그램 전송 실패: 그룹 ID/봇 초대 확인")
         return False
@@ -2492,7 +2625,7 @@ def paper_v93_run(no_telegram=False):
     state["processed"]=sorted(processed)[-6000:]
     queue["pending"]=pending
     stats=paper_stats(state,PAPER_V93_STRATEGIES)
-    summary=paper_summary(now,state,stats).replace("V9 가상매매","V10 전략별 가상매매")
+    summary=paper_detailed_summary(now,state,stats)
     print(summary,flush=True)
     due=now.hour>=22 and state.get("last_report_day")!=str(now.date())
     daily=state.setdefault("daily_equity",[])
@@ -2503,7 +2636,11 @@ def paper_v93_run(no_telegram=False):
     # 기존 방에는 절대 발송하지 않음. 새 방 ID가 없으면 기록만 자동 저장.
     if not no_telegram and os.getenv("TELEGRAM_PAPER_CHAT_ID") and (alerts or due or new_file):
         display=alerts[:10]
-        if paper_send(("\n".join(display)+"\n\n" if display else "")+summary):
+        # 매 체결/청산 때는 짧은 이벤트만. 22시 이후 정기 보고 및 초기 계좌는 상세 전체 보고.
+        text=("⚡ 가상매매 체결 | "+paper_report_time(now)+" KST\n"+"\n".join(display)) if display else ""
+        if due or new_file:
+            text=(text+"\n\n" if text else "")+summary
+        if paper_send(text):
             state["pending_alerts"]=alerts[len(display):]
             if due: state["last_report_day"]=str(now.date())
     if new_file or migrated or json.dumps(state,sort_keys=True,ensure_ascii=False)!=initial:
@@ -2516,6 +2653,45 @@ def paper_v93_run(no_telegram=False):
         print("V10 독립 가상계좌/성적표 저장 완료")
     if json.dumps(queue,sort_keys=True,ensure_ascii=False)!=initial_queue:
         atomic_json(PAPER_V93_QUEUE,queue)
+
+
+def paper_report_self_test():
+    import tempfile
+    from unittest.mock import patch
+    now=datetime(2027,1,2,6,5,tzinfo=TZ)
+    state=paper_v93_new_state()
+    t=now.isoformat(); a=state["accounts"]["short4h"]
+    record={"market":"KRW-TEST","entry":100.,"stop":96.,"target1":105.,"target2":110.,
+            "cost":1000000.,"pnl":75000.,"return_pct":7.5,"proceeds":1075000.,
+            "entry_at":t,"exit_bar_at":t,"exit_reason":"2차 목표","r_multiple":1.5,
+            "fills":[{"qty":10.,"reference_price":105.,"reason":"1차 목표"},{"qty":20.,"reference_price":108.,"reason":"2차 목표"}]}
+    a["closed"].append(record); a["cash"]+=75000
+    b=state["accounts"]["radar"]
+    b["cash"]-=1000000
+    b["positions"]["KRW-OPEN"]={"market":"KRW-OPEN","entry":100.,"mark":99.,"mark_at":t,
+                               "entry_at":t,"cost":1000000.,"qty":9990.,"proceeds":0.,
+                               "stop":96.,"target1":108.,"target2":None,"stale":True}
+    stats=paper_stats(state,PAPER_V93_STRATEGIES)
+    before=json.dumps(state,sort_keys=True)
+    msg=paper_detailed_summary(now,state,stats)
+    assert "평균 청산 107원" in msg and "1차 목표 105원" in msg and "+75,000원" in msg and "시세 지연" in msg,msg
+    assert "TEST" in msg and "OPEN" in msg and "06:05" in msg and json.dumps(state,sort_keys=True)==before
+    no_fill={**record,"fills":[]}
+    assert "청산 미확인" in paper_report_closed("short4h",no_fill)
+    assert len(paper_message_chunks("😀"*4000))>1
+    assert all(len(p.encode("utf-16-le"))//2<=3400 for p in paper_message_chunks("😀"*4000))
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)/"state.json"; q=Path(tmp)/"report.json"
+        atomic_json(p,state); atomic_json(q,{"virtual_only":True,"generated_at":t,"accounts":stats})
+        original=(p.read_bytes(),q.read_bytes())
+        sent=[]
+        with patch.dict(globals(),{"PAPER_V93_STATE":p,"PAPER_V93_REPORT":q,"paper_send":lambda text:sent.append(text) or True}):
+            paper_saved_report(True); assert not sent
+            paper_saved_report(False); assert len(sent)==1 and "수동 조회" in sent[0]
+        assert original==(p.read_bytes(),q.read_bytes())
+    larger={**state,"accounts":{**state["accounts"],"short4h":{**a,"closed":[record.copy() for _ in range(20)]}}}
+    assert "최근 종료 거래 12/20건" in paper_detailed_summary(now,larger,stats)
+    print("V10.2 PAPER REPORT SELF-TEST PASS: 실제 장부 체결가, 분할 청산, 순손익, 보유 시세 지연, 길이, 읽기 전용")
 
 
 def paper_self_test():
@@ -4454,7 +4630,7 @@ def s10_self_test():
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.1")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.2")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
@@ -4463,6 +4639,7 @@ if __name__=="__main__":
     parser.add_argument("--short4h",action="store_true",help="V10 4시간봉 단기 스윙만 확인")
     parser.add_argument("--paper-v93",action="store_true",help="V10 7전략 가상 계좌 검증(실제 주문 없음)")
     parser.add_argument("--paper",action="store_true",help="가상 계좌 모니터링 전용(실주문 없음)")
+    parser.add_argument("--paper-report",action="store_true",help="저장된 상세 가상매매 성적표 읽기/전송 (기록 변경 없음)")
     parser.add_argument("--verbose",action="store_true",help="전체 상세 로그 출력(텔레그램은 요약 유지)")
     args=parser.parse_args()
     if args.self_test:
@@ -4473,6 +4650,7 @@ if __name__=="__main__":
         v94_self_test()
         v941_self_test()
         s10_self_test()
+        paper_report_self_test()
     elif args.watch:
         try:
             radar_run(args.no_telegram)
@@ -4495,6 +4673,8 @@ if __name__=="__main__":
         s10_run(args.no_telegram)
     elif args.radar:
         radar_run(args.no_telegram)
+    elif args.paper_report:
+        paper_saved_report(args.no_telegram)
     elif args.paper_v93:
         paper_v93_run(args.no_telegram)
     elif args.paper:
