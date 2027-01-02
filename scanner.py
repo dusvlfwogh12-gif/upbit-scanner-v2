@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# UPBIT PRO SCANNER V10.7 | 기존 S 유지 / 빠른 1m 가상계좌 3개 추가
+# UPBIT PRO SCANNER V10.8 | 기존 S 유지 / 가상 완화 4계좌 추가
 import argparse
 import hashlib
 import json
@@ -2076,7 +2076,7 @@ def paper_bracket(row,strategy,entry):
 PAPER_ALERT_DELAY_MIN=10
 PAPER_ALERT_MAX_BATCH=10
 PAPER_ALERT_BATCH_LIMIT=3200
-PAPER_NOTICE_VERSION="V10.7"
+PAPER_NOTICE_VERSION="V10.8"
 
 
 def paper_alert_id(*parts):
@@ -2220,11 +2220,11 @@ def paper_open(state,strategy,row,entry,cutoff,signal_id,day):
                             "mark_at":cutoff.isoformat(),"target1_hit":False,"signal":signal_id,
                             "fills":[]}
     pat=row.get("rr_strategy",{}).get("pattern",{})
-    if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES:
+    if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES:
         a["positions"][market].update(pattern_type=pat.get("type"),pattern_name=pat.get("name"),
                                       signal_grade=pat.get("grade"),signal_score=pat.get("score"),comparison_id=pat.get("comparison_id"))
     rr,_=rr_net(entry,stop,t1)
-    paper_event(state,f'🟢 가상매수 | {market[4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}'+(f' · {pat.get("name")} {pat.get("grade")}' if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES else "")+'\n'
+    paper_event(state,f'🟢 가상매수 | {market[4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}'+(f' · {pat.get("name")} {pat.get("grade")}' if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES else "")+'\n'
                       f'진입 {rr_price_text(entry)}원 | 투입 {PAPER_NOTIONAL:,.0f}원\n'
                       f'손절 {rr_price_text(stop)}원 | 목표 {rr_price_text(t1)}원 | 순 {rr:.2f}R',
                       key=("entry",strategy,market,signal_id,paper_alert_stamp(cutoff)),kind="entry",occurred_at=cutoff)
@@ -2254,7 +2254,7 @@ def paper_sell(state,strategy,pos,quantity,price,reason,ts):
             "cost":pos["cost"],"proceeds":pos["proceeds"],"pnl":pnl,
             "return_pct":100*pnl/pos["cost"],"exit_reason":reason,
             "target1_hit":pos["target1_hit"],"fills":pos["fills"],"signal":pos["signal"]}
-    if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES:
+    if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES:
         record.update({k:pos.get(k) for k in ("pattern_type","pattern_name","signal_grade","signal_score","comparison_id")})
     if strategy in V107_MODES:
         record.update({k:pos.get(k) for k in ("fast_source_id","entry_observed_at","fast_signal_at","fast_target_close","fast_delay_sec")})
@@ -2263,7 +2263,7 @@ def paper_sell(state,strategy,pos,quantity,price,reason,ts):
     a["closed"].append(record)
     del a["positions"][pos["market"]]
     label="🔴 가상손절" if "손절" in reason else "🟢 가상익절" if pnl>0 else "⚪ 가상청산"
-    paper_event(state,f'{label} | {pos["market"][4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}'+(f' · {pos.get("pattern_name")}' if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES else "")+'\n'
+    paper_event(state,f'{label} | {pos["market"][4:]} · {PAPER_V93_STRATEGIES.get(strategy,strategy)}'+(f' · {pos.get("pattern_name")}' if strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES else "")+'\n'
                       f'진입 {rr_price_text(pos["entry"])}원 → 최종 청산 {rr_price_text(price)}원 ({reason})\n'
                       f'순손익 {pnl:+,.0f}원 ({record["return_pct"]:+.2f}%)',
                       key=("fill",strategy,pos["market"],pos["signal"],paper_alert_stamp(pos["entry_at"]),len(pos["fills"])),
@@ -2303,8 +2303,8 @@ def paper_walk(state,strategy,market,bars,cutoff):
             paper_sell(state,strategy,pos,q,pos["target1"],"1차 목표",bar.ts)
         if market in a["positions"] and pos["target1_hit"] and pos["target2"] is not None and h>=pos["target2"]:
             paper_sell(state,strategy,pos,pos["qty"],pos["target2"],"2차 목표",bar.ts)
-        if market in a["positions"] and bar.ts+pd.Timedelta(minutes=1)>=pd.Timestamp(pos["entry_at"])+(pd.Timedelta(minutes=RADAR_PAPER_HOLD_MIN) if strategy=="radar" or strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES else pd.Timedelta(hours=S10_PAPER_HOLD_HOURS) if strategy=="short4h" else pd.Timedelta(days=PAPER_HOLD_DAYS)):
-            paper_sell(state,strategy,pos,pos["qty"],c,"90분 만기" if strategy=="radar" or strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES else "24시간 만기" if strategy=="short4h" else "7일 만기",bar.ts)
+        if market in a["positions"] and bar.ts+pd.Timedelta(minutes=1)>=pd.Timestamp(pos["entry_at"])+(pd.Timedelta(minutes=RADAR_PAPER_HOLD_MIN) if strategy=="radar" or strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES else pd.Timedelta(hours=S10_PAPER_HOLD_HOURS) if strategy=="short4h" else pd.Timedelta(days=PAPER_HOLD_DAYS)):
+            paper_sell(state,strategy,pos,pos["qty"],c,"90분 만기" if strategy=="radar" or strategy in V104_MODES or strategy in V106_MODES or strategy in V107_MODES or strategy in V108_MODES else "24시간 만기" if strategy=="short4h" else "7일 만기",bar.ts)
     if market in a["positions"]:
         # 조회 범위가 완전하면 거래가 없어 생략된 분봉도 재조회할 필요 없음.
         pos["cursor"]=cutoff.isoformat()
@@ -2452,6 +2452,8 @@ def paper_detailed_summary(now,state,stats,limit=12,audit=None):
         lines.extend(["━━━━━━━━━━━━━━",v106_comparison_report(state)])
     if all(k in state["accounts"] for k in V107_MODES):
         lines.extend(["━━━━━━━━━━━━━━",v107_fast_report(state)])
+    if all(k in state["accounts"] for k in V108_MODES):
+        lines.extend(["━━━━━━━━━━━━━━",v108_comparison_report(state,audit)])
     if audit is not None:
         lines.extend(["━━━━━━━━━━━━━━",paper_audit_summary(audit)])
     if state.get("archived_legacy_alerts"):
@@ -2654,7 +2656,13 @@ V107_TO_FLOW={"fast15":"flow15","fast2":"flow2","fast3":"flow3"}
 V107_FROM_FLOW={v:k for k,v in V107_TO_FLOW.items()}
 V107_MODES={k:f"빠른 1m {V106_RATIOS[v]:g}R" for k,v in V107_TO_FLOW.items()}
 V107_WINDOW_SEC=20
-PAPER_V93_STRATEGIES={**PATTERN_NAMES,"radar":"기존 급등 레이더","short4h":"4H 단기 스윙",**V104_MODES,**V106_MODES,**V107_MODES}
+V108_RULES={
+    "relax15":{"rr":1.5,"amount":12_000_000,"risk_min":.01},
+    "relax2":{"rr":2.,"amount":12_000_000,"risk_min":.01},
+    "lowvol2":{"rr":2.,"amount":8_000_000,"risk_min":.01},
+    "tightstop2":{"rr":2.,"amount":12_000_000,"risk_min":.007}}
+V108_MODES={"relax15":"완화형 1.5R","relax2":"완화형 2R","lowvol2":"저거래대금 2R","tightstop2":"짧은 손절 2R"}
+PAPER_V93_STRATEGIES={**PATTERN_NAMES,"radar":"기존 급등 레이더","short4h":"4H 단기 스윙",**V104_MODES,**V106_MODES,**V107_MODES,**V108_MODES}
 
 
 def paper_v93_enabled():
@@ -2681,10 +2689,10 @@ def paper_audit_register(queue,x):
     if x["id"] in audit: return audit[x["id"]]
     st=x["row"]["rr_strategy"]; pl=st["current"]; rr=finite(pl.get("rr"))
     label=("S" if rr>=3-1e-9 else "A" if rr>=2-1e-9 else "B") if x["kind"]=="short4h" and rr is not None else ("레이더" if x["kind"]=="radar" else "확인")
-    if x["kind"] in V104_MODES or x["kind"] in V106_MODES or x["kind"] in V107_MODES: label=st.get("pattern",{}).get("grade","확인")
+    if x["kind"] in V104_MODES or x["kind"] in V106_MODES or x["kind"] in V107_MODES or x["kind"] in V108_MODES: label=st.get("pattern",{}).get("grade","확인")
     rec={"id":x["id"],"strategy":x["kind"],"market":x["row"]["market"],
          "pattern_type":st.get("pattern",{}).get("type"),"pattern_name":st.get("pattern",{}).get("name"),
-         "grade":label,"first_grade":label,"signal_at":x["signal_at"],"confirmed_at":st.get("pattern",{}).get("confirmed_at"),
+         "grade":label,"first_grade":label,"comparison_id":st.get("pattern",{}).get("comparison_id"),"signal_at":x["signal_at"],"confirmed_at":st.get("pattern",{}).get("confirmed_at"),
          "reference_price":finite(st.get("live_price")),"stop":finite(pl.get("stop")),
          "target":finite(pl.get("target1")),"signal_rr":rr,"signal_risk_pct":finite(pl.get("risk_pct")),
          "status":"pending","reason":"신호 접수 · 가상매수 검증 대기","checked_at":None,
@@ -2776,7 +2784,7 @@ def paper_audit_summary(audit):
         if subset:
             gn,gf,gw,gr,ge,go=count(subset)
             lines.append(f"4H {grade} | 매수 {gf}/{gn} ({100*gf/gn:.0f}%) | 보류 {gw} | 제외/만료 {gr+ge}"+(f" | 미확인 {go}" if go else ""))
-    for kind,name in {**V104_MODES,**V106_MODES,**V107_MODES}.items():
+    for kind,name in {**V104_MODES,**V106_MODES,**V107_MODES,**V108_MODES}.items():
         subset=[x for x in rows if x.get("strategy")==kind]
         if subset:
             gn,gf,gw,gr,ge,go=count(subset)
@@ -2813,8 +2821,11 @@ def paper_v93_enqueue(rows,now,fast=False):
             if key in seen:
                 if paper_audit_duplicate(queue,item): upgraded+=1
                 continue
+            if kind in V108_MODES:
+                item["baseline_not_before"]=(pd.Timestamp(now)+pd.Timedelta(minutes=5)).isoformat()
             queue["pending"].append(item)
-            paper_audit_register(queue,item)
+            rec=paper_audit_register(queue,item)
+            if kind in V108_MODES: rec["baseline_not_before"]=item["baseline_not_before"]
             queue["seen"].append(key); seen.add(key); count+=1
             if fast and kind in V107_FROM_FLOW:
                 fast_kind=V107_FROM_FLOW[kind]
@@ -2844,7 +2855,7 @@ def paper_v93_new_state():
     state["accounts"]={k:{"cash":PAPER_CAPITAL,"positions":{},"closed":[],"day_key":None,
                           "entered_today":[],"peak":PAPER_CAPITAL,"max_drawdown_pct":0.}
                        for k in PAPER_V93_STRATEGIES}
-    for k in ("short4h",*V104_MODES,*V106_MODES,*V107_MODES): state["accounts"][k]["started_at"]=datetime.now(TZ).isoformat()
+    for k in ("short4h",*V104_MODES,*V106_MODES,*V107_MODES,*V108_MODES): state["accounts"][k]["started_at"]=datetime.now(TZ).isoformat()
     state["processed"]=[]
     return state
 
@@ -2856,9 +2867,10 @@ def paper_v93_load():
         raise ValueError("V10 가상계좌 이력 오류: 기존 파일 보존")
     keys=set(state["accounts"])
     allowed=set(PAPER_V93_STRATEGIES); legacy=set(PATTERN_NAMES)
-    old_current=allowed-set(V107_MODES)
+    v107_full=allowed-set(V108_MODES)
+    old_current=v107_full-set(V107_MODES)
     old_full=old_current-set(V106_MODES)
-    if keys in (legacy,legacy|{"radar"},legacy|{"radar","short4h"},old_full,old_current,allowed):
+    if keys in (legacy,legacy|{"radar"},legacy|{"radar","short4h"},old_full,old_current,v107_full,allowed):
         missing=allowed-keys
         if missing:
             fresh=paper_v93_new_state()["accounts"]
@@ -2875,6 +2887,7 @@ def paper_v93_bracket_check(row,entry):
     st=row.get("rr_strategy",{})
     pat=st.get("pattern",{})
     if pat.get("mode") in V106_MODES: return v106_bracket_check(row,entry)
+    if pat.get("mode") in V108_MODES: return v108_bracket_check(row,entry)
     plan=st.get("current",{})
     ref=finite(st.get("live_price"))
     stop=finite(plan.get("stop"))
@@ -2914,11 +2927,11 @@ def paper_v93_open_reason(state,kind,row,entry):
     return None
 
 
-def paper_v93_save_report(now,state,stats):
-    atomic_json(PAPER_V93_REPORT,{"version":"V10.6","fast_version":"V10.7","notification_version":PAPER_NOTICE_VERSION,"generated_at":now.isoformat(),"virtual_only":True,
+def paper_v93_save_report(now,state,stats,audit=None):
+    atomic_json(PAPER_V93_REPORT,{"version":"V10.6","fast_version":"V10.7","experiment_version":"V10.8","notification_version":PAPER_NOTICE_VERSION,"generated_at":now.isoformat(),"virtual_only":True,
                 "strategy_rules":PAPER_V93_STRATEGIES,"initial_capital_each":PAPER_CAPITAL,
-                "note":"확인 완료 1.5R+만 가상진입. 1~5% 순손절폭과 최신 가격 재검증. 스윙 1차 저항 전량 청산·7일 만기, 급등 레이더 실험 2R 목표 전량 청산·90분 만기·신호 유효 10분. 4H 단기 스윙은 1차 저항 전량 청산·24시간 만기·신호 유효 20분. 수수료·슬리피지 편도 각 0.05%. 실제 주문 없음. 신호 이후 완료 1분봉 종가 진입, 같은 봉 손절 우선, 지연 중 기존 보유 종목 재생, 늦은 신규 진입 소급 없음. MDD는 점검 시점 기준. V10.4 1m/5m+1m/15m+5m 비교형은 각각 1천만원 독립 계좌, 순 2R+ 및 1~5% 손절, 15분 신호 유효, 90분 만기, 구조 저항 또는 관측 저항 없는 경우 실험 2.5R 목표, 패턴별 거래 분류. V10.6 수급비교 1.5/2/3R 세 계좌: 실제 저항 앞에서 순 R 재계산, 신호 후 완료 1분봉 종가 진입, ±0.5% 가격 재검증, 15분 유효/90분 만기. REST 표본, 연속 CVD 아님. V10.7 빠른 계좌 3개: 첫 완전 1분봉 종가 20초 내 확인만, 지연 시 미체결; 새로 짝지은 기존 계좌는 신호 +5분 이후 완료봉부터 검증; 기존 S 조건과 과거 계좌 보존.",
-                "accounts":stats,"daily_equity":state.get("daily_equity",[]),"comparison106":v106_comparison_report(state),"comparison107":v107_fast_report(state),
+                "note":"확인 완료 1.5R+만 가상진입. 1~5% 순손절폭과 최신 가격 재검증. 스윙 1차 저항 전량 청산·7일 만기, 급등 레이더 실험 2R 목표 전량 청산·90분 만기·신호 유효 10분. 4H 단기 스윙은 1차 저항 전량 청산·24시간 만기·신호 유효 20분. 수수료·슬리피지 편도 각 0.05%. 실제 주문 없음. 신호 이후 완료 1분봉 종가 진입, 같은 봉 손절 우선, 지연 중 기존 보유 종목 재생, 늦은 신규 진입 소급 없음. MDD는 점검 시점 기준. V10.4 1m/5m+1m/15m+5m 비교형은 각각 1천만원 독립 계좌, 순 2R+ 및 1~5% 손절, 15분 신호 유효, 90분 만기, 구조 저항 또는 관측 저항 없는 경우 실험 2.5R 목표, 패턴별 거래 분류. V10.6 수급비교 1.5/2/3R 세 계좌: 실제 저항 앞에서 순 R 재계산, 신호 후 완료 1분봉 종가 진입, ±0.5% 가격 재검증, 15분 유효/90분 만기. REST 표본, 연속 CVD 아님. V10.7 빠른 계좌 3개: 첫 완전 1분봉 종가 20초 내 확인만, 지연 시 미체결; 새로 짝지은 기존 계좌는 신호 +5분 이후 완료봉부터 검증; 기존 S 조건과 과거 계좌 보존. V10.8 완화 계좌 4개: 진입 5분 이후, 15분 신호 유효/90분 보유, 동일 구조 및 호가 조건. 가상 전용.",
+                "accounts":stats,"daily_equity":state.get("daily_equity",[]),"comparison106":v106_comparison_report(state),"comparison107":v107_fast_report(state)+"\n\n"+v108_comparison_report(state,audit),"comparison108":v108_comparison_report(state,audit),"comparison107_includes108":True,
                 "positions":{k:a["positions"] for k,a in state["accounts"].items()}})
 
 
@@ -3097,7 +3110,7 @@ def v107_fast_pass(wait=False,no_telegram=False):
         stats=paper_stats(state,PAPER_V93_STRATEGIES)
         now=datetime.now(TZ)
         atomic_json(PAPER_V93_STATE,state)
-        paper_v93_save_report(now,state,stats)
+        paper_v93_save_report(now,state,stats,queue["audit"])
         atomic_json(PAPER_V93_QUEUE,queue)
         print(f"V10.7 빠른 가상진입 {fills}/{len(finished)}건 | 전체 {len(V107_MODES)}개 빠른 계좌",flush=True)
         if not no_telegram and os.getenv("TELEGRAM_PAPER_CHAT_ID"):
@@ -3162,14 +3175,14 @@ def paper_v93_run(no_telegram=False):
             continue
         signal=pd.Timestamp(x["signal_at"])
         age=(cutoff-signal).total_seconds()/60
-        ttl=V104_PAPER_TTL if x["kind"] in V104_MODES or x["kind"] in V106_MODES else RADAR_PAPER_AGE_MIN if x["kind"]=="radar" else S10_PAPER_AGE_MIN if x["kind"]=="short4h" else PAPER_SIGNAL_AGE_MIN
+        ttl=V104_PAPER_TTL if x["kind"] in V104_MODES or x["kind"] in V106_MODES or x["kind"] in V108_MODES else RADAR_PAPER_AGE_MIN if x["kind"]=="radar" else S10_PAPER_AGE_MIN if x["kind"]=="short4h" else PAPER_SIGNAL_AGE_MIN
         if age>ttl:
             why=f"신호 유효시간 {ttl}분 초과 ({age:.1f}분)"
             if rec.get("last_wait_reason"): why+=" · 직전 "+rec["last_wait_reason"]
             paper_audit_update(queue,x,state,now,"expired",why)
             processed.add(x["id"])
         elif x.get("baseline_not_before") and cutoff<pd.Timestamp(x["baseline_not_before"]):
-            paper_audit_update(queue,x,state,now,"pending","빠른 계좌 비교용 기존 5분 이상 가격 재확인 대기")
+            paper_audit_update(queue,x,state,now,"pending","비교용 5분 이상 가격 재확인 대기")
             pending.append(x)
         elif cutoff-pd.Timedelta(minutes=1)>=signal:
             eligible.append(x)
@@ -3185,6 +3198,14 @@ def paper_v93_run(no_telegram=False):
         except APIError as e:
             if "IP 차단" in str(e): raise
             active=None; warnings={}
+        # Refresh the complete modern warning/caution list only when new V10.8 entries are due.
+        # This does not change the legacy account checks or the main alert condition.
+        relaxed_clean=None
+        if active is not None and any(x["kind"] in V108_MODES for x in eligible):
+            try: relaxed_clean=set(v104_market_list()[0])
+            except APIError as e:
+                if "IP 차단" in str(e): raise
+                print("V10.8 정상 종목 목록 재확인 보류",flush=True)
         marks={}
         if active is not None:
             for market in {x["row"]["market"] for x in eligible}:
@@ -3199,6 +3220,13 @@ def paper_v93_run(no_telegram=False):
         # 전략별 동일 1천만원, 1건당 1백만원, 최대 5개. 동시 신호는 RR 높은 순서.
         for x in sorted(eligible,key=lambda y:finite(y["row"]["rr_strategy"]["current"].get("rr"),0),reverse=True):
             market=x["row"]["market"]; kind=x["kind"]
+            if kind in V108_MODES:
+                if relaxed_clean is None:
+                    paper_audit_update(queue,x,state,now,"pending","정상 거래 목록 재확인 대기")
+                    pending.append(x); continue
+                if market not in relaxed_clean:
+                    paper_audit_update(queue,x,state,now,"rejected","거래소 정상 목록 제외/주의·경보")
+                    processed.add(x["id"]); continue
             if active is None or (market in active and not warnings.get(market) and market not in marks):
                 paper_audit_update(queue,x,state,now,"pending","거래 가능 목록 조회 실패" if active is None else "최신 완료 1분봉 없음/조회 실패")
                 pending.append(x); continue
@@ -3215,7 +3243,7 @@ def paper_v93_run(no_telegram=False):
             why=paper_v93_open_reason(state,kind,x["row"],marks[market])
             if why is None and paper_open(state,kind,x["row"],marks[market],cutoff,x["id"],day):
                 rec=paper_audit_update(queue,x,state,now,"filled","신호 이후 완료 1분봉 가상매수",marks[market],cutoff)
-                if kind in V106_MODES:
+                if kind in V106_MODES or kind in V108_MODES:
                     filled=a["positions"][market]
                     rec.update(filled_stop=filled["stop"],filled_target=filled["target1"],filled_rr=rr_net(filled["entry"],filled["stop"],filled["target1"])[0])
             else:
@@ -3242,7 +3270,7 @@ def paper_v93_run(no_telegram=False):
     queue_changed=json.dumps(queue,sort_keys=True,ensure_ascii=False)!=initial_queue
     if new_file or migrated or json.dumps(state,sort_keys=True,ensure_ascii=False)!=initial or queue_changed or not PAPER_V93_REPORT.exists():
         atomic_json(PAPER_V93_STATE,state)
-        paper_v93_save_report(now,state,stats)
+        paper_v93_save_report(now,state,stats,queue["audit"])
         print("V10 독립 가상계좌/성적표 저장 완료")
     if queue_changed:
         atomic_json(PAPER_V93_QUEUE,queue)
@@ -4743,7 +4771,7 @@ def v94_self_test():
         report=Path(tmp)/"paper_v93_report.json"
         watch=Path(tmp)/"watch_state.json"
         old=paper_v93_new_state()
-        for k in (*V104_MODES,*V106_MODES,*V107_MODES): old["accounts"].pop(k)
+        for k in (*V104_MODES,*V106_MODES,*V107_MODES,*V108_MODES): old["accounts"].pop(k)
         old["accounts"].pop("radar")
         old["accounts"].pop("short4h")
         old["accounts"]["vcp"]["cash"]=9_999_999.
@@ -5256,7 +5284,7 @@ def s10_self_test():
     # Workflow-like roundtrip without network; validate account migration and independent queue/duplicate control.
     with tempfile.TemporaryDirectory() as tmp:
         w=Path(tmp)/"watch_state.json"; statefile=Path(tmp)/"paper_v93_state.json"; queue=Path(tmp)/"paper_v93_queue.json"
-        initial=paper_v93_new_state(); [initial["accounts"].pop(k) for k in (*V104_MODES,*V106_MODES,*V107_MODES)]; initial["accounts"].pop("short4h"); initial["accounts"]["radar"]["cash"]=9_999_777.
+        initial=paper_v93_new_state(); [initial["accounts"].pop(k) for k in (*V104_MODES,*V106_MODES,*V107_MODES,*V108_MODES)]; initial["accounts"].pop("short4h"); initial["accounts"]["radar"]["cash"]=9_999_777.
         atomic_json(statefile,initial); atomic_json(w,{"schema":1,"markets":{"KRW-OLD":{"a":True}},"radar":{"alerts":{}}})
         sent=[]
         class FixedDate(datetime):
@@ -5834,7 +5862,135 @@ def v106_comparison_report(state):
 
 
 
-def radar104_run(no_telegram=False,fast_entry=False):
+# V10.8: paper-only experiments, sharing exactly the existing REST sample/detail budget.
+# All four arms use one chosen price structure; only the declared factors differ.
+def v108_setup(f1,f5,pat,p):
+    floor=pat["floor"]; stop=pat["low"]-max(pat["low"]*.0015,f1["atr"]*.15)
+    if not 0<stop<floor<p or not .995<=p/f1["close"]<=1.005:
+        return {},"지지/최신 가격 구조 미충족",{k:"지지/최신 가격 구조 미충족" for k in V108_MODES}
+    first=v106_resistance(f1,f5,p)
+    if not positive(first): return {},"실제 관측 저항 없음",{k:"실제 관측 저항 없음" for k in V108_MODES}
+    ceiling=first-max(f1["atr"]*.10,first*.001)
+    maxrr,risk=rr_net(p,stop,ceiling)
+    if maxrr is None: return {},"관측 저항 근접",{k:"관측 저항 근접" for k in V108_MODES}
+    plans={}; reasons={}
+    for kind,rule in V108_RULES.items():
+        r,amount,risk_min=rule["rr"],rule["amount"],rule["risk_min"]
+        if f5["amount"]<amount:
+            reasons[kind]="5분 거래대금 부족"; continue
+        if not risk_min-1e-9<=risk<=RR_RISK_MAX+1e-9:
+            reasons[kind]=f"순손절폭 {risk_min*100:g}~5% 미충족"; continue
+        target=(p*RR_BUY+r*(p*RR_BUY-stop*RR_SELL))/RR_SELL
+        if target>ceiling+1e-10: reasons[kind]="첫 저항까지 순손익비 부족"; continue
+        cap=min(f1["close"]*1.005,floor*1.025,rr_max_entry(stop,ceiling,r),stop*RR_SELL/((1-RR_RISK_MAX)*RR_BUY),p*1.005)
+        lower=max(floor,stop*RR_SELL/((1-risk_min)*RR_BUY),p*.995)
+        if not lower-1e-9<=p<=cap+1e-9: reasons[kind]="진입 허용 범위 미충족"; continue
+        grade="A" if r>=2 else "B"
+        plan={"entry":p,"stop":stop,"target1":target,"target2":None,"rr":r,
+              "risk_pct":100*risk,"reward_pct":100*(target*RR_SELL/(p*RR_BUY)-1),
+              "entry_max":cap,"entry_min":lower,"target_basis":"관측 첫 저항 앞",
+              "resistance":first,"target_cap":ceiling,"space_rr":maxrr}
+        plans[kind]={"status":"current","current":plan,"support":floor,"live_price":p,
+                     "pattern":{**pat,"confirmed":True,"max_price":cap,"min_rr":r,"grade":grade,
+                                "mode":kind,"comparison_id":pat["confirmed_at"]}}
+        reasons[kind]="통과"
+    return plans,None if plans else "관측 저항/손절폭/거래대금 동시 미충족",reasons
+
+
+def v108_evaluate(m,f1,f5,f15,ctx,tick,sample,book,regime,now):
+    """Same market/structure guards as V10.6; ONLY experimental thresholds differ."""
+    p=radar_live_price(tick,now)
+    if m in V104_STABLE or p is None or not f1 or not f5 or not f15 or not ctx:
+        return None,"최신/상위봉 부족"
+    n=pd.Timestamp(now)
+    if not (0<=(n-pd.Timestamp(f1["end"])).total_seconds()<=V104_LATEST_AGE and
+            0<=(n-pd.Timestamp(f5["end"])).total_seconds()<=RADAR_MAX_SIGNAL_AGE):
+        return None,"완료봉 유효시간 경과"
+    pats=v106_patterns(f1,sample)
+    diagnostic={"market":m,"patterns":[x["name"] for x in pats],"checked_at":now.isoformat(),"regime":regime.get("name")}
+    if not pats: return diagnostic,"확정 1분 구조 없음"
+    if regime.get("name") not in ("상승 우세","혼조"): return diagnostic,"시장 국면 보류"
+    if (f5["ret"]>=3 or f5["ret3"]>=5 or f5["ret12"]>=10 or f1["ret"]>=1.8
+            or p/f5["ema20"]>1.035 or p/f1["ema20"]>1.028 or not .995<=p/f1["close"]<=1.005
+            or f1["upper_wick"]>.55 or (ctx["ret3h"]<-4 and not ctx["rising"])):
+        return diagnostic,"과열/상위 급락 추격 방지"
+    if not (sample and sample["buy_share"]>=.55 and sample["cvd_krw"]>0 and sample["amount"]>=1_000_000):
+        return diagnostic,"CVD/매수 체결 표본 부족"
+    if not book or book["spread_pct"]>.5 or min(book["bid_depth"],book["ask_depth"])<1_000_000:
+        return diagnostic,"최신 호가/잔량 부족"
+    if f5["amount"]<8_000_000 or f5["ratio_a"]<1.1 or f1["ratio_a"]<1.0:
+        return diagnostic,"거래대금 증가 부족"
+    relative=f5["ret3"]-regime["btc15"]
+    if relative<-.2-1e-9: return diagnostic,"BTC 대비 상대강도 -0.2%p 미만"
+    opts=[]; failures={k:set() for k in V108_MODES}
+    for pat in pats:
+        if regime["name"]=="혼조" and pat["type"] in ("squeeze106","retest106") and f5["ret3"]<0:
+            continue
+        plans,why,arm_reasons=v108_setup(f1,f5,pat,p)
+        for k,reason in arm_reasons.items(): failures[k].add(reason)
+        if plans:
+            # One shared pattern per market. Prefer more comparable arms and stronger structures.
+            opts.append((len(plans),pat["strength"],max(s["current"]["space_rr"] for s in plans.values()),pat,plans,arm_reasons))
+    if not opts:
+        diagnostic["arm_reasons"]={k:" / ".join(sorted(v)) if v else "혼조시장 패턴 확인 대기" for k,v in failures.items()}
+        return diagnostic,"관측 저항/손절폭/손익비 동시 미충족"
+    _,_,_,pat,plans,arm_reasons=max(opts,key=lambda x:x[:3])
+    for st in plans.values():
+        st["pattern"]["comparison_id"]=f'{m}:{pat["confirmed_at"]}:{pat["type"]}'
+    return {**diagnostic,"pattern":pat["name"],"pattern_type":pat["type"],"plans":plans,
+            "arm_reasons":arm_reasons,"grade":"A" if any(V108_RULES[k]["rr"]>=2 for k in plans) else "B",
+            "confirmed_at":pat["confirmed_at"],"base5_end":f5["end"],"timing_end":f1["end"],"timing_unit":1,
+            "relative":relative,"sample":sample,"spread":book["spread_pct"],"rvol":f5["ratio_a"]},None
+
+
+def v108_bracket_check(row,entry):
+    st=row.get("rr_strategy") or {}; pat=st.get("pattern") or {}; plan=st.get("current") or {}
+    rule=V108_RULES.get(pat.get("mode"))
+    ref=finite(st.get("live_price")); floor=finite(st.get("support")); stop=finite(plan.get("stop"))
+    ceiling=finite(plan.get("target_cap")); first=finite(plan.get("resistance")); cap=finite(pat.get("max_price"))
+    if (not rule or not pat.get("confirmed") or plan.get("target_basis")!="관측 첫 저항 앞"
+            or not all(positive(x) for x in (entry,ref,floor,stop,ceiling,first,cap)) or ceiling>=first):
+        return None,"실제 저항/확정 구조 미확인"
+    if abs(entry/ref-1)>.005+1e-10 or not floor<entry<=cap+1e-10 or stop>=floor:
+        return None,"신호가 ±0.5%/지지·상한 미충족"
+    r=rule["rr"]; rr,risk=rr_net(entry,stop,ceiling)
+    if rr is None or rr<r-1e-9 or not rule["risk_min"]-1e-9<=risk<=RR_RISK_MAX+1e-9:
+        return None,f'순손절폭 {rule["risk_min"]*100:g}~5%/관측 저항 {r:g}R 재검증 실패'
+    target=(entry*RR_BUY+r*(entry*RR_BUY-stop*RR_SELL))/RR_SELL
+    if target>ceiling+1e-9: return None,"목표가 첫 저항 초과"
+    return (stop,target,None),None
+
+
+def v108_comparison_report(state,audit=None):
+    accounts=state.get("accounts",{})
+    lines=["🧪 V10.8 완화 전략 비교 (가상매매 전용)"]
+    for key,name in V108_MODES.items():
+        a=accounts.get(key,{}); closed=a.get("closed",[])
+        n=len(closed); wins=sum(z["pnl"]>0 for z in closed)
+        net=sum(z["pnl"] for z in closed)
+        recs=[r for r in (audit or {}).values() if r.get("strategy")==key]
+        filled=sum(r.get("status")=="filled" for r in recs)
+        waiting=sum(r.get("status")=="pending" for r in recs)
+        missed=sum(r.get("status") in ("expired","rejected","unknown") for r in recs)
+        lines.append(f'{name} | 종료 {n} | '+(f'승률 {100*wins/n:.1f}% | 순 {net:+,.0f}원 | 평균손익 {net/n:+,.0f}원' if n else "성과 표본 없음"))
+        if recs: lines.append(f'  최근 장부: 신호 {len(recs)} / 체결 {filled} / 대기 {waiting} / 제외·만료 {missed}')
+    def matching(key):
+        return {(z.get("comparison_id"),z.get("entry_at"),z.get("entry")):z
+                for z in accounts.get(key,{}).get("closed",[]) if z.get("comparison_id")}
+    for first,second,label in (("relax15","relax2","손익비 1.5R/2R"),("flow2","relax2","엄격/완화 2R"),
+                              ("relax2","lowvol2","거래대금 1,200만/800만"),("relax2","tightstop2","최소 손절 1%/0.7%")):
+        a,b=matching(first),matching(second)
+        keys=sorted(set(a)&set(b))
+        if keys:
+            x=sum(a[k]["pnl"] for k in keys); y=sum(b[k]["pnl"] for k in keys)
+            lines.append(f'{label} | 동일 진입 양쪽 종료 {len(keys)}건 | {x:+,.0f}원 / {y:+,.0f}원')
+        else: lines.append(f'{label} | 공통 종료 없음')
+    lines.append("완화 55% 매수·1m 1.0x·5m 1.1x·BTC -0.2%p 허용. 거래대금·최소 손절은 각각 한 가지씩 비교. 기존 S/호가/과열/±0.5% 유지.")
+    lines.append("신호 후 +5분 이후 완료봉 가격 재검증 · 15분 유효 · 90분 만기. 공통 표본은 동일 가격·시간·패턴으로 양쪽 종료한 경우만 비교. 50건 미만 성과 단정 금지.")
+    return "\n".join(lines)
+
+
+def radar104_run(no_telegram=False,fast_entry=False,relaxed=False):
     """One rotating 5m scan, detail budget shared by legacy and new strategies."""
     now=datetime.now(TZ); cut=pd.Timestamp(now).tz_convert("UTC").floor("5min")
     state=watch_state_load(); legacy=state.setdefault("radar",{"alerts":{}})
@@ -5849,7 +6005,7 @@ def radar104_run(no_telegram=False,fast_entry=False):
     if last in eligible:
         i=eligible.index(last)+1; eligible=eligible[i:]+eligible[:i]
     if "KRW-BTC" in eligible: eligible.remove("KRW-BTC"); eligible.insert(0,"KRW-BTC")
-    t0=time.monotonic(); candidates={}; old_candidates={}; research={}; research_rows={}; research_notes={}; breadth=[]; btc_frame=None; cautions=[]; reasons={}; queried=valid=0; btc5=None; last=None; errors=0
+    t0=time.monotonic(); candidates={}; old_candidates={}; research={}; research_rows={}; research_notes={}; relaxed_rows={}; relaxed_notes={}; breadth=[]; btc_frame=None; cautions=[]; reasons={}; queried=valid=0; btc5=None; last=None; errors=0
     print(f"🚀 UPBIT V10.6 통합 급등·반등 | 대상 {len(eligible)} | 거래량 경보 관찰 {len(volume_only)} | 기타 제외 {len(blocked)}",flush=True)
     for m in eligible:
         if time.monotonic()-t0>V104_SCAN_BUDGET or errors>=5: break
@@ -5925,6 +6081,16 @@ def radar104_run(no_telegram=False,fast_entry=False):
                 if why:
                     reasons["수급 "+why]=reasons.get("수급 "+why,0)+1
                     research_notes.setdefault(m,{"market":m,"checked_at":checked.isoformat()})["reason"]=why
+                if relaxed:
+                    try:
+                        result,why=v108_evaluate(m,f1,f5,f15,ctx,tick,sample,book,regime,checked)
+                        if result and result.get("plans"): relaxed_rows[m]=result
+                        if result: relaxed_notes[m]=result
+                        if why:
+                            reasons["완화 "+why]=reasons.get("완화 "+why,0)+1
+                            relaxed_notes.setdefault(m,{"market":m,"checked_at":checked.isoformat()})["reason"]=why
+                    except Exception:
+                        reasons["완화 계산 실패"]=reasons.get("완화 계산 실패",0)+1
         except Exception as e:
             if isinstance(e,APIError) and "IP 차단" in str(e): raise
             reasons["상세 확인 실패"]=reasons.get("상세 확인 실패",0)+1
@@ -5937,6 +6103,8 @@ def radar104_run(no_telegram=False,fast_entry=False):
     allrows={m:{k:r for k,r in modes.items() if fresh_new(r)} for m,modes in allrows.items()}
     allrows={m:x for m,x in allrows.items() if x}
     research_rows={m:r for m,r in research_rows.items() if fresh_new(r) and
+                   0<=(pd.Timestamp(final)-pd.Timestamp(r["sample"]["checked_at"])).total_seconds()<=60}
+    relaxed_rows={m:r for m,r in relaxed_rows.items() if fresh_new(r) and
                    0<=(pd.Timestamp(final)-pd.Timestamp(r["sample"]["checked_at"])).total_seconds()<=60}
     oldrows=[r for r in oldrows if fresh(r) and (pd.Timestamp(final)-pd.Timestamp(r["candle_end"])).total_seconds()<=RADAR_MAX_SIGNAL_AGE]
     # Legacy comparator continues, but noisy prep/hot/flow never go to the main room.
@@ -5956,6 +6124,24 @@ def radar104_run(no_telegram=False,fast_entry=False):
             if v104_is_new(hist["papers"].get(m,{}).get(k,{}),r,final,True):
                 plans[k]=st; paper_marks.append((m,k,r))
         if plans: paper_rows.append({"market":m,"rr_strategy":{"strategy_plans":plans}})
+    # V10.8 rows are paper-only; never append them to main S candidates.
+    for m,r in relaxed_rows.items():
+        plans={}
+        for k,st in r["plans"].items():
+            if v104_is_new(hist["papers"].get(m,{}).get(k,{}),r,final,True):
+                plans[k]=st; paper_marks.append((m,k,r))
+        if plans: paper_rows.append({"market":m,"rr_strategy":{"strategy_plans":plans}})
+    relaxed_totals={k:sum(k in r["plans"] for r in relaxed_rows.values()) for k in V108_MODES}
+    relaxed_breakdown={k:{} for k in V108_MODES}
+    for m,note in relaxed_notes.items():
+        for k in V108_MODES:
+            why=note.get("arm_reasons",{}).get(k,note.get("reason","계산 미확인"))
+            if why=="통과" and m not in relaxed_rows: why="발행 전 최신봉/수급 유효 경과"
+            bucket=relaxed_breakdown[k]; bucket[why]=bucket.get(why,0)+1
+    if relaxed:
+        print("V10.8 완화 가상 전용 | "+" / ".join(f"{V108_MODES[k]} {v}" for k,v in relaxed_totals.items()),flush=True)
+        for k,counts in relaxed_breakdown.items():
+            print(V108_MODES[k]+" 제외: "+", ".join(f"{r}({n})" for r,n in sorted(counts.items(),key=lambda x:-x[1])[:4]),flush=True)
     # Main Telegram only balanced S or new verified 3R, never observations.
     alert_rows=sorted((modes["early5"] for modes in allrows.values() if "early5" in modes),
                       key=lambda r:(r["score"],r["setup"]["current"]["rr"]),reverse=True)
@@ -5985,6 +6171,14 @@ def radar104_run(no_telegram=False,fast_entry=False):
                        "caution_watch":cautions[:30],"reasons":reasons,
                        "top":alert_rows[:10],"main_s_eligible":len(set(r["market"] for r in alert_rows if v105_radar_candidate(r))|set(r["market"] for r in research_rows.values() if r["grade"]=="S")),
                        "mode_rows":allrows,"research106":{"regime":regime,"prefilter":len(research),"totals":new_totals,"rows":research_rows,"observations":research_notes}}
+    if relaxed:
+        hist["last_scan"]["research108"]={"regime":regime,"prefilter":len(research),"totals":relaxed_totals,
+            "rows":relaxed_rows,"observations":relaxed_notes,"arm_reasons":relaxed_breakdown}
+        history108=hist.setdefault("research108_history",[])
+        if not isinstance(history108,list): raise ValueError("V10.8 완화 기록 형식 오류")
+        history108.append({"at":final.isoformat(),"examined":queried,"prefilter":len(research),"detailed":detailed,
+                           "totals":relaxed_totals,"arm_reasons":relaxed_breakdown,"exclusions":{k:v for k,v in reasons.items() if k.startswith("완화 ")}})
+        hist["research108_history"]=history108[-180:]
     history106=hist.setdefault("research106_history",[])
     if not isinstance(history106,list): raise ValueError("V10.6 수급 기록 형식 오류")
     history106.append({"at":final.isoformat(),"regime":regime,"examined":queried,"prefilter":len(research),
@@ -6158,7 +6352,7 @@ def v104_self_test():
     with tempfile.TemporaryDirectory() as tmp:
         w=Path(tmp)/"watch.json"; statefile=Path(tmp)/"paper.json"; queue=Path(tmp)/"queue.json"; report=Path(tmp)/"report.json"
         oldstate=paper_v93_new_state()
-        for k in (*V104_MODES,*V106_MODES,*V107_MODES): oldstate["accounts"].pop(k)
+        for k in (*V104_MODES,*V106_MODES,*V107_MODES,*V108_MODES): oldstate["accounts"].pop(k)
         oldstate["accounts"]["radar"]["cash"]=9_999_123.
         atomic_json(statefile,oldstate); atomic_json(w,{"schema":1,"markets":{"KRW-OLD":{"a":True}}})
         sent=[]
@@ -6485,7 +6679,7 @@ def v106_self_test():
     with tempfile.TemporaryDirectory() as tmp:
         w=Path(tmp)/"watch.json"; p=Path(tmp)/"paper.json"; q=Path(tmp)/"queue.json"; report=Path(tmp)/"report.json"
         legacy=paper_v93_new_state()
-        for k in (*V106_MODES,*V107_MODES): legacy["accounts"].pop(k)
+        for k in (*V106_MODES,*V107_MODES,*V108_MODES): legacy["accounts"].pop(k)
         legacy["accounts"]["radar"]["cash"]=9_999_123.
         atomic_json(p,legacy)
         atomic_json(w,{"schema":1,"markets":{"KRW-OLD":{"a":True}}})
@@ -6508,26 +6702,124 @@ def v106_self_test():
         with patch.dict(globals(),{"WATCH_STATE":w,"PAPER_V93_STATE":p,"PAPER_V93_QUEUE":q,"PAPER_V93_REPORT":report,
             "datetime":FixedDate,"api":mock_api,"v104_frame":mocked_frame,"v104_market_list":lambda:(mlist,[],[]),
             "ticker_map":lambda ms:{m:tick for m in ms},"send_telegram":lambda msg:sent.append(msg) or True}),patch.dict(os.environ,{"PAPER_V93_ENABLED":"1"}):
-            radar104_run(False)
+            radar104_run(False,relaxed=True)
             snap=watch_state_load()["radar104"]["last_scan"]["research106"]
             assert snap["totals"]=={k:1 for k in V106_MODES},snap["totals"]
+            relaxed_snap=watch_state_load()["radar104"]["last_scan"]["research108"]
+            assert relaxed_snap["totals"]=={k:1 for k in V108_MODES},relaxed_snap["totals"]
+            assert all(relaxed_snap["arm_reasons"][k].get("통과")==1 for k in V108_MODES)
+            assert len([x for x in paper_v93_queue_load()["pending"] if x["kind"] in V108_MODES])==4
             assert len(sent)==1 and "수급 반등" in sent[0] and "CVD" in sent[0],sent
             assert len([x for x in paper_v93_queue_load()["pending"] if x["kind"] in V106_MODES])==3
-            radar104_run(False)
+            radar104_run(False,relaxed=True)
             assert len(sent)==1 and len([x for x in paper_v93_queue_load()["pending"] if x["kind"] in V106_MODES])==3
+            assert len([x for x in paper_v93_queue_load()["pending"] if x["kind"] in V108_MODES])==4
             FixedDate.clock=(cut+pd.Timedelta(minutes=2,seconds=15)).to_pydatetime()
             bar=pd.DataFrame([dict(ts=cut+pd.Timedelta(minutes=1),opening_price=100.6,high_price=100.7,low_price=100.5,trade_price=100.6)])
             with patch.dict(globals(),{"markets_and_warnings":lambda:(mlist,{}),"paper_minute_bars":lambda *a:bar}):
                 paper_v93_run(True)
             migrated=paper_v93_load()
-            assert len(migrated["accounts"])==16 and migrated["accounts"]["radar"]["cash"]==9_999_123.
+            assert len(migrated["accounts"])==20 and migrated["accounts"]["radar"]["cash"]==9_999_123.
             assert all("KRW-TEST" in migrated["accounts"][k]["positions"] for k in V106_MODES)
             assert watch_state_load()["markets"]["KRW-OLD"]["a"]
             assert paper_v93_queue_load()["audit"]["flow3:KRW-TEST:"+row["confirmed_at"]]["status"]=="filled"
             assert "순손익비 비교" in paper_saved_report(True)
+            # V10.8 follows same five-minute delayed entry comparator and only then fills.
+            assert all(not migrated["accounts"][k]["positions"] for k in V108_MODES)
+            assert len([x for x in paper_v93_queue_load()["pending"] if x["kind"] in V108_MODES])==4
+            FixedDate.clock=(cut+pd.Timedelta(minutes=6,seconds=10)).to_pydatetime()
+            bar=pd.DataFrame([dict(ts=cut+pd.Timedelta(minutes=5),opening_price=100.6,high_price=100.7,low_price=100.5,trade_price=100.6)])
+            with patch.dict(globals(),{"markets_and_warnings":lambda:(mlist,{}),"paper_minute_bars":lambda *a:bar}):
+                paper_v93_run(True)
+            migrated=paper_v93_load()
+            assert all("KRW-TEST" in migrated["accounts"][k]["positions"] for k in V108_MODES)
+            for k in V108_MODES:
+                a=migrated["accounts"][k]; pos=a["positions"]["KRW-TEST"]
+                assert abs(rr_net(pos["entry"],pos["stop"],pos["target1"])[0]-V108_RULES[k]["rr"])<1e-8
+                assert paper_v93_queue_load()["audit"][pos["signal"]]["status"]=="filled"
+            report_data=json.loads(report.read_text())
+            assert len(report_data["accounts"])==20 and "V10.8" in report_data["comparison107"] and "V10.8" in report_data["comparison108"]
+            assert "완화형 2R" in paper_saved_report(True)
+            assert len(sent)==1 # new strategy never sends an S alert
     v107_self_test(row,now)
+    v108_self_test(f1,f5,f15,ctx,tick,sample,book,regime,now)
     print("V10.6 SELF-TEST PASS: 표본 CVD, 시장 국면, 스윕/VWAP, 실제 저항, 1.5/2/3R, 계좌 보존·공통 비교, S전용·중복 및 후속 가상체결")
 
+
+
+def v108_self_test(f1,f5,f15,ctx,tick,sample,book,regime,now):
+    import tempfile
+    from unittest.mock import patch
+    args=("KRW-TEST",f1,f5,f15,ctx,tick,sample,book,regime,now)
+    row,why=v108_evaluate(*args)
+    assert why is None and set(row["plans"])==set(V108_MODES),(why,row)
+    soft1={**f1,"ratio_a":1.05}; soft5={**f5,"ratio_a":1.15}
+    softsample={**sample,"buy_share":.56}
+    softregime={**regime,"btc15":f5["ret3"]+.1}
+    soft,why=v108_evaluate("KRW-TEST",soft1,soft5,f15,ctx,tick,softsample,book,softregime,now)
+    assert why is None and set(soft["plans"])==set(V108_MODES),(why,soft)
+    strict,why=v106_evaluate("KRW-TEST",soft1,soft5,f15,ctx,tick,softsample,book,softregime,now)
+    assert why is not None and not (strict or {}).get("plans")
+    low,why=v108_evaluate("KRW-TEST",soft1,{**soft5,"amount":9_000_000},f15,ctx,tick,softsample,book,softregime,now)
+    assert why is None and set(low["plans"])=={"lowvol2"},(why,low)
+    assert low["arm_reasons"]["relax2"]=="5분 거래대금 부족"
+    assert v108_evaluate("KRW-TEST",soft1,{**soft5,"amount":7_999_999},f15,ctx,tick,softsample,book,softregime,now)[1]=="거래대금 증가 부족"
+    assert v108_evaluate("KRW-TEST",soft1,soft5,f15,ctx,tick,softsample,book,{**softregime,"btc15":f5["ret3"]+.21},now)[1]=="BTC 대비 상대강도 -0.2%p 미만"
+    assert v108_evaluate("KRW-TEST",soft1,soft5,f15,ctx,tick,{**softsample,"buy_share":.54},book,softregime,now)[1]=="CVD/매수 체결 표본 부족"
+    assert v108_evaluate("KRW-TEST",soft1,soft5,f15,ctx,tick,softsample,{**book,"spread_pct":.51},softregime,now)[1]=="최신 호가/잔량 부족"
+    assert v108_evaluate("KRW-TEST",soft1,soft5,f15,ctx,tick,softsample,book,{**softregime,"name":"하락 경계"},now)[1]=="시장 국면 보류"
+    assert v108_evaluate("KRW-TEST",soft1,soft5,f15,ctx,{**tick,"trade_price":102.},softsample,book,softregime,now)[1]=="과열/상위 급락 추격 방지"
+    # Narrow stop experiment: construct actual structural stop at 0.85% net loss.
+    entry=100.5; desired=.0085
+    stop=entry*RR_BUY*(1-desired)/RR_SELL
+    pat={**v106_patterns(f1,sample)[0],"floor":entry*.998,"low":stop/(1-.0015)}
+    plans,why,arm_reasons=v108_setup({**f1,"atr":.2},f5,pat,entry)
+    assert why is None and set(plans)=={"tightstop2"},(why,plans,arm_reasons)
+    st=plans["tightstop2"]
+    br,why=paper_v93_bracket_check({"rr_strategy":st},entry)
+    assert why is None and abs(rr_net(entry,br[0],br[1])[1]-desired)<1e-8
+    assert abs(rr_net(entry,br[0],br[1])[0]-2)<1e-8
+    assert paper_v93_bracket_check({"rr_strategy":st},entry*1.006)[0] is None
+    assert "1~5%" in arm_reasons["relax2"]
+    for k,st in row["plans"].items():
+        br,why=paper_v93_bracket_check({"rr_strategy":st},100.6)
+        assert why is None and abs(rr_net(100.6,br[0],br[1])[0]-V108_RULES[k]["rr"])<1e-8
+        assert paper_v93_bracket_check({"rr_strategy":st},101.5)[0] is None
+    # All new paper arms inherit the same stop-first and 90-minute exit behavior.
+    state=paper_v93_new_state()
+    cut=pd.Timestamp(now).tz_convert("UTC").floor("min")
+    for k,st in row["plans"].items():
+        paperrow={"market":"KRW-TEST","rr_strategy":st}
+        assert paper_open(state,k,paperrow,100.6,cut,"test-"+k,str(now.date()))
+        pos=state["accounts"][k]["positions"]["KRW-TEST"]
+        high=pos["target1"]*1.001; low=pos["entry"]*.999
+        bar=pd.DataFrame([dict(ts=cut,opening_price=100.6,high_price=high,low_price=low,trade_price=100.6)])
+        paper_walk(state,k,"KRW-TEST",bar,cut+pd.Timedelta(minutes=1))
+        closed=state["accounts"][k]["closed"]
+        assert len(closed)==1 and abs(closed[0]["r_multiple"]-V108_RULES[k]["rr"])<1e-8
+    assert "동일 진입 양쪽 종료 1건" in v108_comparison_report(state)
+    for k,st in row["plans"].items():
+        paperrow={"market":"KRW-TEST2","rr_strategy":st}
+        assert paper_open(state,k,paperrow,100.6,cut,"test2-"+k,str(now.date()))
+        pos=state["accounts"][k]["positions"]["KRW-TEST2"]
+        bar=pd.DataFrame([dict(ts=cut,opening_price=100.6,high_price=pos["target1"]*1.001,low_price=pos["stop"]*.999,trade_price=100.6)])
+        paper_walk(state,k,"KRW-TEST2",bar,cut+pd.Timedelta(minutes=1))
+        assert state["accounts"][k]["closed"][-1]["exit_reason"]=="손절"
+        assert abs(state["accounts"][k]["closed"][-1]["r_multiple"]+1)<1e-8
+    # Direct migration from current 16-account state retains all original records.
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)/"paper.json"
+        prior=paper_v93_new_state()
+        for k in V108_MODES: prior["accounts"].pop(k)
+        prior["accounts"]["fast2"]["cash"]=9_999_101.
+        prior["accounts"]["flow2"]["closed"]=[{"market":"KRW-OLD","pnl":23.}]
+        atomic_json(p,prior)
+        with patch.dict(globals(),{"PAPER_V93_STATE":p}):
+            migrated=paper_v93_load()
+            assert len(prior["accounts"])==16 and len(migrated["accounts"])==20
+            assert all(migrated["accounts"][k]==a for k,a in prior["accounts"].items())
+            assert all(migrated["accounts"][k]["cash"]==PAPER_CAPITAL and not migrated["accounts"][k]["closed"] for k in V108_MODES)
+    print("V10.8 SELF-TEST PASS: 55%/거래대금·상대강도 완화, 800만원 독립, 0.7% 독립, 실제 저항, 가격/호가/급락 차단, 16계좌 보존")
 
 
 def v107_self_test(row,signal_time):
@@ -6553,7 +6845,7 @@ def v107_self_test(row,signal_time):
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/"paper.json"; q=Path(tmp)/"queue.json"; report=Path(tmp)/"report.json"
         old=paper_v93_new_state()
-        for k in V107_MODES: old["accounts"].pop(k)
+        for k in (*V107_MODES,*V108_MODES): old["accounts"].pop(k)
         old["accounts"]["radar"]["cash"]=9_999_123.
         atomic_json(p,old)
         with patch.dict(globals(),{"datetime":FixedDate,"PAPER_V93_STATE":p,"PAPER_V93_QUEUE":q,"PAPER_V93_REPORT":report,
@@ -6571,7 +6863,7 @@ def v107_self_test(row,signal_time):
             assert v107_fast_pass(wait=True,no_telegram=True)==3
             assert len(sleep_calls)==1 and 0<sleep_calls[0]<=121
             state=paper_v93_load()
-            assert len(state["accounts"])==16 and state["accounts"]["radar"]["cash"]==9_999_123.
+            assert len(state["accounts"])==20 and state["accounts"]["radar"]["cash"]==9_999_123.
             assert len([c for c in api_calls if c[0]=="KRW-TEST"])==1
             for k,source in V107_TO_FLOW.items():
                 pos=state["accounts"][k]["positions"]["KRW-TEST"]
@@ -6673,14 +6965,14 @@ def paper_notification_self_test():
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.7 (기존 S 유지 / 빠른 가상진입 비교)")
+    parser=argparse.ArgumentParser(description="Upbit PRO Scanner V10.8 (기존 S 유지 / 완화 가상전략 비교)")
     parser.add_argument("--backtest-days",type=int,default=0,choices=range(0,91),metavar="0..90")
     parser.add_argument("--no-telegram",action="store_true")
     parser.add_argument("--self-test",action="store_true")
     parser.add_argument("--watch",action="store_true",help="급등 레이더 + 기존 장중 5분 감시와 신규 알림")
     parser.add_argument("--radar",action="store_true",help="급등 레이더만 확인")
     parser.add_argument("--short4h",action="store_true",help="V10 4시간봉 단기 스윙만 확인")
-    parser.add_argument("--paper-v93",action="store_true",help="V10.7 16전략 가상 계좌 검증(실제 주문 없음)")
+    parser.add_argument("--paper-v93",action="store_true",help="V10.8 20전략 가상 계좌 검증(실제 주문 없음)")
     parser.add_argument("--paper",action="store_true",help="가상 계좌 모니터링 전용(실주문 없음)")
     parser.add_argument("--paper-report",action="store_true",help="저장된 상세 가상매매 성적표 읽기/전송 (기록 변경 없음)")
     parser.add_argument("--verbose",action="store_true",help="전체 상세 로그 출력(텔레그램은 요약 유지)")
@@ -6701,7 +6993,7 @@ if __name__=="__main__":
         paper_notification_self_test()
     elif args.watch:
         try:
-            radar104_run(args.no_telegram,fast_entry=True)
+            radar104_run(args.no_telegram,fast_entry=True,relaxed=True)
         except APIError as e:
             if "IP 차단" in str(e): raise
             print("급등 레이더 API 확인 보류: 기존 장중 감시는 계속")
@@ -6720,7 +7012,7 @@ if __name__=="__main__":
     elif args.short4h:
         s10_run(args.no_telegram)
     elif args.radar:
-        radar104_run(args.no_telegram,fast_entry=True)
+        radar104_run(args.no_telegram,fast_entry=True,relaxed=True)
     elif args.paper_report:
         paper_saved_report(args.no_telegram)
     elif args.paper_v93:
