@@ -76,28 +76,8 @@
       "max_drawdown_pct": 0.49456046312654767
     },
     "radar": {
-      "cash": 9075146.388444036,
-      "positions": {
-        "KRW-WLFI": {
-          "market": "KRW-WLFI",
-          "entry": 8.53,
-          "stop": 8.381142857142857,
-          "target1": 8.878945504124884,
-          "target2": null,
-          "qty": 117116.14882770368,
-          "qty_initial": 117116.14882770368,
-          "cost": 1000000,
-          "proceeds": 0.0,
-          "entry_at": "2027-01-02T06:28:00+00:00",
-          "cursor": "2027-01-02T07:31:00+00:00",
-          "mark": 8.51,
-          "mark_at": "2027-01-02T07:31:00+00:00",
-          "target1_hit": false,
-          "signal": "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
-          "fills": [],
-          "stale": false
-        }
-      },
+      "cash": 10068468.42446672,
+      "positions": {},
       "closed": [
         {
           "market": "KRW-ONDO",
@@ -202,6 +182,32 @@
           ],
           "signal": "radar:KRW-CTC:2027-01-02T06:25:00+00:00",
           "r_multiple": 2.363504636764348
+        },
+        {
+          "market": "KRW-WLFI",
+          "entry_at": "2027-01-02T06:28:00+00:00",
+          "exit_bar_at": "2027-01-02T07:57:00+00:00",
+          "entry": 8.53,
+          "stop": 8.381142857142857,
+          "target1": 8.878945504124884,
+          "target2": null,
+          "cost": 1000000,
+          "proceeds": 993322.0360226831,
+          "pnl": -6677.96397731686,
+          "return_pct": -0.667796397731686,
+          "exit_reason": "90분 만기",
+          "target1_hit": false,
+          "fills": [
+            {
+              "reason": "90분 만기",
+              "reference_price": 8.49,
+              "qty": 117116.14882770368,
+              "net_proceeds": 993322.0360226831,
+              "bar_at": "2027-01-02T07:57:00+00:00"
+            }
+          ],
+          "signal": "radar:KRW-WLFI:2027-01-02T06:20:00+00:00",
+          "r_multiple": -0.34397410188295025
         }
       ],
       "day_key": "2027-01-02",
@@ -298,40 +304,47 @@
       "started_at": "2027-01-02T11:37:49.472106+09:00"
     },
     "early1": {
-      "cash": 9000000,
-      "positions": {
-        "KRW-WLFI": {
+      "cash": 9993322.036022684,
+      "positions": {},
+      "closed": [
+        {
           "market": "KRW-WLFI",
+          "entry_at": "2027-01-02T06:28:00+00:00",
+          "exit_bar_at": "2027-01-02T07:57:00+00:00",
           "entry": 8.53,
           "stop": 8.344909090909091,
           "target1": 9.052497027539637,
           "target2": null,
-          "qty": 117116.14882770368,
-          "qty_initial": 117116.14882770368,
           "cost": 1000000,
-          "proceeds": 0.0,
-          "entry_at": "2027-01-02T06:28:00+00:00",
-          "cursor": "2027-01-02T07:31:00+00:00",
-          "mark": 8.51,
-          "mark_at": "2027-01-02T07:31:00+00:00",
+          "proceeds": 993322.0360226831,
+          "pnl": -6677.96397731686,
+          "return_pct": -0.667796397731686,
+          "exit_reason": "90분 만기",
           "target1_hit": false,
+          "fills": [
+            {
+              "reason": "90분 만기",
+              "reference_price": 8.49,
+              "qty": 117116.14882770368,
+              "net_proceeds": 993322.0360226831,
+              "bar_at": "2027-01-02T07:57:00+00:00"
+            }
+          ],
           "signal": "early1:KRW-WLFI:2027-01-02T06:23:00+00:00",
-          "fills": [],
           "pattern_type": "squeeze",
           "pattern_name": "횡보 수렴",
           "signal_grade": "A",
           "signal_score": 79,
           "comparison_id": null,
-          "stale": false
+          "r_multiple": -0.28232498671987843
         }
-      },
-      "closed": [],
+      ],
       "day_key": "2027-01-02",
       "entered_today": [
         "KRW-WLFI"
       ],
       "peak": 10000000,
-      "max_drawdown_pct": 0.043379827381595515,
+      "max_drawdown_pct": 0.06677963977316237,
       "started_at": "2027-01-02T11:37:49.472103+09:00"
     },
     "early5": {
@@ -772,7 +785,9 @@
     "21dcc832a3fdbb0931e057bb774824b2": "2027-01-02T06:28:21.047209+00:00",
     "34a0219953527227de5ce0c8c06e4166": "2027-01-02T06:28:21.047209+00:00",
     "099c8b13cddd9f68a2f7e72e9afbb299": "2027-01-02T06:28:21.047209+00:00",
-    "07edd42b795712bdc3dadb44455f902f": "2027-01-02T07:31:55.015562+00:00"
+    "07edd42b795712bdc3dadb44455f902f": "2027-01-02T07:31:55.015562+00:00",
+    "23c66660bdd882c4fa32d04e0d56c94a": "2027-01-02T08:17:56.647994+00:00",
+    "2676b4ee3f5c1ef6145c7a9d24d321ed": "2027-01-02T08:17:56.647994+00:00"
   },
   "archived_legacy_alerts": [],
   "notification_schema": 1
