@@ -290,6 +290,36 @@
       "peak": 10000000,
       "max_drawdown_pct": 0.0,
       "started_at": "2027-01-02T11:37:49.472108+09:00"
+    },
+    "fast2": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T14:49:05.443519+09:00"
+    },
+    "fast3": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T14:49:05.443520+09:00"
+    },
+    "fast15": {
+      "cash": 10000000,
+      "positions": {},
+      "closed": [],
+      "day_key": null,
+      "entered_today": [],
+      "peak": 10000000,
+      "max_drawdown_pct": 0.0,
+      "started_at": "2027-01-02T14:49:05.443517+09:00"
     }
   },
   "last_signal": null,
