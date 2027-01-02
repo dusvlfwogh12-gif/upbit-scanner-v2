@@ -1,18 +1,71 @@
-name: Paper Telegram Test
+name: Paper Account Report
 
 on:
   workflow_dispatch:
 
 jobs:
-  test:
+  report:
     runs-on: ubuntu-latest
     steps:
-      - name: Test Telegram
+      - uses: actions/checkout@v4
+
+      - name: Send paper account report
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_PAPER_CHAT_ID }}
         run: |
-          curl --fail-with-body -sS -X POST \
-          "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
-          --data-urlencode "chat_id=${CHAT_ID}" \
-          --data-urlencode "text=🧪 업비트 가상매매 알림방 연결 성공!"
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+          from pathlib import Path
+
+          p = Path("paper_v93_report.json")
+
+          if not p.exists():
+              raise SystemExit("저장된 가상계좌 보고서 없음")
+
+          data = json.loads(p.read_text(encoding="utf-8"))
+
+          lines = [
+              "🧪 업비트 가상매매 성적표",
+              "저장 시각: " + data["generated_at"],
+              "전략별 초기자금 1,000만원",
+              ""
+          ]
+
+          for key, a in data["accounts"].items():
+              win = a.get("win_rate_pct")
+              win_text = "표본 없음" if win is None else f"{win:.1f}%"
+
+              lines.extend([
+                  f"📊 {a['strategy']}",
+                  f"잔액: {a['equity']:,.0f}원",
+                  f"수익률: {a['return_pct']:+.2f}%",
+                  f"승률: {win_text}",
+                  f"종료 거래: {a['closed_trades']}건",
+                  f"보유 종목: {a['open_positions']}개",
+                  f"MDD: {a['max_drawdown_pct_sampled']:.2f}%",
+                  ""
+              ])
+
+          lines.append("가상매매 결과 · 실제 주문 없음")
+
+          payload = urllib.parse.urlencode({
+              "chat_id": os.environ["CHAT_ID"],
+              "text": "\n".join(lines)
+          }).encode()
+
+          url = "https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage"
+
+          try:
+              with urllib.request.urlopen(url, data=payload, timeout=20) as r:
+                  result = json.load(r)
+                  if not result.get("ok"):
+                      raise SystemExit("전송 실패")
+          except Exception:
+              raise SystemExit("텔레그램 전송 실패")
+
+          print("가상계좌 보고서 전송 성공")
+          PY
